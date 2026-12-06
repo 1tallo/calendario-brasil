@@ -18,10 +18,12 @@ import {
 } from './shared.js';
 
 const state = loadSharedState();
+const CAMADAS = ['nacionais', 'estaduais', 'municipais', 'facultativos', 'comemorativas'];
 let anosDisponiveis = [];
 let eventosCombinados = [];
 let eventosFiltrados = [];
 let qtdMunicipaisCidade = 0;
+let versaoCarregamento = 0;
 
 const dom = {
   selectAno: document.getElementById('select-ano'),
@@ -60,6 +62,9 @@ const dom = {
   btnNextMonth: document.getElementById('btn-next-month'),
   selectMes: document.getElementById('select-mes'),
   btnHoje: document.getElementById('btn-hoje'),
+  btnIrHoje: document.getElementById('btn-ir-hoje'),
+  btnToggleLayers: document.getElementById('btn-toggle-layers'),
+  layerCount: document.getElementById('calendar-layer-count'),
 
   annualCalendar: document.getElementById('annual-calendar'),
   monthlyCalendar: document.getElementById('monthly-calendar'),
@@ -75,6 +80,14 @@ function sincronizarFiltrosUI() {
   dom.filterMunicipais.checked = state.filtros.municipais;
   dom.filterFacultativos.checked = state.filtros.facultativos;
   dom.filterComemorativas.checked = state.filtros.comemorativas;
+  atualizarContagemCamadas();
+}
+
+function atualizarContagemCamadas() {
+  const camadas = CAMADAS.map((chave) => state.filtros[chave]);
+  const ativas = camadas.filter(Boolean).length;
+  dom.layerCount.textContent = `${ativas} de ${camadas.length} ativas`;
+  dom.btnToggleLayers.textContent = ativas === camadas.length ? 'Desmarcar todas' : 'Marcar todas';
 }
 
 function formatarDataExtenso(dataISO) {
@@ -154,14 +167,18 @@ function renderizarHeroEFeriadoes() {
 }
 
 async function carregarERenderizar() {
+  const versao = ++versaoCarregamento;
   try {
-    const res = await loadCombinedEvents(state, { forceSkipBaseCompleta: true });
+    const selecao = { ...state, filtros: { ...state.filtros } };
+    const res = await loadCombinedEvents(selecao, { forceSkipBaseCompleta: true });
+    if (versao !== versaoCarregamento) return;
     eventosCombinados = res.combinados;
     eventosFiltrados = res.filtrados;
     qtdMunicipaisCidade = res.qtdMunicipaisCidade;
     renderizarHeroEFeriadoes();
     renderizarCalendario();
   } catch (erro) {
+    if (versao !== versaoCarregamento) return;
     console.error('[app] Erro ao carregar dados da API:', erro);
     dom.contextSummary.textContent = `Erro ao carregar dados: ${erro.message}`;
   }
@@ -290,24 +307,29 @@ function registrarEventos() {
     renderizarCalendario();
   });
 
-  dom.btnHoje.addEventListener('click', () => {
+  const irParaHoje = async () => {
     const hoje = new Date();
     const anoHoje = hoje.getFullYear();
     state.mes = hoje.getMonth();
+    state.viewMode = 'monthly';
     if (anosDisponiveis.includes(anoHoje) && state.ano !== anoHoje) {
       state.ano = anoHoje;
       dom.selectAno.value = String(anoHoje);
       saveSharedState(state);
-      carregarERenderizar();
+      await carregarERenderizar();
     } else {
       saveSharedState(state);
       renderizarCalendario();
     }
-  });
+    dom.monthlyToolbar.scrollIntoView({ block: 'start' });
+  };
+  dom.btnHoje.addEventListener('click', irParaHoje);
+  dom.btnIrHoje.addEventListener('click', irParaHoje);
 
   const bindFiltro = (el, key) => {
     el.addEventListener('change', () => {
       state.filtros[key] = el.checked;
+      atualizarContagemCamadas();
       saveSharedState(state);
       carregarERenderizar();
     });
@@ -317,6 +339,14 @@ function registrarEventos() {
   bindFiltro(dom.filterMunicipais, 'municipais');
   bindFiltro(dom.filterFacultativos, 'facultativos');
   bindFiltro(dom.filterComemorativas, 'comemorativas');
+
+  dom.btnToggleLayers.addEventListener('click', () => {
+    const marcar = !CAMADAS.every((chave) => state.filtros[chave]);
+    for (const chave of CAMADAS) state.filtros[chave] = marcar;
+    sincronizarFiltrosUI();
+    saveSharedState(state);
+    carregarERenderizar();
+  });
 
   const fecharModal = () => {
     dom.dayModal.hidden = true;
@@ -346,6 +376,7 @@ async function init() {
     onChange: carregarERenderizar
   });
   anosDisponiveis = anos;
+  dom.btnIrHoje.disabled = !anos.includes(new Date().getFullYear());
 
   await carregarERenderizar();
 }

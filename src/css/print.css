@@ -370,4 +370,49 @@
     font-size: 7.5pt;
     font-weight: 400;
   }
+
+  .sazonais-print-guide.is-cartoes td {
+    padding: 0.9mm;
+    border: 0;
+  }
+
+  .is-cartoes .sazonal-card {
+    padding: 1.5mm;
+    gap: 1.4mm;
+    border: 0.45pt solid var(--guide-rule);
+    border-radius: 2mm;
+    background: var(--guide-fill);
+  }
+
+  .is-cartoes .sazonal-card.is-destaque {
+    border-inline-start: 1.7pt solid var(--cor-catalogo);
+    background: var(--cor-catalogo-bg);
+  }
+
+  .is-cartoes .sazonal-date-badge {
+    min-width: 7mm;
+    padding: 0.8mm;
+    background: #fff;
+  }
+
+  .is-cartoes .sazonal-card-title,
+  .is-cartoes .sazonal-day {
+    font-size: 8.5pt;
+  }
+
+  .is-cartoes .sazonal-dow,
+  .is-cartoes .sazonal-card-meta .tag {
+    font-size: 6.5pt;
+  }
+
+  .is-cartoes .sazonal-card-meta .tag {
+    padding: 0.25mm 1mm;
+  }
+
+  .is-cartoes.is-economico .sazonal-card,
+  .is-cartoes.is-economico .sazonal-card * {
+    color: #000;
+    background: transparent;
+    border-color: var(--guide-rule);
+  }
 }

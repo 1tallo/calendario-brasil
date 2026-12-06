@@ -83,7 +83,14 @@
 
   <main class="container">
     <!-- Barra de Controles -->
-    <section class="controls-card fade-up" style="--delay: 0.12s" aria-label="Filtros e seleção de localidade">
+    <section class="controls-card calendar-controls fade-up" style="--delay: 0.12s" aria-labelledby="calendar-controls-title">
+      <div class="calendar-controls-heading">
+        <h2 id="calendar-controls-title">Seu calendário</h2>
+        <div class="context-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-ir-hoje" disabled>Ir para hoje</button>
+          <a class="btn btn-secondary btn-sm" href="sazonais.html#datas-de-hoje">Compartilhar datas de hoje</a>
+        </div>
+      </div>
       <div class="controls-grid">
         <div class="control-group">
           <label for="select-ano">Ano</label>
@@ -125,8 +132,11 @@
       </div>
 
       <!-- Filtros de Camadas -->
-      <div class="filters-row">
-        <span class="filters-label">Camadas:</span>
+      <div class="calendar-layer-heading">
+        <span id="calendar-layer-label">Datas no calendário <small id="calendar-layer-count"></small></span>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-toggle-layers">Desmarcar todas</button>
+      </div>
+      <div class="filters-row" role="group" aria-labelledby="calendar-layer-label">
         <label class="filter-chip chip-feriado">
           <input type="checkbox" id="filter-nacionais" checked />
           <span class="dot dot-feriado"></span> Feriados Nacionais
@@ -154,7 +164,7 @@
 
       <!-- Barra de Status e Ações -->
       <div class="context-bar">
-        <div class="context-summary" id="context-summary">
+        <div class="context-summary" id="context-summary" role="status">
           Carregando datas...
         </div>
         <div class="context-actions">

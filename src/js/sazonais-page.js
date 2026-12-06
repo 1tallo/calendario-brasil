@@ -1,4 +1,4 @@
-import { NOMES_MESES, DIAS_SEMANA_CURTOS } from './calendar.js';
+import { NOMES_MESES, DIAS_SEMANA_CURTOS, formatISO } from './calendar.js';
 import {
   TEMAS_SAZONAIS,
   classificarTemaSazonal,
@@ -48,6 +48,44 @@ const dom = {
   printSubtitle: document.getElementById('sazonais-print-subtitle'),
   dynamicPrintPage: document.getElementById('dynamic-print-page')
 };
+
+async function mostrarDatasDeHoje() {
+  const hoje = new Date();
+  const ano = hoje.getFullYear();
+  const data = formatISO(ano, hoje.getMonth(), hoje.getDate());
+  const dataExtenso = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'full' }).format(hoje);
+  const status = document.getElementById('hoje-status');
+  const lista = document.getElementById('hoje-datas');
+  const compartilhar = document.getElementById('compartilhar-hoje');
+
+  try {
+    const [nacionais, sazonais] = await Promise.all([
+      getNacionais(ano),
+      getComemorativasCompletas(ano)
+    ]);
+    const nomes = new Map();
+    for (const item of [...nacionais, ...sazonais]) {
+      if (item.data === data) nomes.set(normalizarTexto(item.nome), item.nome);
+    }
+    const datas = [...nomes.values()].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    status.textContent = datas.length ? dataExtenso : `${dataExtenso} · Sem datas cadastradas para hoje.`;
+    if (!datas.length) return;
+
+    for (const nome of datas) {
+      const item = document.createElement('li');
+      item.textContent = nome;
+      lista.appendChild(item);
+    }
+    lista.hidden = false;
+
+    const origem = new URL('sazonais.html#datas-de-hoje', window.location.href);
+    const mensagem = [`Datas de ${dataExtenso}`, '', ...datas.map((nome) => `• ${nome}`), '', origem.href].join('\n');
+    compartilhar.href = `https://wa.me/?text=${encodeURIComponent(mensagem)}`;
+    compartilhar.hidden = false;
+  } catch {
+    status.textContent = `${dataExtenso} · Não foi possível carregar as datas de hoje.`;
+  }
+}
 
 function renderMesesPills() {
   dom.mesesPills.innerHTML = '';
@@ -213,9 +251,12 @@ function prepararImpressao() {
 
   const opcoes = new FormData(dom.printOptions);
   const orientacao = opcoes.get('orientacao') === 'landscape' ? 'landscape' : 'portrait';
-  const colunas = opcoes.get('colunas') === '1' ? 1 : 2;
+  const colunas = Number(opcoes.get('colunas'));
+  const imprimirCartoes = opcoes.get('estilo') === 'cards';
+  const mostrarTemas = opcoes.has('temas');
   dom.dynamicPrintPage.textContent = `@page { size: A4 ${orientacao}; margin: 12mm; }`;
   dom.printGuide.classList.toggle('is-economico', opcoes.has('economico'));
+  dom.printGuide.classList.toggle('is-cartoes', imprimirCartoes);
   dom.printTitle.textContent = opcoes.get('titulo').trim() || 'Guia de datas sazonais e comemorativas';
   const detalhes = [state.ano, mesSelecionado === 'todos' ? 'Todos os meses' : NOMES_MESES[mesSelecionado]];
   if (temaSelecionado !== 'todos') detalhes.push(TEMA_LABEL_MAP[temaSelecionado]);
@@ -245,12 +286,17 @@ function prepararImpressao() {
         const item = itens[i + coluna];
         if (!item) continue;
 
+        if (imprimirCartoes) {
+          celula.appendChild(criarCartaoSazonal(item, mostrarTemas));
+          continue;
+        }
+
         const dia = document.createElement('strong');
         dia.className = 'sazonais-print-day';
         dia.textContent = item.data.slice(8);
         celula.append(dia, item.nome);
         celula.classList.toggle('is-destaque', item._destaque);
-        if (opcoes.has('temas')) {
+        if (mostrarTemas) {
           const tema = document.createElement('small');
           tema.textContent = TEMA_LABEL_MAP[item._tema] || item._tema;
           celula.appendChild(tema);
@@ -296,50 +342,53 @@ function renderConteudo() {
     const grid = document.createElement('div');
     grid.className = 'sazonais-grid';
 
-    for (const item of itens) {
-      const [y, m, d] = item.data.split('-').map(Number);
-      const dt = new Date(y, m - 1, d);
-      const diaStr = String(d).padStart(2, '0');
-      const dowStr = DIAS_SEMANA_CURTOS[dt.getDay()];
-
-      const card = document.createElement('article');
-      card.className = item._destaque ? 'sazonal-card is-destaque' : 'sazonal-card';
-
-      const dateBox = document.createElement('div');
-      dateBox.className = 'sazonal-date-badge';
-      dateBox.innerHTML = `<span class="sazonal-day">${diaStr}</span><span class="sazonal-dow">${dowStr}</span>`;
-
-      const body = document.createElement('div');
-      body.className = 'sazonal-card-body';
-
-      const title = document.createElement('h4');
-      title.className = 'sazonal-card-title';
-      title.textContent = item.nome;
-
-      const meta = document.createElement('div');
-      meta.className = 'sazonal-card-meta';
-      const temaTag = document.createElement('span');
-      temaTag.className = 'tag';
-      temaTag.textContent = TEMA_LABEL_MAP[item._tema] || item._tema;
-      meta.appendChild(temaTag);
-
-      if (item._destaque) {
-        const starTag = document.createElement('span');
-        starTag.className = 'tag tag-destaque';
-        starTag.textContent = 'Destaque';
-        meta.appendChild(starTag);
-      }
-
-      body.append(title, meta);
-      card.append(dateBox, body);
-      grid.appendChild(card);
-    }
+    for (const item of itens) grid.appendChild(criarCartaoSazonal(item));
 
     section.appendChild(grid);
     fragment.appendChild(section);
   }
 
   dom.content.appendChild(fragment);
+}
+
+function criarCartaoSazonal(item, mostrarTemas = true) {
+  const [y, m, d] = item.data.split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  const diaStr = String(d).padStart(2, '0');
+  const dowStr = DIAS_SEMANA_CURTOS[dt.getDay()];
+
+  const card = document.createElement('article');
+  card.className = item._destaque ? 'sazonal-card is-destaque' : 'sazonal-card';
+
+  const dateBox = document.createElement('div');
+  dateBox.className = 'sazonal-date-badge';
+  dateBox.innerHTML = `<span class="sazonal-day">${diaStr}</span><span class="sazonal-dow">${dowStr}</span>`;
+
+  const body = document.createElement('div');
+  body.className = 'sazonal-card-body';
+
+  const title = document.createElement('h4');
+  title.className = 'sazonal-card-title';
+  title.textContent = item.nome;
+
+  const meta = document.createElement('div');
+  meta.className = 'sazonal-card-meta';
+  const temaTag = document.createElement('span');
+  temaTag.className = 'tag';
+  temaTag.textContent = TEMA_LABEL_MAP[item._tema] || item._tema;
+  meta.appendChild(temaTag);
+
+  if (item._destaque) {
+    const starTag = document.createElement('span');
+    starTag.className = 'tag tag-destaque';
+    starTag.textContent = 'Destaque';
+    meta.appendChild(starTag);
+  }
+
+  body.appendChild(title);
+  if (mostrarTemas) body.appendChild(meta);
+  card.append(dateBox, body);
+  return card;
 }
 
 function baixarArquivo(conteudo, nomeArquivo, mimeType) {
@@ -509,6 +558,7 @@ async function init() {
   renderMesesPills();
   registrarEventos();
   await carregarDadosAno();
+  await mostrarDatasDeHoje();
 }
 
 init();

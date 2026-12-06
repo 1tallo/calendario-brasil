@@ -44,6 +44,15 @@
       </div>
     </section>
 
+    <section id="datas-de-hoje" class="sazonais-hoje no-print" aria-labelledby="datas-de-hoje-title">
+      <div>
+        <h3 id="datas-de-hoje-title">Datas de hoje</h3>
+        <p id="hoje-status" role="status">Carregando datas de hoje…</p>
+        <ul id="hoje-datas" hidden></ul>
+      </div>
+      <a id="compartilhar-hoje" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer" hidden>Compartilhar no WhatsApp</a>
+    </section>
+
     <section class="controls-card no-print" aria-label="Filtros do catálogo sazonal">
       <div class="sazonais-tools-heading">
         <h3>Filtrar datas</h3>
@@ -66,10 +75,18 @@
           </select>
         </div>
         <div class="control-group">
+          <label for="custom-print-format">Estilo do guia</label>
+          <select id="custom-print-format" name="estilo">
+            <option value="lista">Lista</option>
+            <option value="cards">Cartões</option>
+          </select>
+        </div>
+        <div class="control-group">
           <label for="custom-print-columns">Colunas</label>
           <select id="custom-print-columns" name="colunas">
             <option value="2">Duas colunas</option>
             <option value="1">Uma coluna</option>
+            <option value="3">Três colunas</option>
           </select>
         </div>
         <div class="sazonais-print-checks">
