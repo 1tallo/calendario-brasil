@@ -252,7 +252,8 @@ function prepararImpressao() {
   const opcoes = new FormData(dom.printOptions);
   const orientacao = opcoes.get('orientacao') === 'landscape' ? 'landscape' : 'portrait';
   const colunas = Number(opcoes.get('colunas'));
-  const imprimirCartoes = opcoes.get('estilo') === 'cards';
+  const estilo = opcoes.get('estilo');
+  const imprimirCartoes = estilo === 'cards' || (estilo === 'exibicao' && layoutMode === 'cards');
   const mostrarTemas = opcoes.has('temas');
   dom.dynamicPrintPage.textContent = `@page { size: A4 ${orientacao}; margin: 12mm; }`;
   dom.printGuide.classList.toggle('is-economico', opcoes.has('economico'));
