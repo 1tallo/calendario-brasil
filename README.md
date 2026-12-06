@@ -13,7 +13,11 @@ Feriados nacionais, estaduais e municipais, pontos facultativos e datas sazonais
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 
-[Visão geral](#visao-geral) · [Portal](#portal) · [API](#api) · [Instalação](#instalacao) · [Contribuir](#contribuir)
+[![Acessar portal](https://img.shields.io/badge/ACESSAR_PORTAL-15803D?style=for-the-badge&logo=googlechrome&logoColor=white)](https://1tallo.github.io/calendario-brasil/index.html)
+[![Explorar API](https://img.shields.io/badge/EXPLORAR_API-2563EB?style=for-the-badge&logo=json&logoColor=white)](https://1tallo.github.io/calendario-brasil/api.html)
+[![Sugerir melhoria](https://img.shields.io/badge/CONTRIBUIR-343A40?style=for-the-badge&logo=github&logoColor=white)](https://github.com/1tallo/calendario-brasil/issues/new/choose)
+
+[Visão geral](#visao-geral) · [Portal](#portal) · [Galeria](#galeria) · [API](#api) · [Instalação](#instalacao) · [Contribuir](#contribuir)
 
 </div>
 
@@ -54,12 +58,41 @@ Quatro páginas integradas, construídas em JavaScript puro, com recursos para c
 
 | Página | Recursos |
 | --- | --- |
-| 📅 **[Calendário](src/index.html)** | Capa executiva, visualização anual e mensal, resumo de datas e detector de feriadões. |
-| 🎉 **[Datas sazonais](src/sazonais.html)** | Catálogo de mais de 740 datas, exportação CSV e ICS e guia para impressão A4. |
-| 🖨️ **[Estúdio de impressão](src/impressao.html)** | Personalização de imagens, cores, fontes e opções de impressão em retrato, paisagem e preto e branco. |
-| ⚡ **[Documentação da API](src/api.html)** | Gerador de URLs, exemplos de integração e visualização das respostas JSON. |
+| 📅 **[Calendário](https://1tallo.github.io/calendario-brasil/index.html)** | Visualizações anual e mensal, filtros por localidade e detector de feriadões. |
+| 🎉 **[Datas sazonais](https://1tallo.github.io/calendario-brasil/sazonais.html)** | Catálogo de mais de 740 datas, filtros por mês e tema, exportação CSV e ICS e guia A4 personalizável. |
+| 🖨️ **[Estúdio de impressão](https://1tallo.github.io/calendario-brasil/impressao.html)** | Personalização de imagens, cores, fontes e opções de impressão em retrato, paisagem e preto e branco. |
+| ⚡ **[Documentação da API](https://1tallo.github.io/calendario-brasil/api.html)** | Gerador de URLs, exemplos de integração e visualização das respostas JSON. |
 
-> As páginas acima apontam para os arquivos-fonte do repositório. Para utilizar a interface interativa, abra o portal publicado no GitHub Pages ou execute o projeto localmente conforme as instruções abaixo.
+Em **Datas sazonais**, use **Personalizar guia** para definir o título, a orientação do papel, uma ou duas colunas, a exibição dos temas e o modo preto e branco. **Imprimir guia A4** usa os filtros ativos e repete o cabeçalho do mês quando a lista continua na página seguinte.
+
+<a id="galeria"></a>
+## 📸 Conheça o sistema
+
+Capturas da interface publicada. Clique nas imagens para abrir a página correspondente.
+
+<div align="center">
+  <a href="https://1tallo.github.io/calendario-brasil/index.html"><img src="docs/screenshots/calendario.jpg" alt="Tela do calendário brasileiro com filtros e feriados" width="100%"></a>
+  <p><strong>Calendário interativo</strong> · Visualização anual e mensal, filtros por localidade e feriadões.</p>
+</div>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://1tallo.github.io/calendario-brasil/sazonais.html"><img src="docs/screenshots/sazonais.jpg" alt="Catálogo de datas sazonais" width="100%"></a><br>
+      <strong>Datas sazonais</strong><br><sub>Filtros, exportações e personalização do guia A4.</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://1tallo.github.io/calendario-brasil/impressao.html"><img src="docs/screenshots/impressao.jpg" alt="Estúdio de impressão de calendários" width="100%"></a><br>
+      <strong>Estúdio de impressão</strong><br><sub>Personalização visual e impressão A4.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <a href="https://1tallo.github.io/calendario-brasil/api.html"><img src="docs/screenshots/api.jpg" alt="Documentação interativa da API JSON" width="100%"></a><br>
+      <strong>API para desenvolvedores</strong><br><sub>Construtor de endpoints, snippets e visualização JSON.</sub>
+    </td>
+  </tr>
+</table>
 
 <a id="api"></a>
 ## ⚡ API estática — v1
@@ -84,13 +117,13 @@ Todos os caminhos abaixo são relativos à URL base do projeto publicado (ou ao 
 
 ### Primeira requisição
 
-Com o servidor local em execução:
+Consulte a API publicada diretamente:
 
 ```bash
-curl http://localhost:4173/api/v1/meta.json
+curl https://1tallo.github.io/calendario-brasil/api/v1/meta.json
 ```
 
-Para consumir a API publicada, substitua `http://localhost:4173` pela URL base do seu GitHub Pages, incluindo o nome do repositório quando necessário.
+URL base: `https://1tallo.github.io/calendario-brasil/api/v1`. Para desenvolvimento local, substitua `https://1tallo.github.io/calendario-brasil` por `http://localhost:4173`.
 
 ### Exemplos de integração
 
@@ -100,7 +133,7 @@ Para consumir a API publicada, substitua `http://localhost:4173` pela URL base d
 <br>
 
 ```javascript
-const BASE_URL = 'http://localhost:4173/api/v1';
+const BASE_URL = 'https://1tallo.github.io/calendario-brasil/api/v1';
 const ano = new Date().getFullYear();
 
 async function consultarFeriados() {
@@ -132,7 +165,7 @@ import json
 from datetime import date
 from urllib.request import urlopen
 
-base_url = 'http://localhost:4173/api/v1'
+base_url = 'https://1tallo.github.io/calendario-brasil/api/v1'
 ano = date.today().year
 
 with urlopen(f'{base_url}/{ano}/nacionais.json', timeout=10) as resposta:
@@ -151,7 +184,7 @@ for item in datas:
 <br>
 
 ```javascript
-const BASE_URL = 'http://localhost:4173/api/v1';
+const BASE_URL = 'https://1tallo.github.io/calendario-brasil/api/v1';
 const ano = new Date().getFullYear();
 const uf = 'PE';
 const codigoIBGE = '2611606';
@@ -377,7 +410,7 @@ Cada contribuição ajuda a ampliar a cobertura de feriados e datas do país. Vo
 
 ### Sugerir uma data ou lei
 
-Abra **Issues → New Issue → Sugerir nova data, feriado ou lei** no repositório, ou utilize a opção de sugestão disponível no portal.
+Abra **[Issues → New Issue](https://github.com/1tallo/calendario-brasil/issues/new/choose) → Sugerir nova data, feriado ou lei** no repositório, ou utilize a opção de sugestão disponível no portal.
 
 Informe sempre que possível:
 
