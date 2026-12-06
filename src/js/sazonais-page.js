@@ -251,9 +251,9 @@ function prepararImpressao() {
 
   const opcoes = new FormData(dom.printOptions);
   const orientacao = opcoes.get('orientacao') === 'landscape' ? 'landscape' : 'portrait';
-  const colunas = Number(opcoes.get('colunas'));
   const estilo = opcoes.get('estilo');
   const imprimirCartoes = estilo === 'cards' || (estilo === 'exibicao' && layoutMode === 'cards');
+  const colunas = Number(opcoes.get('colunas')) || (imprimirCartoes ? 3 : 2);
   const mostrarTemas = opcoes.has('temas');
   dom.dynamicPrintPage.textContent = `@page { size: A4 ${orientacao}; margin: 12mm; }`;
   dom.printGuide.classList.toggle('is-economico', opcoes.has('economico'));
@@ -277,6 +277,12 @@ function prepararImpressao() {
     const titulo = document.createElement('th');
     titulo.colSpan = colunas;
     titulo.textContent = NOMES_MESES[mes];
+    if (imprimirCartoes) {
+      const total = document.createElement('span');
+      total.className = 'sazonais-print-month-count';
+      total.textContent = `${itens.length} ${itens.length === 1 ? 'data' : 'datas'}`;
+      titulo.appendChild(total);
+    }
     cabecalho.appendChild(titulo);
     const corpo = tabela.createTBody();
 
@@ -288,6 +294,7 @@ function prepararImpressao() {
         if (!item) continue;
 
         if (imprimirCartoes) {
+          celula.classList.toggle('is-destaque', item._destaque);
           celula.appendChild(criarCartaoSazonal(item, mostrarTemas));
           continue;
         }

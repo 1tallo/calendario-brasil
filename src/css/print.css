@@ -371,22 +371,46 @@
     font-weight: 400;
   }
 
+  .sazonais-print-guide.is-cartoes table {
+    border-spacing: 1.5mm;
+  }
+
+  .sazonais-print-guide.is-cartoes th {
+    padding-inline: 0;
+    background: transparent;
+    font: 400 13pt Georgia, serif;
+  }
+
+  .sazonais-print-month-count {
+    float: right;
+    padding: 0.5mm 1.5mm;
+    border-radius: 8pt;
+    background: var(--guide-fill);
+    font: 400 8pt / 1.3 system-ui, sans-serif;
+  }
+
   .sazonais-print-guide.is-cartoes td {
-    padding: 0.9mm;
+    padding: 0;
     border: 0;
   }
 
-  .is-cartoes .sazonal-card {
-    padding: 1.5mm;
-    gap: 1.4mm;
+  .sazonais-print-guide.is-cartoes td:not(:empty) {
     border: 0.45pt solid var(--guide-rule);
     border-radius: 2mm;
     background: var(--guide-fill);
   }
 
-  .is-cartoes .sazonal-card.is-destaque {
+  .sazonais-print-guide.is-cartoes td.is-destaque {
     border-inline-start: 1.7pt solid var(--cor-catalogo);
     background: var(--cor-catalogo-bg);
+  }
+
+  .is-cartoes .sazonal-card,
+  .is-cartoes .sazonal-card.is-destaque {
+    padding: 1.5mm;
+    gap: 1.4mm;
+    border: 0;
+    background: transparent;
   }
 
   .is-cartoes .sazonal-date-badge {
@@ -398,6 +422,12 @@
   .is-cartoes .sazonal-card-title,
   .is-cartoes .sazonal-day {
     font-size: 8.5pt;
+  }
+
+  .is-cartoes .sazonal-card-title,
+  .is-cartoes .sazonal-card-meta .tag {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .is-cartoes .sazonal-dow,
@@ -414,5 +444,10 @@
     color: #000;
     background: transparent;
     border-color: var(--guide-rule);
+  }
+
+  .sazonais-print-guide.is-cartoes.is-economico td.is-destaque {
+    border-inline-start-color: #333;
+    background: transparent;
   }
 }
