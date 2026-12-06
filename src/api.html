@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentação da API JSON — Calendário Brasil</title>
+  <meta name="description" content="API estática gratuita em JSON com CORS liberado para consulta de feriados nacionais, estaduais, municipais (IBGE) e datas comemorativas do Brasil." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand brand-link">
+        <span class="brand-badge" aria-hidden="true">BR</span>
+        <div>
+          <h1>Calendário Brasil</h1>
+          <p class="brand-subtitle">Feriados, Datas Comemorativas &amp; API Estática JSON</p>
+        </div>
+      </a>
+      <nav class="header-nav" aria-label="Navegação principal">
+        <a href="index.html" class="nav-link">Calendário</a>
+        <a href="impressao.html" class="nav-link">Impressão A4</a>
+        <a href="api.html" class="nav-link active" aria-current="page">Documentação da API</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Seleção de Contexto para Gerar URLs Dinâmicas -->
+    <section class="controls-card" aria-label="Selecionar contexto da API">
+      <div class="page-intro">
+        <div>
+          <h2>Construtor Dinâmico de Endpoints</h2>
+          <p>Escolha o Ano, Estado e Município para gerar as URLs e exemplos prontos para sua aplicação.</p>
+        </div>
+        <span class="badge-free">100% Gratuita &bull; Sem API Key &bull; CORS Liberado</span>
+      </div>
+
+      <div class="controls-grid api-controls-grid">
+        <div class="control-group">
+          <label for="select-ano">Ano</label>
+          <select id="select-ano" aria-label="Selecionar ano"></select>
+        </div>
+
+        <div class="control-group">
+          <label for="select-uf">Estado (UF)</label>
+          <select id="select-uf" aria-label="Selecionar estado">
+            <option value="">Todos (apenas nacionais)</option>
+          </select>
+        </div>
+
+        <div class="control-group control-municipio">
+          <label for="input-municipio">Município (Base IBGE)</label>
+          <div class="autocomplete-wrapper">
+            <input
+              type="text"
+              id="input-municipio"
+              placeholder="Buscar entre 5.571 municípios do IBGE..."
+              autocomplete="off"
+              aria-autocomplete="list"
+              aria-controls="municipio-suggestions"
+              aria-expanded="false"
+            />
+            <button type="button" id="btn-limpar-municipio" class="btn-clear-input" title="Limpar município" aria-label="Limpar município" hidden>&times;</button>
+            <ul id="municipio-suggestions" class="autocomplete-list" role="listbox" hidden></ul>
+          </div>
+          <small id="municipio-status" class="helper-text">Carregando base oficial do IBGE...</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Endpoints e Exemplos -->
+    <section id="api-docs-section" class="api-docs-card" aria-label="Documentação da API Estática">
+      <div class="api-docs-header">
+        <div>
+          <h2>Endpoints Disponíveis</h2>
+          <p>URLs e exemplos atualizados dinamicamente para a seleção atual (<strong id="api-context-label">2026</strong>).</p>
+        </div>
+      </div>
+
+      <div id="api-endpoints-list" class="endpoints-list"></div>
+
+      <div class="code-examples">
+        <div class="code-tabs" role="tablist">
+          <button type="button" class="code-tab active" data-tab="fetch" role="tab" aria-selected="true">JavaScript (fetch)</button>
+          <button type="button" class="code-tab" data-tab="curl" role="tab" aria-selected="false">cURL</button>
+          <button type="button" class="code-tab" data-tab="preview" role="tab" aria-selected="false">Resposta JSON (ao vivo)</button>
+        </div>
+        <div class="code-panel">
+          <button type="button" id="btn-copy-snippet" class="btn-copy-code">Copiar</button>
+          <pre><code id="api-code-output"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contrato de Dados (JSON Schema) -->
+    <section class="api-docs-card" aria-label="Contrato de Dados JSON Schema">
+      <div class="api-docs-header">
+        <div>
+          <h2>Contrato de Dados (JSON Schema)</h2>
+          <p>Todos os registros entregues em <code>/api/v1/{ano}/...</code> seguem estritamente esta estrutura.</p>
+        </div>
+      </div>
+
+      <div class="schema-table-wrap">
+        <table class="schema-table">
+          <thead>
+            <tr>
+              <th>Campo</th>
+              <th>Tipo</th>
+              <th>Regra / Valores Permitidos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>data</code></td>
+              <td><code>string</code></td>
+              <td>Formato ISO <code>YYYY-MM-DD</code>.</td>
+            </tr>
+            <tr>
+              <td><code>nome</code></td>
+              <td><code>string</code></td>
+              <td>Nome oficial ou tradicional da data/feriado.</td>
+            </tr>
+            <tr>
+              <td><code>tipo</code></td>
+              <td><code>enum</code></td>
+              <td><code>"feriado"</code> | <code>"ponto_facultativo"</code> | <code>"comemorativa"</code> | <code>"sazonal"</code>.</td>
+            </tr>
+            <tr>
+              <td><code>abrangencia</code></td>
+              <td><code>enum</code></td>
+              <td><code>"nacional"</code> | <code>"estadual"</code> | <code>"municipal"</code>.</td>
+            </tr>
+            <tr>
+              <td><code>estado</code></td>
+              <td><code>string | null</code></td>
+              <td>Sigla UF com 2 letras maiúsculas (ou <code>null</code> se <code>nacional</code>).</td>
+            </tr>
+            <tr>
+              <td><code>municipio</code></td>
+              <td><code>string | null</code></td>
+              <td>Nome oficial do município (ou <code>null</code> se não for <code>municipal</code>).</td>
+            </tr>
+            <tr>
+              <td><code>codigo_ibge</code></td>
+              <td><code>string | null</code></td>
+              <td>Código IBGE de 7 dígitos (ou <code>null</code> se não for <code>municipal</code>).</td>
+            </tr>
+            <tr>
+              <td><code>categorias</code></td>
+              <td><code>string[]</code></td>
+              <td>Lista de tags temáticas (ex.: <code>["religioso", "padroeiro"]</code>).</td>
+            </tr>
+            <tr>
+              <td><code>recorrencia</code></td>
+              <td><code>enum</code></td>
+              <td><code>"fixa"</code> | <code>"movel"</code>.</td>
+            </tr>
+            <tr>
+              <td><code>lei</code></td>
+              <td><code>string | null</code></td>
+              <td>Referência à lei ou decreto que institui o feriado.</td>
+            </tr>
+            <tr>
+              <td><code>descricao</code></td>
+              <td><code>string</code></td>
+              <td>Explicação contextual da data comemorativa ou feriado.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Calendário Brasil &mdash; API Estática JSON hospedada no GitHub Pages.</p>
+      <p><a href="index.html">Ir para o Calendário</a> &bull; <a href="impressao.html">Central de Impressão A4</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/api-page.js"></script>
+</body>
+</html>

@@ -22,6 +22,111 @@ export const LABELS_ABRANGENCIA = {
   municipal: 'Municipal'
 };
 
+const NOMES_RESUMIDOS = {
+  'Confraternização Universal': 'Ano Novo',
+  'Dia Internacional da Mulher': 'Dia da Mulher',
+  'Alusivo ao Dia Internacional da Mulher': 'Dia da Mulher',
+  'Dia Mundial do Trabalho': 'Dia do Trabalho',
+  'Dia Mundial do Meio Ambiente': 'Dia do Meio Ambiente',
+  'Dia Nacional de Zumbi e da Consciência Negra': 'Consciência Negra',
+  'Dia da Consciência Negra (Feriado Estadual de MT)': 'Consciência Negra',
+  'Sexta-feira Santa (Paixão de Cristo)': 'Sexta-feira Santa',
+  'Domingo de Páscoa': 'Páscoa',
+  'Segunda-feira de Carnaval': 'Carnaval (Seg.)',
+  'Quarta-feira de Cinzas': 'Quarta de Cinzas',
+  'Carnaval (Feriado Estadual do RJ)': 'Carnaval',
+  'Data Magna de Pernambuco (Revolução Pernambucana de 1817)': 'Revolução Pernambucana',
+  'Data Magna do Ceará (Abolição da Escravidão no Ceará)': 'Abolição no Ceará',
+  'Data Magna de Minas Gerais': 'Data Magna de MG',
+  'Data Magna de Santa Catarina (Criação da Capitania)': 'Data Magna de SC',
+  'Revolução Constitucionalista de 1932': 'Rev. Constitucionalista',
+  'Dia do Gaúcho (Revolução Farroupilha)': 'Revolução Farroupilha',
+  'Adesão do Maranhão à Independência do Brasil': 'Adesão do MA',
+  'Adesão do Grão-Pará à Independência do Brasil': 'Adesão do Grão-Pará',
+  'Elevação do Amazonas à Categoria de Província': 'Elevação do Amazonas',
+  'Emancipação Política de Alagoas': 'Emancipação de AL',
+  'Emancipação Política do Paraná': 'Emancipação do PR',
+  'Emancipação Política de Sergipe': 'Emancipação de SE',
+  'Criação do Território Federal do Amapá': 'Criação do Amapá',
+  'Criação do Estado de Mato Grosso do Sul': 'Criação de MS',
+  'Criação do Estado de Rondônia': 'Criação de RO',
+  'Criação do Estado de Roraima': 'Criação de RR',
+  'Criação do Estado do Tocantins': 'Criação de TO',
+  'Assinatura do Tratado de Petrópolis': 'Tratado de Petrópolis',
+  'Fundação do Estado da Paraíba e Dia de Nossa Senhora das Neves': 'Fundação da PB',
+  'Mártires de Cunhaú e Uruaçu': 'Mártires de Cunhaú',
+  'Aniversário de Jaboatão dos Guararapes': 'Aniv. de Jaboatão',
+  'Festa da Pitomba (Nossa Senhora dos Prazeres)': 'Festa da Pitomba',
+  'Aniversário de Vitória e Nossa Senhora da Vitória': 'Aniv. de Vitória',
+  'Aniversário de São Luís (Natividade de Nossa Senhora)': 'Aniv. de São Luís',
+  'Corpus Christi (Feriado Municipal de BH)': 'Corpus Christi',
+  'Dia do Servidor Público': 'Dia do Servidor Público',
+  'Dia de Nossa Senhora Aparecida': 'N. Sra. Aparecida',
+  'Nossa Senhora Aparecida': 'N. Sra. Aparecida',
+  'Dia de Nossa Senhora do Carmo': 'N. Sra. do Carmo',
+  'Dia de Nossa Senhora da Conceição': 'N. Sra. da Conceição',
+  'Nossa Senhora da Conceição da Praia': 'N. Sra. da Conceição',
+  'Dia de Nossa Senhora dos Prazeres': 'N. Sra. dos Prazeres',
+  'Dia de Nossa Senhora da Assunção': 'N. Sra. da Assunção',
+  'Assunção de Nossa Senhora': 'Assunção de N. Sra.',
+  'Dia de Nossa Senhora Auxiliadora': 'N. Sra. Auxiliadora',
+  'Dia de Nossa Senhora da Luz dos Pinhais': 'N. Sra. da Luz',
+  'Dia de Nossa Senhora da Apresentação': 'N. Sra. Apresentação',
+  'Dia de Nossa Senhora dos Navegantes': 'N. Sra. Navegantes',
+  'Dia de Nossa Senhora das Dores': 'N. Sra. das Dores',
+  'Dia de Nossa Senhora da Penha': 'N. Sra. da Penha',
+  'Nossa Senhora da Natividade': 'N. Sra. da Natividade',
+  'Dia de Santa Catarina de Alexandria': 'Sta. Catarina de Alex.',
+  'Dia de São Salvador do Mundo': 'São Salvador do Mundo',
+  'Dia de São Sebastião': 'São Sebastião',
+  'Dia de São José': 'São José',
+  'Dia de São Jorge': 'São Jorge',
+  'Dia de Santo Amaro': 'Santo Amaro',
+  'Dia de Santo Antônio': 'Santo Antônio',
+  'Dia de São João': 'São João',
+  'Dia de São Pedro': 'São Pedro',
+  'Dia de Santos Reis': 'Santos Reis',
+  'Dia do Saci e Halloween': 'Dia do Saci / Halloween',
+  'Dia do Folclore Brasileiro': 'Dia do Folclore',
+  'Dia dos Povos Indígenas': 'Povos Indígenas',
+  'Véspera de Ano Novo': 'Véspera de Ano Novo'
+};
+
+/**
+ * Resume nomes extensos de feriados/datas para exibição limpa nos rodapés mensais e impressão A4.
+ */
+export function resumirNomeData(nome) {
+  const original = String(nome || '').trim();
+  if (!original) return '';
+  if (NOMES_RESUMIDOS[original]) return NOMES_RESUMIDOS[original];
+
+  let curto = original
+    .replace(/\s*\([^)]*\)\s*/g, ' ')
+    .replace(/^Dia de Nossa Senhora\s+/i, 'N. Sra. ')
+    .replace(/^Nossa Senhora\s+/i, 'N. Sra. ')
+    .replace(/^Aniversário de\s+/i, 'Aniv. de ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (curto.length > 28) {
+    curto = `${curto.slice(0, 27).trim()}…`;
+  }
+  return curto;
+}
+
+/**
+ * Rótulo curto exibido entre parênteses nos resumos mensais e impressão.
+ */
+export function getShortScopeLabel(ev) {
+  if (ev.tipo === 'feriado') {
+    return LABELS_ABRANGENCIA[ev.abrangencia] || 'Feriado';
+  }
+  if (ev.tipo === 'ponto_facultativo') return 'Ponto Facultativo';
+  if (ev.tipo === 'comemorativa') return 'Comemorativo';
+  if (ev.tipo === 'sazonal') return 'Sazonal';
+  return ev.tipo;
+}
+
 /**
  * Retorna a chave de estilo visual predominante para um evento.
  */
@@ -77,51 +182,75 @@ function getHojeISO() {
   return formatISO(agora.getFullYear(), agora.getMonth(), agora.getDate());
 }
 
+function coletarEventosDoMes(ano, mes, totalDias, eventosPorData) {
+  const listaMes = [];
+  for (let dia = 1; dia <= totalDias; dia++) {
+    const dataISO = formatISO(ano, mes, dia);
+    const listaDia = eventosPorData.get(dataISO);
+    if (listaDia && listaDia.length > 0) {
+      for (const ev of listaDia) {
+        listaMes.push({ dia, dataISO, ev, listaDia });
+      }
+    }
+  }
+  return listaMes;
+}
+
 /**
- * Renderiza a Visão Anual (grade 3x4 com os 12 meses).
+ * Renderiza a Visão Anual (grade 3x4 com os 12 meses + resumo de datas embaixo de cada mês).
+ * variant: 'web' (interativo) | 'print' (folha A4 limpa inspirada no layout clássico)
  */
-export function renderAnnualCalendar({ container, ano, eventosPorData, onSelectDay, onSelectMonth }) {
+export function renderAnnualCalendar({
+  container,
+  ano,
+  eventosPorData,
+  onSelectDay,
+  onSelectMonth,
+  variant = 'web'
+}) {
   const hojeISO = getHojeISO();
+  const isPrint = variant === 'print';
   container.innerHTML = '';
 
   const fragment = document.createDocumentFragment();
 
   for (let mes = 0; mes < 12; mes++) {
     const card = document.createElement('article');
-    card.className = 'month-card';
+    card.className = isPrint ? 'month-card month-card-print' : 'month-card';
 
     const primeiroDiaSemana = new Date(ano, mes, 1).getDay();
     const totalDias = new Date(ano, mes + 1, 0).getDate();
-
-    let qtdEventosMes = 0;
-    for (let d = 1; d <= totalDias; d++) {
-      const lista = eventosPorData.get(formatISO(ano, mes, d));
-      if (lista) qtdEventosMes += lista.length;
-    }
+    const eventosMes = coletarEventosDoMes(ano, mes, totalDias, eventosPorData);
 
     const header = document.createElement('div');
     header.className = 'month-card-header';
 
-    const btnTitulo = document.createElement('button');
-    btnTitulo.type = 'button';
-    btnTitulo.className = 'month-card-title';
-    btnTitulo.textContent = NOMES_MESES[mes];
-    btnTitulo.title = `Abrir visão mensal de ${NOMES_MESES[mes]} de ${ano}`;
-    btnTitulo.addEventListener('click', () => onSelectMonth(mes));
+    if (isPrint) {
+      const titulo = document.createElement('h3');
+      titulo.className = 'month-card-title-print';
+      titulo.textContent = NOMES_MESES[mes];
+      header.appendChild(titulo);
+    } else {
+      const btnTitulo = document.createElement('button');
+      btnTitulo.type = 'button';
+      btnTitulo.className = 'month-card-title';
+      btnTitulo.textContent = NOMES_MESES[mes];
+      btnTitulo.title = `Abrir visão mensal de ${NOMES_MESES[mes]} de ${ano}`;
+      btnTitulo.addEventListener('click', () => onSelectMonth?.(mes));
 
-    const badge = document.createElement('span');
-    badge.className = 'month-count-badge';
-    badge.textContent = qtdEventosMes === 1 ? '1 data' : `${qtdEventosMes} datas`;
+      const badge = document.createElement('span');
+      badge.className = 'month-count-badge';
+      badge.textContent = eventosMes.length === 1 ? '1 data' : `${eventosMes.length} datas`;
 
-    header.append(btnTitulo, badge);
+      header.append(btnTitulo, badge);
+    }
     card.appendChild(header);
 
     const weekdaysRow = document.createElement('div');
     weekdaysRow.className = 'mini-weekdays';
     for (const wd of DIAS_SEMANA_CURTOS) {
       const span = document.createElement('span');
-      span.textContent = wd[0];
-      span.title = wd;
+      span.textContent = wd;
       weekdaysRow.appendChild(span);
     }
     card.appendChild(weekdaysRow);
@@ -139,40 +268,95 @@ export function renderAnnualCalendar({ container, ano, eventosPorData, onSelectD
       const dataISO = formatISO(ano, mes, dia);
       const eventos = eventosPorData.get(dataISO) || [];
       const diaSemana = (primeiroDiaSemana + dia - 1) % 7;
-
-      const btnDia = document.createElement('button');
-      btnDia.type = 'button';
-      btnDia.className = 'mini-day';
-      if (diaSemana === 0 || diaSemana === 6) btnDia.classList.add('is-weekend');
-      if (dataISO === hojeISO) btnDia.classList.add('is-today');
-
       const primaryKey = getPrimaryStyleKey(eventos);
-      if (primaryKey) {
-        btnDia.classList.add(`has-${primaryKey}`);
-        btnDia.title = eventos.map((e) => e.nome).join(' • ');
-      }
 
-      const numSpan = document.createElement('span');
-      numSpan.textContent = String(dia);
-      btnDia.appendChild(numSpan);
+      if (isPrint) {
+        const cell = document.createElement('div');
+        cell.className = 'mini-day mini-day-print';
+        if (diaSemana === 0) cell.classList.add('is-sunday');
+        if (primaryKey) cell.classList.add(`has-${primaryKey}`);
+        cell.textContent = String(dia);
+        daysGrid.appendChild(cell);
+      } else {
+        const btnDia = document.createElement('button');
+        btnDia.type = 'button';
+        btnDia.className = 'mini-day';
+        if (diaSemana === 0 || diaSemana === 6) btnDia.classList.add('is-weekend');
+        if (dataISO === hojeISO) btnDia.classList.add('is-today');
 
-      if (eventos.length > 0) {
-        const dotsWrap = document.createElement('span');
-        dotsWrap.className = 'mini-dots';
-        const estilosUnicos = [...new Set(eventos.map(getEventStyleKey))].slice(0, 3);
-        for (const key of estilosUnicos) {
-          const dot = document.createElement('span');
-          dot.className = `dot dot-${key}`;
-          dotsWrap.appendChild(dot);
+        if (primaryKey) {
+          btnDia.classList.add(`has-${primaryKey}`);
+          btnDia.title = eventos.map((e) => e.nome).join(' • ');
         }
-        btnDia.appendChild(dotsWrap);
-      }
 
-      btnDia.addEventListener('click', () => onSelectDay(dataISO, eventos));
-      daysGrid.appendChild(btnDia);
+        const numSpan = document.createElement('span');
+        numSpan.textContent = String(dia);
+        btnDia.appendChild(numSpan);
+
+        if (eventos.length > 0) {
+          const dotsWrap = document.createElement('span');
+          dotsWrap.className = 'mini-dots';
+          const estilosUnicos = [...new Set(eventos.map(getEventStyleKey))].slice(0, 3);
+          for (const key of estilosUnicos) {
+            const dot = document.createElement('span');
+            dot.className = `dot dot-${key}`;
+            dotsWrap.appendChild(dot);
+          }
+          btnDia.appendChild(dotsWrap);
+        }
+
+        btnDia.addEventListener('click', () => onSelectDay?.(dataISO, eventos));
+        daysGrid.appendChild(btnDia);
+      }
     }
 
     card.appendChild(daysGrid);
+
+    // Rodapé compacto com os nomes resumidos dos feriados/datas do mês
+    const footer = document.createElement('div');
+    footer.className = 'month-events-footer';
+
+    if (eventosMes.length > 0) {
+      const temFeriadoOuFacultativo = eventosMes.some(
+        ({ ev }) => ev.tipo === 'feriado' || ev.tipo === 'ponto_facultativo'
+      );
+      const heading = document.createElement('div');
+      heading.className = 'month-events-heading';
+      heading.textContent = temFeriadoOuFacultativo ? 'Feriados:' : 'Datas:';
+      footer.appendChild(heading);
+
+      const ul = document.createElement('ul');
+      ul.className = 'month-events-list';
+
+      for (const { dia, dataISO, ev, listaDia } of eventosMes) {
+        const li = document.createElement('li');
+        li.className = `month-event-line event-type-${getEventStyleKey(ev)}`;
+        const nomeCurto = resumirNomeData(ev.nome);
+        const escopoCurto = getShortScopeLabel(ev);
+
+        if (isPrint) {
+          li.innerHTML = `<strong>${dia}</strong> - ${escapeHTML(nomeCurto)} <span class="event-scope-muted">(${escapeHTML(escopoCurto)})</span>`;
+        } else {
+          const btnLinha = document.createElement('button');
+          btnLinha.type = 'button';
+          btnLinha.className = 'month-event-btn';
+          btnLinha.title = `${ev.nome}${ev.lei ? ' — ' + ev.lei : ''}`;
+          btnLinha.innerHTML = `<span class="dot dot-${getEventStyleKey(ev)}"></span><span><strong>${dia}</strong> - ${escapeHTML(nomeCurto)} <span class="event-scope-muted">(${escapeHTML(escopoCurto)})</span></span>`;
+          btnLinha.addEventListener('click', () => onSelectDay?.(dataISO, listaDia));
+          li.appendChild(btnLinha);
+        }
+        ul.appendChild(li);
+      }
+
+      footer.appendChild(ul);
+    } else if (!isPrint) {
+      const vazio = document.createElement('div');
+      vazio.className = 'month-events-empty';
+      vazio.textContent = 'Sem datas nos filtros';
+      footer.appendChild(vazio);
+    }
+
+    card.appendChild(footer);
     fragment.appendChild(card);
   }
 
@@ -182,8 +366,16 @@ export function renderAnnualCalendar({ container, ano, eventosPorData, onSelectD
 /**
  * Renderiza a Visão Mensal (grade expandida estilo planner).
  */
-export function renderMonthlyCalendar({ container, ano, mes, eventosPorData, onSelectDay }) {
+export function renderMonthlyCalendar({
+  container,
+  ano,
+  mes,
+  eventosPorData,
+  onSelectDay,
+  variant = 'web'
+}) {
   const hojeISO = getHojeISO();
+  const isPrint = variant === 'print';
   container.innerHTML = '';
 
   const weekdaysRow = document.createElement('div');
@@ -214,11 +406,11 @@ export function renderMonthlyCalendar({ container, ano, mes, eventosPorData, onS
     const eventos = eventosPorData.get(dataISO) || [];
     const diaSemana = i % 7;
 
-    const cell = document.createElement('button');
-    cell.type = 'button';
+    const cell = document.createElement(isPrint ? 'div' : 'button');
+    if (!isPrint) cell.type = 'button';
     cell.className = 'planner-cell';
     if (diaSemana === 0 || diaSemana === 6) cell.classList.add('is-weekend');
-    if (dataISO === hojeISO) cell.classList.add('is-today');
+    if (!isPrint && dataISO === hojeISO) cell.classList.add('is-today');
 
     const num = document.createElement('span');
     num.className = 'planner-day-num';
@@ -231,14 +423,16 @@ export function renderMonthlyCalendar({ container, ano, mes, eventosPorData, onS
       for (const ev of eventos) {
         const pill = document.createElement('span');
         pill.className = `event-pill pill-${getEventStyleKey(ev)}`;
-        pill.textContent = ev.nome;
+        pill.textContent = isPrint ? resumirNomeData(ev.nome) : ev.nome;
         pill.title = `${ev.nome} (${LABELS_ABRANGENCIA[ev.abrangencia] || ev.abrangencia})`;
         list.appendChild(pill);
       }
       cell.appendChild(list);
     }
 
-    cell.addEventListener('click', () => onSelectDay(dataISO, eventos));
+    if (!isPrint && onSelectDay) {
+      cell.addEventListener('click', () => onSelectDay(dataISO, eventos));
+    }
     daysGrid.appendChild(cell);
   }
 
@@ -246,7 +440,37 @@ export function renderMonthlyCalendar({ container, ano, mes, eventosPorData, onS
 }
 
 /**
- * Renderiza a página 2 opcional de impressão (lista detalhada do ano).
+ * Renderiza rodapé resumo abaixo do planner mensal na impressão A4 Paisagem.
+ */
+export function renderMonthlyPrintFooter({ container, ano, mes, eventosPorData }) {
+  container.innerHTML = '';
+  const totalDias = new Date(ano, mes + 1, 0).getDate();
+  const eventosMes = coletarEventosDoMes(ano, mes, totalDias, eventosPorData);
+
+  if (eventosMes.length === 0) {
+    container.hidden = true;
+    return;
+  }
+
+  container.hidden = false;
+  const title = document.createElement('span');
+  title.className = 'monthly-print-footer-title';
+  title.textContent = `Datas de ${NOMES_MESES[mes]}:`;
+
+  const list = document.createElement('div');
+  list.className = 'monthly-print-footer-items';
+  for (const { dia, ev } of eventosMes) {
+    const item = document.createElement('span');
+    item.className = 'monthly-print-footer-item';
+    item.innerHTML = `<strong>${dia}</strong> - ${escapeHTML(resumirNomeData(ev.nome))} <span class="event-scope-muted">(${escapeHTML(getShortScopeLabel(ev))})</span>`;
+    list.appendChild(item);
+  }
+
+  container.append(title, list);
+}
+
+/**
+ * Renderiza a página 2 opcional de impressão (lista detalhada do ano com base legal).
  */
 export function renderPrintSummary({ container, ano, localidadeLabel, eventos }) {
   container.innerHTML = '';
@@ -269,9 +493,9 @@ export function renderPrintSummary({ container, ano, localidadeLabel, eventos })
   thead.innerHTML = `
     <tr>
       <th style="width: 12%">Data</th>
-      <th style="width: 14%">Dia</th>
-      <th style="width: 28%">Nome</th>
-      <th style="width: 16%">Tipo / Abrangência</th>
+      <th style="width: 10%">Dia</th>
+      <th style="width: 29%">Nome Completo</th>
+      <th style="width: 19%">Tipo / Abrangência</th>
       <th style="width: 30%">Base Legal / Descrição</th>
     </tr>
   `;

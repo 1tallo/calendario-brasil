@@ -26,14 +26,19 @@ Repositório open-source, **100% gratuito** e pronto para hospedagem no **GitHub
 │   ├── fetch_ibge.js                 # Baixa lista oficial de municípios da API do IBGE
 │   └── build_api.js                  # Valida dados, calcula datas móveis e gera /dist
 ├── src/                              # Front-end em HTML, CSS e JavaScript puro
-│   ├── index.html
+│   ├── index.html                    # Página 1: Portal de Calendário Interativo
+│   ├── impressao.html                # Página 2: Central de Impressão A4 e PDF
+│   ├── api.html                      # Página 3: Documentação Interativa da API
 │   ├── css/
 │   │   ├── style.css
 │   │   └── print.css                 # Regras dedicadas de @media print (A4 Retrato/Paisagem/P&B)
 │   └── js/
-│       ├── app.js                    # Estado global, busca IBGE, filtros e impressão
-│       ├── calendar.js               # Renderização anual, mensal, lista de impressão e modal
-│       └── api-docs.js               # Gerador dinâmico de URLs, snippets e preview JSON
+│       ├── shared.js                 # Estado compartilhado, busca IBGE e cache da API
+│       ├── calendar.js               # Renderização anual/mensal, resumos curtos e modal
+│       ├── app.js                    # Controller da página de Calendário
+│       ├── print-page.js             # Controller da página de Impressão A4
+│       ├── api-docs.js               # Gerador dinâmico de URLs, snippets e preview JSON
+│       └── api-page.js               # Controller da página de Documentação da API
 ├── package.json
 └── README.md
 ```
@@ -98,16 +103,6 @@ npx serve dist -l 4173
 ```
 
 Acesse `http://localhost:4173` no navegador.
-
----
-
-## Deploy Automático no GitHub Pages
-
-O workflow [`.github/workflows/build-and-deploy.yml`](.github/workflows/build-and-deploy.yml) já está pronto para publicar `dist/` automaticamente:
-
-1. No repositório do GitHub, acesse **Settings → Pages**.
-2. Em **Build and deployment → Source**, selecione **GitHub Actions**.
-3. A cada push na branch `main`, disparo manual (`workflow_dispatch`) ou automaticamente todo dia **1º de janeiro** (`cron: '0 3 1 1 *'`), a API é recalculada para os próximos 4 anos e publicada.
 
 ---
 

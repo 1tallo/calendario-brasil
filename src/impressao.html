@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Impressão A4 e PDF — Calendário Brasil</title>
+  <meta name="description" content="Central de impressão A4 Retrato (Anual) e Paisagem (Mensal) com lista resumida por mês e modo econômico P&B." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/print.css" media="print" />
+  <style id="dynamic-print-page"></style>
+</head>
+<body class="page-impressao">
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a href="index.html" class="brand brand-link">
+        <span class="brand-badge" aria-hidden="true">BR</span>
+        <div>
+          <h1>Calendário Brasil</h1>
+          <p class="brand-subtitle">Feriados, Datas Comemorativas &amp; API Estática JSON</p>
+        </div>
+      </a>
+      <nav class="header-nav" aria-label="Navegação principal">
+        <a href="index.html" class="nav-link">Calendário</a>
+        <a href="impressao.html" class="nav-link active" aria-current="page">Impressão A4</a>
+        <a href="api.html" class="nav-link">Documentação da API</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Painel de Configuração de Impressão -->
+    <section class="controls-card no-print" aria-label="Configuração da folha de impressão">
+      <div class="page-intro">
+        <div>
+          <h2>Central de Impressão A4 &amp; PDF</h2>
+          <p>Configure o formato, os filtros e visualize exatamente como a folha será impressa.</p>
+        </div>
+        <button type="button" id="btn-print-now" class="btn btn-primary">
+          Imprimir / Salvar PDF
+        </button>
+      </div>
+
+      <div class="controls-grid print-controls-grid">
+        <div class="control-group">
+          <label for="select-ano">Ano</label>
+          <select id="select-ano" aria-label="Selecionar ano"></select>
+        </div>
+
+        <div class="control-group">
+          <label for="select-uf">Estado (UF)</label>
+          <select id="select-uf" aria-label="Selecionar estado">
+            <option value="">Todos (apenas nacionais)</option>
+          </select>
+        </div>
+
+        <div class="control-group control-municipio">
+          <label for="input-municipio">Município (Base IBGE)</label>
+          <div class="autocomplete-wrapper">
+            <input
+              type="text"
+              id="input-municipio"
+              placeholder="Buscar entre 5.571 municípios do IBGE..."
+              autocomplete="off"
+              aria-autocomplete="list"
+              aria-controls="municipio-suggestions"
+              aria-expanded="false"
+            />
+            <button type="button" id="btn-limpar-municipio" class="btn-clear-input" title="Limpar município" aria-label="Limpar município" hidden>&times;</button>
+            <ul id="municipio-suggestions" class="autocomplete-list" role="listbox" hidden></ul>
+          </div>
+          <small id="municipio-status" class="helper-text">Carregando base oficial do IBGE...</small>
+        </div>
+
+        <div class="control-group control-view">
+          <label>Formato da Folha</label>
+          <div class="segmented-control" role="group" aria-label="Formato de impressão">
+            <button type="button" id="btn-mode-annual" class="seg-btn active" aria-pressed="true">Anual (A4 Retrato)</button>
+            <button type="button" id="btn-mode-monthly" class="seg-btn" aria-pressed="false">Mensal (A4 Paisagem)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seletor de Mês (exibido apenas no modo Mensal) -->
+      <div id="print-month-bar" class="print-month-bar" hidden>
+        <label for="select-mes">Mês para imprimir:</label>
+        <select id="select-mes" aria-label="Selecionar mês para impressão"></select>
+      </div>
+
+      <!-- Filtros de Camadas -->
+      <div class="filters-row">
+        <span class="filters-label">Incluir na folha:</span>
+        <label class="filter-chip chip-feriado">
+          <input type="checkbox" id="filter-nacionais" checked />
+          <span class="dot dot-feriado"></span> Nacionais
+        </label>
+        <label class="filter-chip chip-estadual">
+          <input type="checkbox" id="filter-estaduais" checked />
+          <span class="dot dot-estadual"></span> Estaduais
+        </label>
+        <label class="filter-chip chip-municipal">
+          <input type="checkbox" id="filter-municipais" checked />
+          <span class="dot dot-municipal"></span> Municipais
+        </label>
+        <label class="filter-chip chip-facultativo">
+          <input type="checkbox" id="filter-facultativos" checked />
+          <span class="dot dot-ponto_facultativo"></span> Pontos Facultativos
+        </label>
+        <label class="filter-chip chip-comemorativa">
+          <input type="checkbox" id="filter-comemorativas" />
+          <span class="dot dot-comemorativa"></span> Comemorativas &amp; Sazonais
+        </label>
+      </div>
+
+      <!-- Opções de Impressão -->
+      <div class="print-options">
+        <label class="checkbox-inline" id="wrap-opt-list">
+          <input type="checkbox" id="opt-print-list" checked />
+          <span>Incluir lista detalhada com base legal na página 2 (modo anual)</span>
+        </label>
+        <label class="checkbox-inline">
+          <input type="checkbox" id="opt-print-bw" />
+          <span>Modo Econômico (P&amp;B — sem fundos coloridos)</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Estúdio de Pré-visualização A4 -->
+    <section class="a4-stage" aria-label="Pré-visualização da folha A4">
+      <div id="a4-sheet-main" class="a4-sheet is-portrait">
+        <header class="sheet-header">
+          <h2 id="sheet-title">Calendário Brasil 2026</h2>
+          <p id="sheet-subtitle">Recife, PE</p>
+        </header>
+
+        <div id="print-annual-grid" class="annual-grid annual-grid-print"></div>
+
+        <div id="print-monthly-wrap" class="monthly-print-wrap" hidden>
+          <div id="print-monthly-grid" class="monthly-grid-wrapper"></div>
+          <div id="print-monthly-footer" class="monthly-print-footer"></div>
+        </div>
+      </div>
+
+      <!-- Página 2 opcional: Lista detalhada -->
+      <div id="a4-sheet-page2" class="a4-sheet is-portrait a4-sheet-page2">
+        <div id="print-summary-page" class="print-summary-page"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <p>Dica: na janela de impressão do navegador, desmarque "Cabeçalhos e rodapés" para um PDF mais limpo.</p>
+      <p><a href="index.html">Voltar ao Calendário Interativo</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/print-page.js"></script>
+</body>
+</html>

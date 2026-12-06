@@ -80,8 +80,8 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-top: 14px;
-  padding-bottom: 14px;
+  padding-top: 12px;
+  padding-bottom: 12px;
   flex-wrap: wrap;
 }
 
@@ -89,6 +89,11 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
+}
+
+.brand-link {
+  text-decoration: none;
+  color: inherit;
 }
 
 .brand-badge {
@@ -108,28 +113,28 @@ body {
 
 .brand h1 {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   line-height: 1.2;
 }
 
 .brand-subtitle {
   margin: 2px 0 0;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
 }
 
 .header-nav {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
 .nav-link {
   text-decoration: none;
   color: var(--text-muted);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.9rem;
-  padding: 6px 12px;
+  padding: 7px 14px;
   border-radius: var(--radius-sm);
   transition: background 0.15s, color 0.15s;
 }
@@ -139,9 +144,13 @@ body {
   color: var(--primary);
 }
 
+.nav-link.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
 /* Cards principais */
 .controls-card,
-.print-panel,
 .api-docs-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -151,11 +160,41 @@ body {
   box-shadow: var(--shadow-sm);
 }
 
+.page-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-intro h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.page-intro p {
+  margin: 2px 0 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
 .controls-grid {
   display: grid;
   grid-template-columns: 110px 200px 1fr 270px;
   gap: 16px;
   align-items: start;
+}
+
+.print-controls-grid {
+  grid-template-columns: 105px 195px 1fr minmax(310px, auto);
+}
+
+.api-controls-grid {
+  grid-template-columns: 110px 220px 1fr;
 }
 
 .control-group {
@@ -165,7 +204,7 @@ body {
 }
 
 .control-group label {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -283,7 +322,7 @@ input[type="text"]:focus {
   border: none;
   background: transparent;
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
   border-radius: 4px;
   cursor: pointer;
@@ -374,6 +413,13 @@ input[type="text"]:focus {
   color: var(--text-muted);
 }
 
+.context-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .btn-suggest {
   display: inline-flex;
   align-items: center;
@@ -393,30 +439,24 @@ input[type="text"]:focus {
   background: #dbeafe;
 }
 
-/* Painel de Impressão */
-.print-panel-header {
+.print-month-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
 }
 
-.print-panel-header h2 {
-  margin: 0;
-  font-size: 1.05rem;
-}
-
-.print-panel-header p {
-  margin: 2px 0 0;
-  font-size: 0.85rem;
+.print-month-bar label {
+  font-size: 0.86rem;
+  font-weight: 600;
   color: var(--text-muted);
 }
 
-.print-actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
+.print-month-bar select {
+  width: auto;
+  min-width: 180px;
 }
 
 .print-options {
@@ -452,8 +492,14 @@ input[type="text"]:focus {
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
+  text-decoration: none;
   border: 1px solid transparent;
   transition: all 0.15s;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.84rem;
 }
 
 .btn-primary {
@@ -516,8 +562,10 @@ input[type="text"]:focus {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 12px;
+  padding: 14px;
   box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
 }
 
 .month-card-header {
@@ -529,12 +577,12 @@ input[type="text"]:focus {
 
 .month-card-title {
   margin: 0;
-  font-size: 0.96rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--text);
   background: none;
   border: none;
-  padding: 2px 4px;
+  padding: 2px 6px;
   cursor: pointer;
   border-radius: 4px;
 }
@@ -549,7 +597,7 @@ input[type="text"]:focus {
   font-weight: 600;
   color: var(--text-muted);
   background: var(--surface-alt);
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: 999px;
 }
 
@@ -562,8 +610,8 @@ input[type="text"]:focus {
 }
 
 .mini-weekdays span {
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.68rem;
+  font-weight: 600;
   color: var(--text-light);
   padding: 3px 0;
 }
@@ -574,7 +622,7 @@ input[type="text"]:focus {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 32px;
+  min-height: 30px;
   border-radius: 6px;
   border: 1px solid transparent;
   background: transparent;
@@ -614,12 +662,77 @@ input[type="text"]:focus {
 }
 
 .mini-dots .dot {
-  width: 5px;
-  height: 5px;
+  width: 4.5px;
+  height: 4.5px;
 }
 
 .mini-empty {
-  min-height: 32px;
+  min-height: 30px;
+}
+
+/* Rodapé resumido de datas abaixo de cada mês */
+.month-events-footer {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 0.76rem;
+  line-height: 1.35;
+}
+
+.month-events-heading {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.month-events-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.month-event-line {
+  color: var(--text);
+}
+
+.month-event-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 2px 4px;
+  margin: 0 -4px;
+  border-radius: 4px;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.month-event-btn:hover {
+  background: var(--surface-alt);
+}
+
+.month-event-btn .dot {
+  width: 6px;
+  height: 6px;
+}
+
+.event-scope-muted {
+  color: var(--text-light);
+  font-size: 0.92em;
+}
+
+.month-events-empty {
+  color: var(--text-light);
+  font-style: italic;
+  font-size: 0.74rem;
 }
 
 /* Visão Mensal (Planner) */
@@ -743,15 +856,12 @@ input[type="text"]:focus {
 
 .event-pill {
   font-size: 0.74rem;
-  line-height: 1.25;
+  line-height: 1.28;
   padding: 3px 6px;
   border-radius: 4px;
   font-weight: 600;
   border-left: 3px solid transparent;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  word-break: break-word;
 }
 
 .pill-feriado { background: var(--cor-feriado-bg); color: #991b1b; border-left-color: var(--cor-feriado); }
@@ -788,7 +898,226 @@ input[type="text"]:focus {
   font-style: italic;
 }
 
-/* API Docs */
+/* =========================================================
+   Estúdio de Pré-visualização A4 (impressao.html)
+   ========================================================= */
+.a4-stage {
+  margin-top: 20px;
+  background: #e2e8f0;
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  overflow-x: auto;
+}
+
+.a4-sheet {
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
+  border: 1px solid #cbd5e1;
+  width: 100%;
+}
+
+.a4-sheet.is-portrait {
+  max-width: 794px;
+  padding: 26px 28px;
+}
+
+.a4-sheet.is-landscape {
+  max-width: 1122px;
+  padding: 24px 28px;
+}
+
+.sheet-header {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.sheet-header h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.sheet-header p {
+  margin: 2px 0 0;
+  font-size: 0.92rem;
+  color: #475569;
+}
+
+/* Grade Anual na folha A4 (estilo limpo inspirado na referência) */
+.annual-grid-print {
+  gap: 10px;
+}
+
+.month-card-print {
+  border: 1px solid #cbd5e1;
+  border-radius: 3px;
+  padding: 8px 9px;
+  box-shadow: none;
+  background: #ffffff;
+}
+
+.month-card-print .month-card-header {
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.month-card-title-print {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.month-card-print .mini-weekdays span {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: #64748b;
+  padding: 2px 0;
+}
+
+.mini-day-print {
+  min-height: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: default;
+  border-radius: 2px;
+  border: none;
+  background: transparent !important;
+}
+
+.mini-day-print.is-sunday {
+  color: #b91c1c;
+}
+
+.mini-day-print.has-feriado,
+.mini-day-print.has-estadual,
+.mini-day-print.has-municipal {
+  color: #b91c1c;
+  font-weight: 800;
+}
+
+.mini-day-print.has-ponto_facultativo {
+  color: #b45309;
+  font-weight: 800;
+}
+
+.mini-day-print.has-comemorativa {
+  color: #6d28d9;
+  font-weight: 700;
+}
+
+.mini-day-print.has-sazonal {
+  color: #0e7490;
+  font-weight: 700;
+}
+
+.month-card-print .month-events-footer {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.66rem;
+  line-height: 1.28;
+}
+
+.month-card-print .month-events-heading {
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 2px;
+}
+
+.month-card-print .month-events-list {
+  gap: 1px;
+}
+
+.month-card-print .month-event-line {
+  color: #1e293b;
+}
+
+.month-card-print .event-scope-muted {
+  color: #64748b;
+}
+
+.monthly-print-wrap .planner-cell {
+  min-height: 92px;
+  cursor: default;
+}
+
+.monthly-print-footer {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #cbd5e1;
+  font-size: 0.76rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+}
+
+.monthly-print-footer-title {
+  font-weight: 700;
+  color: #334155;
+}
+
+.monthly-print-footer-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+.print-summary-page h3 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  border-bottom: 1.5px solid #0f172a;
+  padding-bottom: 5px;
+}
+
+.print-summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.print-summary-table th,
+.print-summary-table td {
+  border: 1px solid #cbd5e1;
+  padding: 5px 7px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.print-summary-table th {
+  background: #f1f5f9;
+  font-weight: 700;
+}
+
+/* Preview Modo Econômico (P&B) na tela */
+.a4-sheet.eco-bw * {
+  color: #000000 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.a4-sheet.eco-bw .mini-day-print.has-feriado,
+.a4-sheet.eco-bw .mini-day-print.has-estadual,
+.a4-sheet.eco-bw .mini-day-print.has-municipal,
+.a4-sheet.eco-bw .mini-day-print.has-ponto_facultativo {
+  text-decoration: underline;
+  font-weight: 800;
+}
+
+.a4-sheet.eco-bw .event-pill {
+  border: 1px solid #000000 !important;
+  border-left-width: 3px !important;
+}
+
+/* API Docs & Schema */
 .api-docs-header {
   display: flex;
   align-items: flex-start;
@@ -951,6 +1280,38 @@ input[type="text"]:focus {
   background: rgba(255, 255, 255, 0.22);
 }
 
+.schema-table-wrap {
+  overflow-x: auto;
+}
+
+.schema-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.schema-table th,
+.schema-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.schema-table th {
+  background: var(--surface-alt);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.schema-table code {
+  background: var(--surface-alt);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.82rem;
+}
+
 /* Modal */
 .modal-backdrop {
   position: fixed;
@@ -961,10 +1322,6 @@ input[type="text"]:focus {
   justify-content: center;
   padding: 20px;
   z-index: 60;
-}
-
-.modal-backdrop[hidden] {
-  display: none;
 }
 
 .modal-dialog {
@@ -1114,24 +1471,47 @@ input[type="text"]:focus {
   margin: 0;
 }
 
+.footer-inner a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer-inner a:hover {
+  text-decoration: underline;
+}
+
 /* Responsividade */
 @media (max-width: 1024px) {
   .controls-grid {
-    grid-template-columns: 120px 1fr 1fr;
+    grid-template-columns: 110px 1fr 1fr;
   }
   .control-view {
     grid-column: 1 / -1;
   }
+  .api-controls-grid {
+    grid-template-columns: 110px 1fr 1fr;
+  }
   .annual-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .annual-grid-print {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 680px) {
-  .controls-grid {
+  .controls-grid,
+  .api-controls-grid {
     grid-template-columns: 1fr;
   }
   .annual-grid {
+    grid-template-columns: 1fr;
+  }
+  .a4-stage {
+    padding: 10px;
+  }
+  .annual-grid-print {
     grid-template-columns: 1fr;
   }
   .planner-cell {

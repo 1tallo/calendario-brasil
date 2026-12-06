@@ -3,49 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Calendário Brasil — Feriados, Datas Comemorativas e API Estática</title>
-  <meta name="description" content="Calendário interativo de feriados nacionais, estaduais e municipais do Brasil, datas comemorativas, impressão A4 otimizada e API JSON gratuita." />
+  <title>Calendário Brasil — Feriados e Datas Comemorativas</title>
+  <meta name="description" content="Calendário interativo de feriados nacionais, estaduais e municipais do Brasil e datas comemorativas com busca oficial do IBGE." />
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/print.css" media="print" />
-  <style id="dynamic-print-page"></style>
 </head>
 <body>
-  <header class="site-header no-print">
+  <header class="site-header">
     <div class="container header-inner">
-      <div class="brand">
+      <a href="index.html" class="brand brand-link">
         <span class="brand-badge" aria-hidden="true">BR</span>
         <div>
           <h1>Calendário Brasil</h1>
           <p class="brand-subtitle">Feriados, Datas Comemorativas &amp; API Estática JSON</p>
         </div>
-      </div>
+      </a>
       <nav class="header-nav" aria-label="Navegação principal">
-        <a href="#calendario-section" class="nav-link">Calendário</a>
-        <a href="#impressao-section" class="nav-link">Impressão A4</a>
-        <a href="#api-docs-section" class="nav-link">Documentação da API</a>
+        <a href="index.html" class="nav-link active" aria-current="page">Calendário</a>
+        <a href="impressao.html" class="nav-link">Impressão A4</a>
+        <a href="api.html" class="nav-link">Documentação da API</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <!-- Cabeçalho exclusivo de impressão -->
-    <div class="print-only print-header" id="print-header">
-      <div class="print-header-left">
-        <h2 id="print-title">Calendário Brasil</h2>
-        <p id="print-subtitle"></p>
-      </div>
-      <div class="print-header-right">
-        <div class="print-legend">
-          <span class="print-legend-item"><span class="dot dot-feriado"></span> Feriado</span>
-          <span class="print-legend-item"><span class="dot dot-ponto_facultativo"></span> Ponto Facultativo</span>
-          <span class="print-legend-item"><span class="dot dot-comemorativa"></span> Comemorativa</span>
-          <span class="print-legend-item"><span class="dot dot-sazonal"></span> Sazonal</span>
-        </div>
-      </div>
-    </div>
-
     <!-- Barra de Controles -->
-    <section class="controls-card no-print" aria-label="Filtros e seleção de localidade">
+    <section class="controls-card" aria-label="Filtros e seleção de localidade">
       <div class="controls-grid">
         <div class="control-group">
           <label for="select-ano">Ano</label>
@@ -65,7 +47,7 @@
             <input
               type="text"
               id="input-municipio"
-              placeholder="Digite para buscar entre 5.570 municípios..."
+              placeholder="Buscar entre 5.571 municípios do IBGE..."
               autocomplete="off"
               aria-autocomplete="list"
               aria-controls="municipio-suggestions"
@@ -111,55 +93,31 @@
         </label>
       </div>
 
-      <!-- Barra de Status e Ação Colaborativa -->
+      <!-- Barra de Status e Ações -->
       <div class="context-bar">
         <div class="context-summary" id="context-summary">
           Carregando datas...
         </div>
-        <a
-          id="btn-sugerir-lei"
-          class="btn-suggest"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Faltou um feriado nesta cidade? Sugerir lei
-        </a>
-      </div>
-    </section>
-
-    <!-- Painel de Impressão -->
-    <section id="impressao-section" class="print-panel no-print" aria-label="Opções de impressão">
-      <div class="print-panel-header">
-        <div>
-          <h2>Sistema de Impressão A4</h2>
-          <p>Layouts dedicados sem menus ou botões, prontos para papel ou PDF.</p>
+        <div class="context-actions">
+          <a href="impressao.html" class="btn btn-secondary btn-sm">
+            Imprimir / PDF (A4)
+          </a>
+          <a
+            id="btn-sugerir-lei"
+            class="btn-suggest"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Faltou um feriado nesta cidade? Sugerir lei
+          </a>
         </div>
-        <div class="print-actions">
-          <button type="button" id="btn-print-month" class="btn btn-secondary">
-            Imprimir Mês Atual (A4 Paisagem)
-          </button>
-          <button type="button" id="btn-print-year" class="btn btn-primary">
-            Imprimir Ano Todo (A4 Retrato)
-          </button>
-        </div>
-      </div>
-      <div class="print-options">
-        <label class="checkbox-inline">
-          <input type="checkbox" id="opt-print-list" checked />
-          <span>Incluir lista detalhada de feriados na página 2 (modo anual)</span>
-        </label>
-        <label class="checkbox-inline">
-          <input type="checkbox" id="opt-print-bw" />
-          <span>Modo Econômico (P&amp;B — sem fundos coloridos)</span>
-        </label>
       </div>
     </section>
 
     <!-- Seção do Calendário -->
     <section id="calendario-section" class="calendar-section" aria-label="Calendário interativo">
-      <!-- Navegação da Visão Mensal -->
-      <div id="monthly-toolbar" class="monthly-toolbar no-print" hidden>
+      <div id="monthly-toolbar" class="monthly-toolbar" hidden>
         <div class="monthly-nav">
           <button type="button" id="btn-prev-month" class="btn-icon" aria-label="Mês anterior">&larr;</button>
           <h2 id="monthly-title">Janeiro 2026</h2>
@@ -171,62 +129,31 @@
         </div>
       </div>
 
-      <!-- Container do Calendário Anual (3x4) -->
       <div id="annual-calendar" class="annual-grid"></div>
-
-      <!-- Container do Calendário Mensal (Planner) -->
       <div id="monthly-calendar" class="monthly-grid-wrapper" hidden></div>
-
-      <!-- Página 2 de Impressão: Lista Detalhada de Feriados e Datas -->
-      <div id="print-summary-page" class="print-only print-summary-page"></div>
     </section>
 
     <!-- Legenda rápida -->
-    <section class="legend-bar no-print" aria-label="Legenda de cores">
+    <section class="legend-bar" aria-label="Legenda de cores">
       <div class="legend-item"><span class="dot dot-feriado"></span> Feriado Nacional</div>
       <div class="legend-item"><span class="dot dot-estadual"></span> Feriado Estadual</div>
       <div class="legend-item"><span class="dot dot-municipal"></span> Feriado Municipal</div>
       <div class="legend-item"><span class="dot dot-ponto_facultativo"></span> Ponto Facultativo</div>
       <div class="legend-item"><span class="dot dot-comemorativa"></span> Data Comemorativa</div>
       <div class="legend-item"><span class="dot dot-sazonal"></span> Data Sazonal / Comercial</div>
-      <div class="legend-hint">Clique em qualquer dia para ver detalhes e base legal.</div>
-    </section>
-
-    <!-- Seção Documentação Interativa da API -->
-    <section id="api-docs-section" class="api-docs-card no-print" aria-label="Documentação da API Estática">
-      <div class="api-docs-header">
-        <div>
-          <h2>API Estática em JSON (CORS Liberado)</h2>
-          <p>URLs e exemplos atualizados dinamicamente para a seleção atual (<strong id="api-context-label">2026</strong>).</p>
-        </div>
-        <span class="badge-free">100% Gratuita &bull; Sem API Key</span>
-      </div>
-
-      <div id="api-endpoints-list" class="endpoints-list"></div>
-
-      <div class="code-examples">
-        <div class="code-tabs" role="tablist">
-          <button type="button" class="code-tab active" data-tab="fetch" role="tab" aria-selected="true">JavaScript (fetch)</button>
-          <button type="button" class="code-tab" data-tab="curl" role="tab" aria-selected="false">cURL</button>
-          <button type="button" class="code-tab" data-tab="preview" role="tab" aria-selected="false">Resposta JSON (ao vivo)</button>
-        </div>
-        <div class="code-panel">
-          <button type="button" id="btn-copy-snippet" class="btn-copy-code">Copiar</button>
-          <pre><code id="api-code-output"></code></pre>
-        </div>
-      </div>
+      <div class="legend-hint">Clique em qualquer dia ou data resumida para ver detalhes e base legal.</div>
     </section>
   </main>
 
-  <footer class="site-footer no-print">
+  <footer class="site-footer">
     <div class="container footer-inner">
       <p>Calendário Brasil &mdash; Projeto open-source de dados públicos hospedado no GitHub Pages.</p>
-      <p>Base de municípios: API de Localidades do IBGE. Contribua via Pull Request ou Issue.</p>
+      <p>Base de municípios: API de Localidades do IBGE. <a href="api.html">Acessar API JSON</a></p>
     </div>
   </footer>
 
   <!-- Modal / Drawer de Detalhes do Dia -->
-  <div id="day-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="modal-date-title" hidden>
+  <div id="day-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-date-title" hidden>
     <div class="modal-dialog">
       <div class="modal-header">
         <div>
