@@ -295,14 +295,13 @@ function prepararImpressao() {
 
         if (imprimirCartoes) {
           celula.classList.toggle('is-destaque', item._destaque);
-          celula.appendChild(criarCartaoSazonal(item, mostrarTemas));
+          celula.appendChild(criarCartaoSazonal(item, { mostrarTemas, imprimir: true }));
           continue;
         }
 
-        const dia = document.createElement('strong');
+        const dia = criarDataSazonal(item.data, true);
         dia.className = 'sazonais-print-day';
-        dia.textContent = item.data.slice(8);
-        celula.append(dia, item.nome);
+        celula.append(dia, ' ', item.nome);
         celula.classList.toggle('is-destaque', item._destaque);
         if (mostrarTemas) {
           const tema = document.createElement('small');
@@ -359,18 +358,29 @@ function renderConteudo() {
   dom.content.appendChild(fragment);
 }
 
-function criarCartaoSazonal(item, mostrarTemas = true) {
-  const [y, m, d] = item.data.split('-').map(Number);
-  const dt = new Date(y, m - 1, d);
-  const diaStr = String(d).padStart(2, '0');
-  const dowStr = DIAS_SEMANA_CURTOS[dt.getDay()];
+function criarDataSazonal(data, mostrarMes) {
+  const [ano, mes, dia] = data.split('-');
+  const dataCompleta = new Date(Number(ano), Number(mes) - 1, Number(dia));
+  const selo = document.createElement('time');
+  selo.className = 'sazonal-date-badge';
+  selo.dateTime = data;
 
+  const numero = document.createElement('strong');
+  numero.className = 'sazonal-day';
+  numero.textContent = mostrarMes ? `${dia}/${mes}` : dia;
+
+  const semana = document.createElement('span');
+  semana.className = 'sazonal-dow';
+  semana.textContent = DIAS_SEMANA_CURTOS[dataCompleta.getDay()];
+
+  selo.append(numero, ' ', semana);
+  return selo;
+}
+
+function criarCartaoSazonal(item, { mostrarTemas = true, imprimir = false } = {}) {
   const card = document.createElement('article');
   card.className = item._destaque ? 'sazonal-card is-destaque' : 'sazonal-card';
-
-  const dateBox = document.createElement('div');
-  dateBox.className = 'sazonal-date-badge';
-  dateBox.innerHTML = `<span class="sazonal-day">${diaStr}</span><span class="sazonal-dow">${dowStr}</span>`;
+  const dateBox = criarDataSazonal(item.data, imprimir);
 
   const body = document.createElement('div');
   body.className = 'sazonal-card-body';
@@ -546,7 +556,10 @@ function registrarEventos() {
     if (!dom.printOptions.hidden) dom.printOptions.elements.titulo.focus();
   });
   dom.printOptions.addEventListener('submit', (event) => event.preventDefault());
-  dom.btnPrint.addEventListener('click', () => window.print());
+  dom.btnPrint.addEventListener('click', () => {
+    prepararImpressao();
+    window.print();
+  });
   window.addEventListener('beforeprint', prepararImpressao);
 }
 

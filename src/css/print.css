@@ -354,10 +354,19 @@
 
   .sazonais-print-day {
     display: inline-block;
-    min-width: 5mm;
     margin-right: 1mm;
     color: var(--guide-ink);
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .sazonais-print-day .sazonal-day {
+    font-size: inherit;
+  }
+
+  .sazonais-print-day .sazonal-dow {
+    color: inherit;
+    font-size: 7.5pt;
   }
 
   .sazonais-print-guide .is-destaque {
@@ -366,7 +375,6 @@
 
   .sazonais-print-guide small {
     display: block;
-    margin-left: 6mm;
     font-size: 7.5pt;
     font-weight: 400;
   }
@@ -414,9 +422,20 @@
   }
 
   .is-cartoes .sazonal-date-badge {
-    min-width: 7mm;
-    padding: 0.8mm;
+    display: block;
+    min-width: 10mm;
+    padding: 1mm;
+    border: 0.45pt solid var(--guide-rule);
+    color: var(--guide-ink);
     background: #fff;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .is-cartoes .sazonal-date-badge .sazonal-day,
+  .is-cartoes .sazonal-date-badge .sazonal-dow {
+    display: block;
+    color: inherit;
   }
 
   .is-cartoes .sazonal-card-title,
