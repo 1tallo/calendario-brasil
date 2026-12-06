@@ -210,19 +210,32 @@ export function renderAnnualCalendar({
   eventosPorData,
   onSelectDay,
   onSelectMonth,
-  variant = 'web'
+  variant = 'web',
+  weekStartsOn = 0,
+  showMonthFooter = true,
+  highlightSundays = true,
+  maxPrintFooterItems = 8
 }) {
   const hojeISO = getHojeISO();
   const isPrint = variant === 'print';
+  const startDay = weekStartsOn === 1 ? 1 : 0;
+  const diasSemanaCabecalho = Array.from(
+    { length: 7 },
+    (_, idx) => DIAS_SEMANA_CURTOS[(idx + startDay) % 7]
+  );
   container.innerHTML = '';
 
   const fragment = document.createDocumentFragment();
 
   for (let mes = 0; mes < 12; mes++) {
     const card = document.createElement('article');
-    card.className = isPrint ? 'month-card month-card-print' : 'month-card';
+    card.className = isPrint ? 'month-card month-card-print' : 'month-card stagger-in';
+    if (!isPrint) {
+      card.style.setProperty('--i', String(mes));
+    }
 
     const primeiroDiaSemana = new Date(ano, mes, 1).getDay();
+    const offsetInicio = (primeiroDiaSemana - startDay + 7) % 7;
     const totalDias = new Date(ano, mes + 1, 0).getDate();
     const eventosMes = coletarEventosDoMes(ano, mes, totalDias, eventosPorData);
 
@@ -252,7 +265,7 @@ export function renderAnnualCalendar({
 
     const weekdaysRow = document.createElement('div');
     weekdaysRow.className = 'mini-weekdays';
-    for (const wd of DIAS_SEMANA_CURTOS) {
+    for (const wd of diasSemanaCabecalho) {
       const span = document.createElement('span');
       span.textContent = wd;
       weekdaysRow.appendChild(span);
@@ -262,7 +275,7 @@ export function renderAnnualCalendar({
     const daysGrid = document.createElement('div');
     daysGrid.className = 'mini-days';
 
-    for (let i = 0; i < primeiroDiaSemana; i++) {
+    for (let i = 0; i < offsetInicio; i++) {
       const empty = document.createElement('div');
       empty.className = 'mini-empty';
       daysGrid.appendChild(empty);
@@ -277,7 +290,7 @@ export function renderAnnualCalendar({
       if (isPrint) {
         const cell = document.createElement('div');
         cell.className = 'mini-day mini-day-print';
-        if (diaSemana === 0) cell.classList.add('is-sunday');
+        if (highlightSundays && diaSemana === 0) cell.classList.add('is-sunday');
         if (primaryKey) cell.classList.add(`has-${primaryKey}`);
         cell.textContent = String(dia);
         daysGrid.appendChild(cell);
@@ -316,77 +329,80 @@ export function renderAnnualCalendar({
 
     card.appendChild(daysGrid);
 
-    // Rodapé compacto com os nomes resumidos dos feriados/datas do mês
-    const footer = document.createElement('div');
-    footer.className = 'month-events-footer';
+    if (showMonthFooter) {
+      // Rodapé compacto com os nomes resumidos dos feriados/datas do mês
+      const footer = document.createElement('div');
+      footer.className = 'month-events-footer';
 
-    if (eventosMes.length > 0) {
-      const temFeriadoOuFacultativo = eventosMes.some(
-        ({ ev }) => ev.tipo === 'feriado' || ev.tipo === 'ponto_facultativo'
-      );
-      const heading = document.createElement('div');
-      heading.className = 'month-events-heading';
-      heading.textContent = temFeriadoOuFacultativo ? 'Feriados:' : 'Datas:';
-      footer.appendChild(heading);
+      if (eventosMes.length > 0) {
+        const temFeriadoOuFacultativo = eventosMes.some(
+          ({ ev }) => ev.tipo === 'feriado' || ev.tipo === 'ponto_facultativo'
+        );
+        const heading = document.createElement('div');
+        heading.className = 'month-events-heading';
+        heading.textContent = temFeriadoOuFacultativo ? 'Feriados:' : 'Datas:';
+        footer.appendChild(heading);
 
-      const ul = document.createElement('ul');
-      ul.className = 'month-events-list';
+        const ul = document.createElement('ul');
+        ul.className = 'month-events-list';
 
-      let itensParaExibir = eventosMes;
-      let excedentesPrint = 0;
-      if (isPrint && eventosMes.length > 8) {
-        const priorizados = [...eventosMes]
-          .sort((a, b) => {
-            const pa = PRIORIDADE_ESTILO[getEventStyleKey(a.ev)] ?? 99;
-            const pb = PRIORIDADE_ESTILO[getEventStyleKey(b.ev)] ?? 99;
-            if (pa !== pb) return pa - pb;
-            const da = a.ev.categorias?.includes('destaque') ? 0 : 1;
-            const db = b.ev.categorias?.includes('destaque') ? 0 : 1;
-            if (da !== db) return da - db;
-            return a.dia - b.dia;
-          })
-          .slice(0, 8)
-          .sort((a, b) => a.dia - b.dia);
-        excedentesPrint = eventosMes.length - priorizados.length;
-        itensParaExibir = priorizados;
-      }
-
-      for (const { dia, dataISO, ev, listaDia } of itensParaExibir) {
-        const li = document.createElement('li');
-        li.className = `month-event-line event-type-${getEventStyleKey(ev)}`;
-        const nomeCurto = resumirNomeData(ev.nome);
-        const escopoCurto = getShortScopeLabel(ev);
-
-        if (isPrint) {
-          li.innerHTML = `<strong>${dia}</strong> - ${escapeHTML(nomeCurto)} <span class="event-scope-muted">(${escapeHTML(escopoCurto)})</span>`;
-        } else {
-          const btnLinha = document.createElement('button');
-          btnLinha.type = 'button';
-          btnLinha.className = 'month-event-btn';
-          btnLinha.title = `${ev.nome}${ev.lei ? ' — ' + ev.lei : ''}`;
-          btnLinha.innerHTML = `<span class="dot dot-${getEventStyleKey(ev)}"></span><span><strong>${dia}</strong> - ${escapeHTML(nomeCurto)} <span class="event-scope-muted">(${escapeHTML(escopoCurto)})</span></span>`;
-          btnLinha.addEventListener('click', () => onSelectDay?.(dataISO, listaDia));
-          li.appendChild(btnLinha);
+        let itensParaExibir = eventosMes;
+        let excedentesPrint = 0;
+        if (isPrint && eventosMes.length > maxPrintFooterItems) {
+          const priorizados = [...eventosMes]
+            .sort((a, b) => {
+              const pa = PRIORIDADE_ESTILO[getEventStyleKey(a.ev)] ?? 99;
+              const pb = PRIORIDADE_ESTILO[getEventStyleKey(b.ev)] ?? 99;
+              if (pa !== pb) return pa - pb;
+              const da = a.ev.categorias?.includes('destaque') ? 0 : 1;
+              const db = b.ev.categorias?.includes('destaque') ? 0 : 1;
+              if (da !== db) return da - db;
+              return a.dia - b.dia;
+            })
+            .slice(0, maxPrintFooterItems)
+            .sort((a, b) => a.dia - b.dia);
+          excedentesPrint = eventosMes.length - priorizados.length;
+          itensParaExibir = priorizados;
         }
-        ul.appendChild(li);
+
+        for (const { dia, dataISO, ev, listaDia } of itensParaExibir) {
+          const li = document.createElement('li');
+          li.className = `month-event-line event-type-${getEventStyleKey(ev)}`;
+          const nomeCurto = resumirNomeData(ev.nome);
+          const escopoCurto = getShortScopeLabel(ev);
+
+          if (isPrint) {
+            li.innerHTML = `<strong>${dia}</strong> - ${escapeHTML(nomeCurto)} <span class="event-scope-muted">(${escapeHTML(escopoCurto)})</span>`;
+          } else {
+            const btnLinha = document.createElement('button');
+            btnLinha.type = 'button';
+            btnLinha.className = 'month-event-btn';
+            btnLinha.title = `${ev.nome}${ev.lei ? ' — ' + ev.lei : ''}`;
+            btnLinha.innerHTML = `<span class="dot dot-${getEventStyleKey(ev)}"></span><span><strong>${dia}</strong> - ${escapeHTML(nomeCurto)} <span class="event-scope-muted">(${escapeHTML(escopoCurto)})</span></span>`;
+            btnLinha.addEventListener('click', () => onSelectDay?.(dataISO, listaDia));
+            li.appendChild(btnLinha);
+          }
+          ul.appendChild(li);
+        }
+
+        if (excedentesPrint > 0) {
+          const liExtra = document.createElement('li');
+          liExtra.className = 'month-event-line event-scope-muted';
+          liExtra.textContent = `+${excedentesPrint} datas (ver pág. 2)`;
+          ul.appendChild(liExtra);
+        }
+
+        footer.appendChild(ul);
+      } else if (!isPrint) {
+        const vazio = document.createElement('div');
+        vazio.className = 'month-events-empty';
+        vazio.textContent = 'Sem datas nos filtros';
+        footer.appendChild(vazio);
       }
 
-      if (excedentesPrint > 0) {
-        const liExtra = document.createElement('li');
-        liExtra.className = 'month-event-line event-scope-muted';
-        liExtra.textContent = `+${excedentesPrint} datas (ver pág. 2)`;
-        ul.appendChild(liExtra);
-      }
-
-      footer.appendChild(ul);
-    } else if (!isPrint) {
-      const vazio = document.createElement('div');
-      vazio.className = 'month-events-empty';
-      vazio.textContent = 'Sem datas nos filtros';
-      footer.appendChild(vazio);
+      card.appendChild(footer);
     }
 
-    card.appendChild(footer);
     fragment.appendChild(card);
   }
 
@@ -402,15 +418,22 @@ export function renderMonthlyCalendar({
   mes,
   eventosPorData,
   onSelectDay,
-  variant = 'web'
+  variant = 'web',
+  weekStartsOn = 0,
+  highlightSundays = true
 }) {
   const hojeISO = getHojeISO();
   const isPrint = variant === 'print';
+  const startDay = weekStartsOn === 1 ? 1 : 0;
+  const diasSemanaCabecalho = Array.from(
+    { length: 7 },
+    (_, idx) => DIAS_SEMANA_CURTOS[(idx + startDay) % 7]
+  );
   container.innerHTML = '';
 
   const weekdaysRow = document.createElement('div');
   weekdaysRow.className = 'planner-weekdays';
-  for (const wd of DIAS_SEMANA_CURTOS) {
+  for (const wd of diasSemanaCabecalho) {
     const div = document.createElement('div');
     div.textContent = wd;
     weekdaysRow.appendChild(div);
@@ -420,11 +443,12 @@ export function renderMonthlyCalendar({
   daysGrid.className = 'planner-days';
 
   const primeiroDiaSemana = new Date(ano, mes, 1).getDay();
+  const offsetInicio = (primeiroDiaSemana - startDay + 7) % 7;
   const totalDias = new Date(ano, mes + 1, 0).getDate();
-  const totalCelulas = Math.ceil((primeiroDiaSemana + totalDias) / 7) * 7;
+  const totalCelulas = Math.ceil((offsetInicio + totalDias) / 7) * 7;
 
   for (let i = 0; i < totalCelulas; i++) {
-    const dia = i - primeiroDiaSemana + 1;
+    const dia = i - offsetInicio + 1;
     if (dia < 1 || dia > totalDias) {
       const empty = document.createElement('div');
       empty.className = 'planner-cell is-empty';
@@ -434,12 +458,13 @@ export function renderMonthlyCalendar({
 
     const dataISO = formatISO(ano, mes, dia);
     const eventos = eventosPorData.get(dataISO) || [];
-    const diaSemana = i % 7;
+    const diaSemanaReal = (primeiroDiaSemana + dia - 1) % 7;
 
     const cell = document.createElement(isPrint ? 'div' : 'button');
     if (!isPrint) cell.type = 'button';
     cell.className = 'planner-cell';
-    if (diaSemana === 0 || diaSemana === 6) cell.classList.add('is-weekend');
+    if (diaSemanaReal === 0 || diaSemanaReal === 6) cell.classList.add('is-weekend');
+    if (isPrint && highlightSundays && diaSemanaReal === 0) cell.classList.add('is-sunday');
     if (!isPrint && dataISO === hojeISO) cell.classList.add('is-today');
 
     const num = document.createElement('span');

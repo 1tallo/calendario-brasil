@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Impressão A4 e PDF — Calendário Brasil</title>
-  <meta name="description" content="Central de impressão A4 Retrato (Anual) e Paisagem (Mensal) com lista resumida por mês e modo econômico P&B." />
+  <title>Estúdio de Impressão Personalizada A4 — Calendário Brasil</title>
+  <meta name="description" content="Personalize seu calendário para imprimir em A4 ou PDF: adicione imagem ou logo, troque cores, fontes, textos e início da semana." />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/print.css" media="print" />
   <style id="dynamic-print-page"></style>
@@ -21,143 +21,371 @@
       </a>
       <nav class="header-nav" aria-label="Navegação principal">
         <a href="index.html" class="nav-link">Calendário</a>
-        <a href="impressao.html" class="nav-link active" aria-current="page">Impressão A4</a>
-        <a href="api.html" class="nav-link">Documentação da API</a>
+        <a href="sazonais.html" class="nav-link">Datas Sazonais</a>
+        <a href="impressao.html" class="nav-link active" aria-current="page">Impressão Personalizada</a>
+        <a href="api.html" class="nav-link">API JSON</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Painel de Configuração de Impressão -->
-    <section class="controls-card no-print" aria-label="Configuração da folha de impressão">
-      <div class="page-intro">
-        <div>
-          <h2>Central de Impressão A4 &amp; PDF</h2>
-          <p>Configure o formato, os filtros e visualize exatamente como a folha será impressa.</p>
-        </div>
-        <button type="button" id="btn-print-now" class="btn btn-primary">
-          Imprimir / Salvar PDF
-        </button>
-      </div>
-
-      <div class="controls-grid print-controls-grid">
-        <div class="control-group">
-          <label for="select-ano">Ano</label>
-          <select id="select-ano" aria-label="Selecionar ano"></select>
-        </div>
-
-        <div class="control-group">
-          <label for="select-uf">Estado (UF)</label>
-          <select id="select-uf" aria-label="Selecionar estado">
-            <option value="">Todos (apenas nacionais)</option>
-          </select>
-        </div>
-
-        <div class="control-group control-municipio">
-          <label for="input-municipio">Município (Base IBGE)</label>
-          <div class="autocomplete-wrapper">
-            <input
-              type="text"
-              id="input-municipio"
-              placeholder="Buscar entre 5.571 municípios do IBGE..."
-              autocomplete="off"
-              aria-autocomplete="list"
-              aria-controls="municipio-suggestions"
-              aria-expanded="false"
-            />
-            <button type="button" id="btn-limpar-municipio" class="btn-clear-input" title="Limpar município" aria-label="Limpar município" hidden>&times;</button>
-            <ul id="municipio-suggestions" class="autocomplete-list" role="listbox" hidden></ul>
+  <main class="studio-shell">
+    <div class="studio-layout">
+      <!-- Painel Lateral de Personalização -->
+      <aside class="studio-sidebar no-print" aria-label="Painel de personalização do calendário">
+        <div class="studio-sidebar-top">
+          <div>
+            <h2>Estúdio A4 &amp; PDF</h2>
+            <p>Personalize visual, textos e imagens com preview ao vivo.</p>
           </div>
-          <small id="municipio-status" class="helper-text">Carregando base oficial do IBGE...</small>
-        </div>
-
-        <div class="control-group control-view">
-          <label>Formato da Folha</label>
-          <div class="segmented-control" role="group" aria-label="Formato de impressão">
-            <button type="button" id="btn-mode-annual" class="seg-btn active" aria-pressed="true">Anual (A4 Retrato)</button>
-            <button type="button" id="btn-mode-monthly" class="seg-btn" aria-pressed="false">Mensal (A4 Paisagem)</button>
+          <div class="studio-actions">
+            <button type="button" id="btn-print-now" class="btn btn-primary">
+              Imprimir / Salvar PDF
+            </button>
+            <button type="button" id="btn-reset-custom" class="btn btn-secondary btn-sm">
+              Restaurar Padrão
+            </button>
           </div>
         </div>
-      </div>
 
-      <!-- Seletor de Mês (exibido apenas no modo Mensal) -->
-      <div id="print-month-bar" class="print-month-bar" hidden>
-        <label for="select-mes">Mês para imprimir:</label>
-        <select id="select-mes" aria-label="Selecionar mês para impressão"></select>
-      </div>
+        <!-- Grupo 1: Localidade, Formato & Semana -->
+        <details class="studio-group" open>
+          <summary>1. Localidade, Formato &amp; Semana</summary>
+          <div class="studio-group-body">
+            <div class="studio-row-2">
+              <div class="control-group">
+                <label for="select-ano">Ano</label>
+                <select id="select-ano" aria-label="Selecionar ano"></select>
+              </div>
+              <div class="control-group">
+                <label for="select-week-start">Início da semana</label>
+                <select id="select-week-start" aria-label="Início da semana">
+                  <option value="0">Domingo</option>
+                  <option value="1">Segunda-feira</option>
+                </select>
+              </div>
+            </div>
 
-      <!-- Filtros de Camadas -->
-      <div class="filters-row">
-        <span class="filters-label">Incluir na folha:</span>
-        <label class="filter-chip chip-feriado">
-          <input type="checkbox" id="filter-nacionais" checked />
-          <span class="dot dot-feriado"></span> Nacionais
-        </label>
-        <label class="filter-chip chip-estadual">
-          <input type="checkbox" id="filter-estaduais" checked />
-          <span class="dot dot-estadual"></span> Estaduais
-        </label>
-        <label class="filter-chip chip-municipal">
-          <input type="checkbox" id="filter-municipais" checked />
-          <span class="dot dot-municipal"></span> Municipais
-        </label>
-        <label class="filter-chip chip-facultativo">
-          <input type="checkbox" id="filter-facultativos" checked />
-          <span class="dot dot-ponto_facultativo"></span> Pontos Facultativos
-        </label>
-        <label class="filter-chip chip-comemorativa">
-          <input type="checkbox" id="filter-comemorativas" />
-          <span class="dot dot-comemorativa"></span> Comemorativas &amp; Sazonais
-        </label>
-        <label class="filter-chip chip-catalogo">
-          <input type="checkbox" id="filter-comemorativas-completas" />
-          <span class="dot dot-catalogo"></span> Base Completa (Sazonais)
-        </label>
-      </div>
+            <div class="control-group">
+              <label for="select-uf">Estado (UF)</label>
+              <select id="select-uf" aria-label="Selecionar estado">
+                <option value="">Todos (apenas nacionais)</option>
+              </select>
+            </div>
 
-      <!-- Opções de Impressão -->
-      <div class="print-options">
-        <label class="checkbox-inline" id="wrap-opt-list">
-          <input type="checkbox" id="opt-print-list" checked />
-          <span>Incluir lista detalhada com base legal na página 2 (modo anual)</span>
-        </label>
-        <label class="checkbox-inline">
-          <input type="checkbox" id="opt-print-bw" />
-          <span>Modo Econômico (P&amp;B — sem fundos coloridos)</span>
-        </label>
-      </div>
-      <p id="print-catalogo-hint" class="print-catalogo-hint" hidden>
-        Com a <strong>Base Completa</strong> ativa, meses com mais de 8 datas exibem os principais itens na folha 1 e a lista integral na página 2.
-      </p>
-    </section>
+            <div class="control-group control-municipio">
+              <label for="input-municipio">Município (Base IBGE)</label>
+              <div class="autocomplete-wrapper">
+                <input
+                  type="text"
+                  id="input-municipio"
+                  placeholder="Buscar entre 5.571 municípios..."
+                  autocomplete="off"
+                  aria-autocomplete="list"
+                  aria-controls="municipio-suggestions"
+                  aria-expanded="false"
+                />
+                <button type="button" id="btn-limpar-municipio" class="btn-clear-input" title="Limpar município" aria-label="Limpar município" hidden>&times;</button>
+                <ul id="municipio-suggestions" class="autocomplete-list" role="listbox" hidden></ul>
+              </div>
+              <small id="municipio-status" class="helper-text">Carregando base IBGE...</small>
+            </div>
 
-    <!-- Estúdio de Pré-visualização A4 -->
-    <section class="a4-stage" aria-label="Pré-visualização da folha A4">
-      <div id="a4-sheet-main" class="a4-sheet is-portrait">
-        <header class="sheet-header">
-          <h2 id="sheet-title">Calendário Brasil 2026</h2>
-          <p id="sheet-subtitle">Recife, PE</p>
-        </header>
+            <div class="control-group">
+              <label>Formato da Folha</label>
+              <div class="segmented-control" role="group" aria-label="Formato de impressão">
+                <button type="button" id="btn-mode-annual" class="seg-btn active" aria-pressed="true">Anual (Retrato)</button>
+                <button type="button" id="btn-mode-monthly" class="seg-btn" aria-pressed="false">Mensal (Paisagem)</button>
+              </div>
+            </div>
 
-        <div id="print-annual-grid" class="annual-grid annual-grid-print"></div>
+            <div id="print-month-bar" class="control-group" hidden>
+              <label for="select-mes">Mês para imprimir</label>
+              <select id="select-mes" aria-label="Selecionar mês para impressão"></select>
+            </div>
+          </div>
+        </details>
 
-        <div id="print-monthly-wrap" class="monthly-print-wrap" hidden>
-          <div id="print-monthly-grid" class="monthly-grid-wrapper"></div>
-          <div id="print-monthly-footer" class="monthly-print-footer"></div>
+        <!-- Grupo 2: Textos Personalizados -->
+        <details class="studio-group" open>
+          <summary>2. Textos Personalizados</summary>
+          <div class="studio-group-body">
+            <div class="control-group">
+              <label for="input-custom-title">Título do calendário</label>
+              <input type="text" id="input-custom-title" placeholder="Ex.: Calendário 2026 — Minha Empresa" maxlength="80" />
+            </div>
+            <div class="control-group">
+              <label for="input-custom-subtitle">Subtítulo</label>
+              <input type="text" id="input-custom-subtitle" placeholder="Vazio = usar cidade/estado atual" maxlength="90" />
+            </div>
+            <div class="control-group">
+              <label for="input-custom-footer">Nota de rodapé / Assinatura</label>
+              <input type="text" id="input-custom-footer" placeholder="Ex.: www.suamarca.com.br • (81) 99999-0000" maxlength="120" />
+            </div>
+          </div>
+        </details>
+
+        <!-- Grupo 3: Imagem Personalizada -->
+        <details class="studio-group" open>
+          <summary>3. Imagem (Logo, Banner ou Marca d'Água)</summary>
+          <div class="studio-group-body">
+            <div class="upload-box">
+              <label for="input-custom-image" class="upload-label">
+                Escolher imagem do computador (.png, .jpg, .svg)
+              </label>
+              <input type="file" id="input-custom-image" accept="image/*" />
+              <div class="upload-status-row">
+                <small id="image-file-status" class="helper-text">Nenhuma imagem carregada (processamento 100% local).</small>
+                <button type="button" id="btn-remove-image" class="btn btn-ghost btn-sm" hidden>Remover</button>
+              </div>
+            </div>
+
+            <div id="image-options-box" class="image-options-box" hidden>
+              <div class="control-group">
+                <label for="select-image-mode">Posição da imagem na folha</label>
+                <select id="select-image-mode">
+                  <option value="logo">Logo no Cabeçalho</option>
+                  <option value="banner">Banner / Foto no Topo</option>
+                  <option value="watermark">Marca d'Água no Fundo</option>
+                </select>
+              </div>
+
+              <!-- Controles de Logo -->
+              <div id="controls-logo" class="studio-subcontrols">
+                <div class="studio-row-2">
+                  <div class="control-group">
+                    <label for="select-logo-position">Alinhamento</label>
+                    <select id="select-logo-position">
+                      <option value="left">Esquerda</option>
+                      <option value="center">Centralizado</option>
+                      <option value="right">Direita</option>
+                    </select>
+                  </div>
+                  <div class="control-group">
+                    <label for="range-logo-height">Tamanho (<span id="val-logo-height">46</span>px)</label>
+                    <input type="range" id="range-logo-height" min="28" max="90" value="46" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Controles de Banner -->
+              <div id="controls-banner" class="studio-subcontrols" hidden>
+                <div class="studio-row-2">
+                  <div class="control-group">
+                    <label for="range-banner-height">Altura (<span id="val-banner-height">42</span>mm)</label>
+                    <input type="range" id="range-banner-height" min="28" max="75" value="42" />
+                  </div>
+                  <div class="control-group">
+                    <label for="select-banner-fit">Enquadramento</label>
+                    <select id="select-banner-fit">
+                      <option value="cover">Preencher (cortar sobras)</option>
+                      <option value="contain">Ajustar inteira</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Controles de Marca d'Água -->
+              <div id="controls-watermark" class="studio-subcontrols" hidden>
+                <div class="studio-row-2">
+                  <div class="control-group">
+                    <label for="range-watermark-opacity">Opacidade (<span id="val-watermark-opacity">12</span>%)</label>
+                    <input type="range" id="range-watermark-opacity" min="5" max="35" value="12" />
+                  </div>
+                  <div class="control-group">
+                    <label for="range-watermark-size">Largura (<span id="val-watermark-size">55</span>%)</label>
+                    <input type="range" id="range-watermark-size" min="25" max="85" value="55" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Grupo 4: Temas, Cores & Tipografia -->
+        <details class="studio-group" open>
+          <summary>4. Temas, Cores &amp; Tipografia</summary>
+          <div class="studio-group-body">
+            <div class="control-group">
+              <label>Paletas Prontas</label>
+              <div class="theme-grid" id="theme-swatches">
+                <button type="button" class="theme-swatch active" data-theme="classic">
+                  <span class="swatch-dots"><i style="background:#0f172a"></i><i style="background:#b91c1c"></i></span>
+                  Clássico
+                </button>
+                <button type="button" class="theme-swatch" data-theme="ocean">
+                  <span class="swatch-dots"><i style="background:#1e3a8a"></i><i style="background:#0284c7"></i></span>
+                  Oceano
+                </button>
+                <button type="button" class="theme-swatch" data-theme="brazil">
+                  <span class="swatch-dots"><i style="background:#166534"></i><i style="background:#ca8a04"></i></span>
+                  Verde Brasil
+                </button>
+                <button type="button" class="theme-swatch" data-theme="terracotta">
+                  <span class="swatch-dots"><i style="background:#9a3412"></i><i style="background:#dc2626"></i></span>
+                  Terracota
+                </button>
+                <button type="button" class="theme-swatch" data-theme="lavender">
+                  <span class="swatch-dots"><i style="background:#5b21b6"></i><i style="background:#be185d"></i></span>
+                  Lavanda
+                </button>
+                <button type="button" class="theme-swatch" data-theme="graphite">
+                  <span class="swatch-dots"><i style="background:#334155"></i><i style="background:#0f172a"></i></span>
+                  Grafite
+                </button>
+              </div>
+            </div>
+
+            <div class="color-grid">
+              <label class="color-picker-item">
+                <span>Principal</span>
+                <input type="color" id="color-primary" value="#0f172a" />
+              </label>
+              <label class="color-picker-item">
+                <span>Feriados</span>
+                <input type="color" id="color-holiday" value="#b91c1c" />
+              </label>
+              <label class="color-picker-item">
+                <span>Fundo Mês</span>
+                <input type="color" id="color-month-bg" value="#ffffff" />
+              </label>
+              <label class="color-picker-item">
+                <span>Bordas</span>
+                <input type="color" id="color-border" value="#cbd5e1" />
+              </label>
+            </div>
+
+            <div class="studio-row-2">
+              <div class="control-group">
+                <label for="select-font-family">Tipografia</label>
+                <select id="select-font-family">
+                  <option value="sans">Moderna (Sans)</option>
+                  <option value="serif">Clássica (Serif)</option>
+                  <option value="rounded">Suave (Rounded)</option>
+                  <option value="mono">Técnica (Mono)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label for="select-card-style">Estilo dos Meses</label>
+                <select id="select-card-style">
+                  <option value="classic">Bordas Retas</option>
+                  <option value="rounded">Arredondado</option>
+                  <option value="filled-header">Cabeçalho Colorido</option>
+                  <option value="minimal">Minimalista</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="checkbox-inline">
+              <input type="checkbox" id="opt-print-bw" />
+              <span>Modo Econômico (P&amp;B — sem fundos coloridos)</span>
+            </label>
+          </div>
+        </details>
+
+        <!-- Grupo 5: Camadas & Extras da Folha -->
+        <details class="studio-group">
+          <summary>5. Camadas &amp; Extras da Folha</summary>
+          <div class="studio-group-body">
+            <div class="studio-checks">
+              <label class="checkbox-inline">
+                <input type="checkbox" id="filter-nacionais" checked />
+                <span>Feriados Nacionais</span>
+              </label>
+              <label class="checkbox-inline">
+                <input type="checkbox" id="filter-estaduais" checked />
+                <span>Feriados Estaduais</span>
+              </label>
+              <label class="checkbox-inline">
+                <input type="checkbox" id="filter-municipais" checked />
+                <span>Feriados Municipais</span>
+              </label>
+              <label class="checkbox-inline">
+                <input type="checkbox" id="filter-facultativos" checked />
+                <span>Pontos Facultativos</span>
+              </label>
+              <label class="checkbox-inline">
+                <input type="checkbox" id="filter-comemorativas" />
+                <span>Principais Comemorativas &amp; Sazonais</span>
+              </label>
+            </div>
+
+            <hr class="studio-divider" />
+
+            <div class="studio-checks">
+              <label class="checkbox-inline">
+                <input type="checkbox" id="opt-show-month-footer" checked />
+                <span>Mostrar resumo de feriados abaixo de cada mês</span>
+              </label>
+              <label class="checkbox-inline">
+                <input type="checkbox" id="opt-highlight-sundays" checked />
+                <span>Destacar domingos na cor de feriado</span>
+              </label>
+              <label class="checkbox-inline" id="wrap-opt-notes" hidden>
+                <input type="checkbox" id="opt-show-notes-block" />
+                <span>Incluir bloco pautado para anotações (Mensal)</span>
+              </label>
+              <label class="checkbox-inline" id="wrap-opt-list">
+                <input type="checkbox" id="opt-print-list" checked />
+                <span>Incluir lista detalhada na página 2 (Anual)</span>
+              </label>
+            </div>
+          </div>
+        </details>
+      </aside>
+
+      <!-- Palco de Pré-visualização A4 ao Vivo -->
+      <section class="a4-stage" aria-label="Pré-visualização da folha A4">
+        <div id="a4-sheet-main" class="a4-sheet is-portrait card-style-classic font-sans">
+          <!-- Camada Marca d'Água -->
+          <div id="sheet-watermark" class="sheet-watermark" hidden>
+            <img id="sheet-watermark-img" alt="" />
+          </div>
+
+          <div class="sheet-content">
+            <!-- Camada Banner no Topo -->
+            <div id="sheet-banner" class="sheet-banner-wrap" hidden>
+              <img id="sheet-banner-img" alt="Banner personalizado do calendário" />
+            </div>
+
+            <!-- Cabeçalho da Folha (com suporte a Logo) -->
+            <header id="sheet-header" class="sheet-header logo-pos-left">
+              <img id="sheet-logo-img" class="sheet-logo" alt="Logo personalizada" hidden />
+              <div class="sheet-header-text">
+                <h2 id="sheet-title">Calendário Brasil 2026</h2>
+                <p id="sheet-subtitle">Recife, PE</p>
+              </div>
+            </header>
+
+            <div id="print-annual-grid" class="annual-grid annual-grid-print"></div>
+
+            <div id="print-monthly-wrap" class="monthly-print-wrap" hidden>
+              <div id="print-monthly-grid" class="monthly-grid-wrapper"></div>
+              <div id="print-monthly-footer" class="monthly-print-footer"></div>
+              <div id="sheet-notes-block" class="sheet-notes-block" hidden>
+                <div class="notes-block-title">Notas e Metas do Mês</div>
+                <div class="notes-line"></div>
+                <div class="notes-line"></div>
+                <div class="notes-line"></div>
+                <div class="notes-line"></div>
+              </div>
+            </div>
+
+            <footer id="sheet-custom-footer" class="sheet-custom-footer" hidden></footer>
+          </div>
         </div>
-      </div>
 
-      <!-- Página 2 opcional: Lista detalhada -->
-      <div id="a4-sheet-page2" class="a4-sheet is-portrait a4-sheet-page2">
-        <div id="print-summary-page" class="print-summary-page"></div>
-      </div>
-    </section>
+        <!-- Página 2 opcional: Lista detalhada -->
+        <div id="a4-sheet-page2" class="a4-sheet is-portrait a4-sheet-page2 font-sans">
+          <div id="print-summary-page" class="print-summary-page"></div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer no-print">
     <div class="container footer-inner">
-      <p>Dica: na janela de impressão do navegador, desmarque "Cabeçalhos e rodapés" para um PDF mais limpo.</p>
-      <p><a href="index.html">Voltar ao Calendário Interativo</a></p>
+      <p>Dica: na janela de impressão do navegador, desmarque "Cabeçalhos e rodapés" e ative "Gráficos de segundo plano" para manter cores e imagens.</p>
+      <p><a href="index.html">Voltar ao Calendário</a> &bull; <a href="sazonais.html">Catálogo Sazonal</a></p>
     </div>
   </footer>
 

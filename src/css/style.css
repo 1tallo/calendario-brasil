@@ -879,7 +879,8 @@ input[type="text"]:focus {
   border-radius: 4px;
   font-weight: 600;
   border-left: 3px solid transparent;
-  word-break: break-word;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .pill-feriado { background: var(--cor-feriado-bg); color: #991b1b; border-left-color: var(--cor-feriado); }
@@ -918,10 +919,245 @@ input[type="text"]:focus {
 }
 
 /* =========================================================
-   Estúdio de Pré-visualização A4 (impressao.html)
+   Estúdio de Impressão Personalizada A4 (impressao.html)
    ========================================================= */
+.studio-shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.studio-layout {
+  display: grid;
+  grid-template-columns: 370px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.studio-sidebar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  position: sticky;
+  top: 76px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+}
+
+.studio-sidebar-top {
+  padding: 16px;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+.studio-sidebar-top h2 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.studio-sidebar-top p {
+  margin: 2px 0 12px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.studio-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.studio-actions .btn-primary {
+  flex: 1;
+}
+
+.studio-group {
+  border-bottom: 1px solid var(--border);
+}
+
+.studio-group:last-child {
+  border-bottom: none;
+}
+
+.studio-group summary {
+  padding: 12px 16px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  transition: background 0.15s;
+}
+
+.studio-group summary:hover {
+  background: var(--surface-alt);
+}
+
+.studio-group summary::after {
+  content: "+";
+  font-size: 1rem;
+  color: var(--text-light);
+}
+
+.studio-group[open] summary::after {
+  content: "−";
+}
+
+.studio-group-body {
+  padding: 4px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.studio-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.studio-group select,
+.studio-group input[type="text"] {
+  height: 36px;
+  font-size: 0.86rem;
+}
+
+.studio-group .segmented-control {
+  height: 36px;
+}
+
+.upload-box {
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  background: var(--bg);
+}
+
+.upload-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.upload-box input[type="file"] {
+  width: 100%;
+  font-size: 0.78rem;
+}
+
+.upload-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.image-options-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  background: var(--surface-alt);
+  border-radius: var(--radius-sm);
+}
+
+.studio-subcontrols input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.theme-swatch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.theme-swatch:hover {
+  border-color: var(--primary);
+}
+
+.theme-swatch.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.swatch-dots {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.swatch-dots i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.color-picker-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.color-picker-item input[type="color"] {
+  width: 100%;
+  height: 30px;
+  padding: 2px;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.studio-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.studio-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 4px 0;
+}
+
+/* Palco A4 */
 .a4-stage {
-  margin-top: 20px;
   background: #e2e8f0;
   border-radius: var(--radius-lg);
   padding: 24px;
@@ -930,67 +1166,187 @@ input[type="text"]:focus {
   align-items: center;
   gap: 24px;
   overflow-x: auto;
+  min-height: 680px;
 }
 
 .a4-sheet {
+  --custom-primary: #0f172a;
+  --custom-holiday: #b91c1c;
+  --custom-month-bg: #ffffff;
+  --custom-border: #cbd5e1;
+  --custom-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  --logo-height: 46px;
+  --banner-height: 42mm;
+  --banner-fit: cover;
+  --watermark-opacity: 0.12;
+  --watermark-size: 55%;
+
+  position: relative;
+  overflow: hidden;
   background: #ffffff;
-  color: #0f172a;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
+  color: var(--custom-primary);
+  font-family: var(--custom-font);
+  box-shadow: 0 12px 34px rgba(15, 23, 42, 0.18);
   border: 1px solid #cbd5e1;
   width: 100%;
 }
 
 .a4-sheet.is-portrait {
   max-width: 794px;
-  padding: 26px 28px;
+  padding: 24px 26px;
 }
 
 .a4-sheet.is-landscape {
   max-width: 1122px;
-  padding: 24px 28px;
+  min-width: 820px;
+  padding: 18px 24px;
+}
+
+.sheet-watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sheet-watermark img {
+  width: var(--watermark-size);
+  max-height: 75%;
+  object-fit: contain;
+  opacity: var(--watermark-opacity);
+}
+
+.sheet-content {
+  position: relative;
+  z-index: 1;
+}
+
+.sheet-banner-wrap {
+  width: 100%;
+  height: var(--banner-height);
+  margin-bottom: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--custom-border);
+}
+
+.sheet-banner-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: var(--banner-fit);
+  display: block;
 }
 
 .sheet-header {
   text-align: center;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
+}
+
+.sheet-header.has-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.sheet-header.has-logo.logo-pos-left {
+  flex-direction: row;
+  text-align: left;
+  justify-content: flex-start;
+}
+
+.sheet-header.has-logo.logo-pos-right {
+  flex-direction: row-reverse;
+  text-align: right;
+  justify-content: flex-start;
+}
+
+.sheet-header.has-logo.logo-pos-center {
+  flex-direction: column;
+  text-align: center;
+}
+
+.sheet-logo {
+  height: var(--logo-height);
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .sheet-header h2 {
   margin: 0;
-  font-size: 1.35rem;
+  font-size: 1.32rem;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--custom-primary);
 }
 
 .sheet-header p {
   margin: 2px 0 0;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   color: #475569;
 }
 
-/* Grade Anual na folha A4 (estilo limpo inspirado na referência) */
+/* Grade Anual na folha A4 personalizada */
 .annual-grid-print {
-  gap: 10px;
+  gap: 9px;
 }
 
 .month-card-print {
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--custom-border);
   border-radius: 3px;
-  padding: 8px 9px;
+  padding: 7px 8px;
   box-shadow: none;
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+}
+
+.a4-sheet.card-style-rounded .month-card-print {
+  border-radius: 10px;
+}
+
+.a4-sheet.card-style-minimal .month-card-print {
+  border-left: none;
+  border-right: none;
+  border-radius: 0;
+  border-top: 2px solid var(--custom-primary);
+}
+
+.a4-sheet.card-style-filled-header .month-card-print {
+  padding: 0 0 7px;
+  border-radius: 6px;
+}
+
+.a4-sheet.card-style-filled-header .month-card-print .month-card-header {
+  background: var(--custom-month-bg);
+  padding: 5px 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--custom-border);
+}
+
+.a4-sheet.card-style-filled-header .month-card-print .mini-weekdays,
+.a4-sheet.card-style-filled-header .month-card-print .mini-days,
+.a4-sheet.card-style-filled-header .month-card-print .month-events-footer {
+  padding-left: 7px;
+  padding-right: 7px;
 }
 
 .month-card-print .month-card-header {
   justify-content: center;
   margin-bottom: 4px;
+  background: var(--custom-month-bg);
+  border-radius: 3px;
+  padding: 2px 4px;
 }
 
 .month-card-title-print {
   margin: 0;
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--custom-primary);
 }
 
 .month-card-print .mini-weekdays span {
@@ -1001,23 +1357,24 @@ input[type="text"]:focus {
 }
 
 .mini-day-print {
-  min-height: 20px;
-  font-size: 0.78rem;
+  min-height: 19px;
+  font-size: 0.77rem;
   font-weight: 600;
   cursor: default;
   border-radius: 2px;
   border: none;
   background: transparent !important;
+  color: var(--custom-primary);
 }
 
 .mini-day-print.is-sunday {
-  color: #b91c1c;
+  color: var(--custom-holiday);
 }
 
 .mini-day-print.has-feriado,
 .mini-day-print.has-estadual,
 .mini-day-print.has-municipal {
-  color: #b91c1c;
+  color: var(--custom-holiday);
   font-weight: 800;
 }
 
@@ -1042,17 +1399,17 @@ input[type="text"]:focus {
 }
 
 .month-card-print .month-events-footer {
-  margin-top: 6px;
-  padding-top: 5px;
-  border-top: 1px solid #e2e8f0;
-  font-size: 0.66rem;
-  line-height: 1.28;
+  margin-top: 5px;
+  padding-top: 4px;
+  border-top: 1px solid var(--custom-border);
+  font-size: 0.65rem;
+  line-height: 1.25;
 }
 
 .month-card-print .month-events-heading {
-  font-size: 0.64rem;
+  font-size: 0.63rem;
   font-weight: 700;
-  color: #475569;
+  color: var(--custom-primary);
   margin-bottom: 2px;
 }
 
@@ -1068,15 +1425,35 @@ input[type="text"]:focus {
   color: #64748b;
 }
 
+.monthly-print-wrap .monthly-grid-wrapper {
+  border-color: var(--custom-border);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.monthly-print-wrap .planner-weekdays {
+  background: var(--custom-month-bg);
+  border-bottom-color: var(--custom-border);
+}
+
+.monthly-print-wrap .planner-weekdays div {
+  color: var(--custom-primary);
+}
+
 .monthly-print-wrap .planner-cell {
-  min-height: 92px;
+  min-height: 64px;
   cursor: default;
+  border-color: var(--custom-border);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.monthly-print-wrap .planner-cell.is-sunday .planner-day-num {
+  color: var(--custom-holiday);
 }
 
 .monthly-print-footer {
   margin-top: 10px;
   padding-top: 8px;
-  border-top: 1px solid #cbd5e1;
+  border-top: 1px solid var(--custom-border);
   font-size: 0.76rem;
   display: flex;
   flex-wrap: wrap;
@@ -1086,7 +1463,7 @@ input[type="text"]:focus {
 
 .monthly-print-footer-title {
   font-weight: 700;
-  color: #334155;
+  color: var(--custom-primary);
 }
 
 .monthly-print-footer-items {
@@ -1095,10 +1472,41 @@ input[type="text"]:focus {
   gap: 4px 14px;
 }
 
+.sheet-notes-block {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--custom-border);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.notes-block-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--custom-primary);
+  margin-bottom: 6px;
+}
+
+.notes-line {
+  height: 18px;
+  border-bottom: 1px dashed var(--custom-border);
+}
+
+.sheet-custom-footer {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--custom-border);
+  text-align: center;
+  font-size: 0.78rem;
+  color: #475569;
+  font-weight: 500;
+}
+
 .print-summary-page h3 {
   margin: 0 0 10px;
   font-size: 1.05rem;
-  border-bottom: 1.5px solid #0f172a;
+  border-bottom: 1.5px solid var(--custom-primary);
+  color: var(--custom-primary);
   padding-bottom: 5px;
 }
 
@@ -1110,14 +1518,15 @@ input[type="text"]:focus {
 
 .print-summary-table th,
 .print-summary-table td {
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--custom-border);
   padding: 5px 7px;
   text-align: left;
   vertical-align: top;
 }
 
 .print-summary-table th {
-  background: #f1f5f9;
+  background: var(--custom-month-bg);
+  color: var(--custom-primary);
   font-weight: 700;
 }
 
@@ -1126,6 +1535,7 @@ input[type="text"]:focus {
   color: #000000 !important;
   background: transparent !important;
   box-shadow: none !important;
+  border-color: #333333 !important;
 }
 
 .a4-sheet.eco-bw .mini-day-print.has-feriado,
@@ -1507,14 +1917,28 @@ input[type="text"]:focus {
 }
 
 /* Responsividade */
+@media (max-width: 1120px) {
+  .studio-layout {
+    grid-template-columns: 1fr;
+  }
+  .studio-sidebar {
+    position: static;
+    max-height: none;
+  }
+}
+
 @media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
   .controls-grid {
     grid-template-columns: 110px 1fr 1fr;
   }
   .control-view {
     grid-column: 1 / -1;
   }
-  .api-controls-grid {
+  .api-controls-grid,
+  .sazonais-toolbar {
     grid-template-columns: 110px 1fr 1fr;
   }
   .annual-grid {
@@ -1526,12 +1950,24 @@ input[type="text"]:focus {
 }
 
 @media (max-width: 680px) {
+  .hero-banner {
+    padding: 26px 0;
+  }
+  .hero-kpis {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
   .controls-grid,
-  .api-controls-grid {
+  .api-controls-grid,
+  .sazonais-toolbar,
+  .sazonais-grid {
     grid-template-columns: 1fr;
   }
   .annual-grid {
     grid-template-columns: 1fr;
+  }
+  .studio-shell {
+    padding: 12px;
   }
   .a4-stage {
     padding: 10px;
@@ -1550,5 +1986,587 @@ input[type="text"]:focus {
   .legend-hint {
     margin-left: 0;
     width: 100%;
+  }
+}
+
+/* =========================================================
+   Capa / Hero Executiva, Feriadões, Animações & Catálogo Sazonal
+   ========================================================= */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatGlow {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(16px, -12px) scale(1.06); }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--delay, 0s);
+}
+
+.stagger-in {
+  animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 35ms);
+}
+
+.month-card:not(.month-card-print) {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.month-card:not(.month-card-print):hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.modal-dialog {
+  animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-banner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #0f766e 100%);
+  color: #f8fafc;
+  padding: 34px 0 36px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hero-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.35;
+  pointer-events: none;
+  animation: floatGlow 10s ease-in-out infinite;
+}
+
+.hero-glow-1 {
+  width: 340px;
+  height: 340px;
+  background: #38bdf8;
+  top: -120px;
+  left: -80px;
+}
+
+.hero-glow-2 {
+  width: 300px;
+  height: 300px;
+  background: #22c55e;
+  bottom: -110px;
+  right: -60px;
+  animation-delay: -5s;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #e0f2fe;
+}
+
+.hero-pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 8px #4ade80;
+}
+
+.hero-title {
+  margin: 12px 0 8px;
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.hero-title-accent {
+  background: linear-gradient(90deg, #fde047 0%, #4ade80 55%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-desc {
+  margin: 0 0 18px;
+  font-size: 0.96rem;
+  color: #cbd5e1;
+  max-width: 560px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-hero-primary {
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+}
+
+.btn-hero-primary:hover {
+  background: #f1f5f9;
+  transform: translateY(-1px);
+}
+
+.btn-hero-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.btn-hero-secondary:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.hero-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hero-next-card {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+}
+
+.hero-next-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.hero-next-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #bae6fd;
+}
+
+.countdown-badge {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(74, 222, 128, 0.2);
+  color: #bbf7d0;
+  border: 1px solid rgba(74, 222, 128, 0.4);
+}
+
+.hero-next-title {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+  color: #ffffff;
+}
+
+.hero-next-meta {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #cbd5e1;
+}
+
+.hero-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.kpi-box {
+  background: rgba(15, 23, 42, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.kpi-value {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.kpi-label {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.72rem;
+  color: #cbd5e1;
+}
+
+/* Link contextual de datas sazonais na barra de camadas */
+.filter-chip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--cor-catalogo-bg);
+  color: #9d174d;
+  border: 1px solid #fbcfe8;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  margin-left: auto;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.filter-chip-link:hover {
+  background: #fce7f3;
+  transform: translateY(-1px);
+}
+
+/* Feriadões & Pontes */
+.feriadoes-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  margin-top: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.feriadoes-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.feriadoes-summary h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.feriadoes-summary p {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.feriadoes-toggle-hint {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.feriadoes-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.feriadao-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s, background 0.15s;
+}
+
+.feriadao-pill:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  transform: translateY(-1px);
+}
+
+.feriadao-date {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 36px;
+  border-radius: 7px;
+  background: var(--cor-feriado-bg);
+  color: #991b1b;
+  font-weight: 800;
+  font-size: 0.84rem;
+}
+
+.feriadao-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.feriadao-info strong {
+  font-size: 0.84rem;
+  color: var(--text);
+}
+
+.feriadao-info small {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.feriadoes-empty {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+/* Página Dedicada de Datas Sazonais */
+.sazonais-toolbar {
+  display: grid;
+  grid-template-columns: 110px 1fr 260px;
+  gap: 14px;
+  align-items: end;
+}
+
+.pill-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.pill-group .filters-label {
+  padding-top: 5px;
+  min-width: 48px;
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.pill-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.pill-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.pill-count {
+  font-size: 0.72rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+}
+
+.pill-btn.active .pill-count {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.sazonais-content {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sazonais-month-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.sazonais-month-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sazonais-month-header h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  color: var(--text);
+}
+
+.sazonais-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sazonal-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #fcfdff;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.sazonal-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.sazonal-card.is-destaque {
+  border-left: 3px solid var(--cor-catalogo);
+  background: #fffafd;
+}
+
+.sazonal-date-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  color: var(--text);
+  flex-shrink: 0;
+}
+
+.sazonal-day {
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.sazonal-dow {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--text-light);
+  text-transform: uppercase;
+}
+
+.sazonal-card-body {
+  min-width: 0;
+}
+
+.sazonal-card-title {
+  margin: 0 0 5px;
+  font-size: 0.88rem;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.sazonal-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tag-destaque {
+  background: var(--cor-catalogo-bg);
+  color: #9d174d;
+}
+
+.sazonais-content.sazonais-compact .sazonais-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 14px;
+}
+
+.sazonais-content.sazonais-compact .sazonal-card {
+  padding: 6px 8px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.sazonais-content.sazonais-compact .sazonal-card.is-destaque {
+  border-left: 3px solid var(--cor-catalogo);
+  padding-left: 8px;
+}
+
+.sazonais-content.sazonais-compact .sazonal-date-badge {
+  min-width: 36px;
+  flex-direction: row;
+  gap: 4px;
+  padding: 2px 6px;
+}
+
+.sazonais-content.sazonais-compact .sazonal-card-meta {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up,
+  .stagger-in,
+  .hero-glow,
+  .modal-dialog {
+    animation: none !important;
+  }
+  .month-card:not(.month-card-print):hover {
+    transform: none;
   }
 }

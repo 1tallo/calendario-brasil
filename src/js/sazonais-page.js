@@ -1,0 +1,431 @@
+import { NOMES_MESES, DIAS_SEMANA_CURTOS } from './calendar.js';
+import {
+  TEMAS_SAZONAIS,
+  classificarTemaSazonal,
+  getComemorativasCompletas,
+  getNacionais,
+  loadMeta,
+  loadSharedState,
+  normalizarTexto,
+  saveSharedState
+} from './shared.js';
+
+const MESES_CURTOS = [
+  'Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun',
+  'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'
+];
+
+const TEMA_LABEL_MAP = Object.fromEntries(TEMAS_SAZONAIS.map((t) => [t.id, t.label]));
+
+const state = loadSharedState();
+let mesSelecionado = 'todos'; // 'todos' | 0..11
+let temaSelecionado = 'todos';
+let termoBusca = '';
+let layoutMode = 'cards'; // 'cards' | 'compact'
+let todasSazonaisAno = [];
+let filtradasAtuais = [];
+
+const dom = {
+  selectAno: document.getElementById('select-ano'),
+  searchInput: document.getElementById('sazonal-search'),
+  btnClearSearch: document.getElementById('btn-clear-search'),
+  btnLayoutCards: document.getElementById('btn-layout-cards'),
+  btnLayoutCompact: document.getElementById('btn-layout-compact'),
+  mesesPills: document.getElementById('meses-pills'),
+  temasPills: document.getElementById('temas-pills'),
+  summary: document.getElementById('sazonais-summary'),
+  btnReset: document.getElementById('btn-reset-sazonais'),
+  content: document.getElementById('sazonais-content'),
+  btnExportCsv: document.getElementById('btn-export-csv'),
+  btnExportIcs: document.getElementById('btn-export-ics'),
+  btnPrint: document.getElementById('btn-print-sazonais'),
+  printTitle: document.getElementById('sazonais-print-title'),
+  printSubtitle: document.getElementById('sazonais-print-subtitle'),
+  dynamicPrintPage: document.getElementById('dynamic-print-page')
+};
+
+function renderMesesPills() {
+  dom.mesesPills.innerHTML = '';
+
+  const criarPilula = (valor, label) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pill-btn';
+    if (mesSelecionado === valor) btn.classList.add('active');
+    btn.textContent = label;
+    btn.addEventListener('click', () => {
+      mesSelecionado = valor;
+      renderMesesPills();
+      aplicarFiltrosERenderizar();
+    });
+    return btn;
+  };
+
+  dom.mesesPills.appendChild(criarPilula('todos', 'Todos'));
+  MESES_CURTOS.forEach((nomeCurto, idx) => {
+    dom.mesesPills.appendChild(criarPilula(idx, nomeCurto));
+  });
+}
+
+function renderTemasPills(basePorMesEBusca) {
+  dom.temasPills.innerHTML = '';
+
+  const contagens = new Map();
+  for (const t of TEMAS_SAZONAIS) contagens.set(t.id, 0);
+  contagens.set('todos', basePorMesEBusca.length);
+
+  for (const item of basePorMesEBusca) {
+    contagens.set(item._tema, (contagens.get(item._tema) || 0) + 1);
+  }
+
+  for (const tema of TEMAS_SAZONAIS) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pill-btn';
+    if (temaSelecionado === tema.id) btn.classList.add('active');
+    const qtd = contagens.get(tema.id) || 0;
+    btn.innerHTML = `${tema.label} <span class="pill-count">${qtd}</span>`;
+    btn.addEventListener('click', () => {
+      temaSelecionado = tema.id;
+      aplicarFiltrosERenderizar();
+    });
+    dom.temasPills.appendChild(btn);
+  }
+}
+
+async function carregarDadosAno() {
+  dom.summary.textContent = `Carregando datas sazonais de ${state.ano}...`;
+  try {
+    const [nacionais, completas] = await Promise.all([
+      getNacionais(state.ano),
+      getComemorativasCompletas(state.ano)
+    ]);
+
+    const mapa = new Map();
+
+    // 1. Nacionais sazonais/comemorativas primeiro (têm descrições e leis mais ricas)
+    for (const ev of nacionais) {
+      if (ev.tipo !== 'comemorativa' && ev.tipo !== 'sazonal') continue;
+      const chave = `${ev.data}::${normalizarTexto(ev.nome)}`;
+      if (!mapa.has(chave)) {
+        mapa.set(chave, {
+          ...ev,
+          _norm: normalizarTexto(ev.nome),
+          _mes: Number(ev.data.slice(5, 7)) - 1,
+          _destaque: true,
+          _tema: classificarTemaSazonal(ev.nome, [...(ev.categorias || []), 'destaque'])
+        });
+      }
+    }
+
+    // 2. Base completa sincronizada
+    for (const ev of completas) {
+      const chave = `${ev.data}::${normalizarTexto(ev.nome)}`;
+      if (mapa.has(chave)) continue;
+      const destaque = Array.isArray(ev.categorias) && ev.categorias.includes('destaque');
+      mapa.set(chave, {
+        ...ev,
+        _norm: normalizarTexto(ev.nome),
+        _mes: Number(ev.data.slice(5, 7)) - 1,
+        _destaque: destaque,
+        _tema: classificarTemaSazonal(ev.nome, ev.categorias)
+      });
+    }
+
+    todasSazonaisAno = [...mapa.values()].sort((a, b) => {
+      const cmp = a.data.localeCompare(b.data);
+      return cmp !== 0 ? cmp : a.nome.localeCompare(b.nome, 'pt-BR');
+    });
+
+    aplicarFiltrosERenderizar();
+  } catch (erro) {
+    console.error('[sazonais-page] Erro ao carregar datas:', erro);
+    dom.summary.textContent = `Erro ao carregar catálogo: ${erro.message}`;
+  }
+}
+
+function aplicarFiltrosERenderizar() {
+  const queryNorm = normalizarTexto(termoBusca);
+
+  const baseMesBusca = todasSazonaisAno.filter((item) => {
+    if (mesSelecionado !== 'todos' && item._mes !== mesSelecionado) return false;
+    if (queryNorm && !item._norm.includes(queryNorm)) return false;
+    return true;
+  });
+
+  renderTemasPills(baseMesBusca);
+
+  filtradasAtuais = temaSelecionado === 'todos'
+    ? baseMesBusca
+    : baseMesBusca.filter((item) => item._tema === temaSelecionado);
+
+  const temFiltroAtivo = mesSelecionado !== 'todos' || temaSelecionado !== 'todos' || Boolean(queryNorm);
+  dom.btnReset.hidden = !temFiltroAtivo;
+
+  const mesTxt = mesSelecionado === 'todos' ? 'Todos os meses' : NOMES_MESES[mesSelecionado];
+  const temaTxt = TEMA_LABEL_MAP[temaSelecionado] || 'Todas';
+  dom.summary.innerHTML =
+    `<strong>${state.ano}</strong> &bull; Exibindo <strong>${filtradasAtuais.length}</strong> de ${todasSazonaisAno.length} datas (${mesTxt} &bull; ${temaTxt})`;
+
+  // Atualiza cabeçalho de impressão
+  dom.printTitle.textContent = `Guia de Datas Sazonais e Comemorativas — ${state.ano}`;
+  const partesFiltro = [mesTxt, `Tema: ${temaTxt}`];
+  if (termoBusca.trim()) partesFiltro.push(`Busca: "${termoBusca.trim()}"`);
+  partesFiltro.push(`${filtradasAtuais.length} datas`);
+  dom.printSubtitle.textContent = partesFiltro.join(' • ');
+
+  renderConteudo();
+}
+
+function renderConteudo() {
+  const isCompact = layoutMode === 'compact';
+  dom.btnLayoutCards.classList.toggle('active', !isCompact);
+  dom.btnLayoutCards.setAttribute('aria-pressed', String(!isCompact));
+  dom.btnLayoutCompact.classList.toggle('active', isCompact);
+  dom.btnLayoutCompact.setAttribute('aria-pressed', String(isCompact));
+
+  dom.content.classList.toggle('sazonais-compact', isCompact);
+  dom.content.innerHTML = '';
+
+  if (filtradasAtuais.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'controls-card sazonais-empty';
+    empty.innerHTML = '<p>Nenhuma data sazonal encontrada para os filtros selecionados.</p>';
+    dom.content.appendChild(empty);
+    return;
+  }
+
+  // Agrupar por mês (0..11)
+  const porMes = new Map();
+  for (const item of filtradasAtuais) {
+    if (!porMes.has(item._mes)) porMes.set(item._mes, []);
+    porMes.get(item._mes).push(item);
+  }
+
+  const fragment = document.createDocumentFragment();
+
+  for (const [mesIdx, itens] of porMes.entries()) {
+    const section = document.createElement('section');
+    section.className = 'sazonais-month-section';
+
+    const header = document.createElement('div');
+    header.className = 'sazonais-month-header';
+    header.innerHTML = `
+      <h3>${NOMES_MESES[mesIdx]}</h3>
+      <span class="month-count-badge">${itens.length} ${itens.length === 1 ? 'data' : 'datas'}</span>
+    `;
+    section.appendChild(header);
+
+    const grid = document.createElement('div');
+    grid.className = 'sazonais-grid';
+
+    for (const item of itens) {
+      const [y, m, d] = item.data.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const diaStr = String(d).padStart(2, '0');
+      const dowStr = DIAS_SEMANA_CURTOS[dt.getDay()];
+
+      const card = document.createElement('article');
+      card.className = item._destaque ? 'sazonal-card is-destaque' : 'sazonal-card';
+
+      const dateBox = document.createElement('div');
+      dateBox.className = 'sazonal-date-badge';
+      dateBox.innerHTML = `<span class="sazonal-day">${diaStr}</span><span class="sazonal-dow">${dowStr}</span>`;
+
+      const body = document.createElement('div');
+      body.className = 'sazonal-card-body';
+
+      const title = document.createElement('h4');
+      title.className = 'sazonal-card-title';
+      title.textContent = item.nome;
+
+      const meta = document.createElement('div');
+      meta.className = 'sazonal-card-meta';
+      const temaTag = document.createElement('span');
+      temaTag.className = 'tag';
+      temaTag.textContent = TEMA_LABEL_MAP[item._tema] || item._tema;
+      meta.appendChild(temaTag);
+
+      if (item._destaque) {
+        const starTag = document.createElement('span');
+        starTag.className = 'tag tag-destaque';
+        starTag.textContent = 'Destaque';
+        meta.appendChild(starTag);
+      }
+
+      body.append(title, meta);
+      card.append(dateBox, body);
+      grid.appendChild(card);
+    }
+
+    section.appendChild(grid);
+    fragment.appendChild(section);
+  }
+
+  dom.content.appendChild(fragment);
+}
+
+function baixarArquivo(conteudo, nomeArquivo, mimeType) {
+  const blob = new Blob([conteudo], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = nomeArquivo;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function escapeCSV(valor) {
+  const str = String(valor ?? '');
+  return `"${str.replaceAll('"', '""')}"`;
+}
+
+function exportarCSV() {
+  const linhas = [['Data', 'Dia da Semana', 'Nome', 'Tema', 'Destaque'].map(escapeCSV).join(',')];
+  for (const item of filtradasAtuais) {
+    const [y, m, d] = item.data.split('-').map(Number);
+    const dow = DIAS_SEMANA_CURTOS[new Date(y, m - 1, d).getDay()];
+    linhas.push(
+      [
+        item.data,
+        dow,
+        item.nome,
+        TEMA_LABEL_MAP[item._tema] || item._tema,
+        item._destaque ? 'Sim' : 'Não'
+      ]
+        .map(escapeCSV)
+        .join(',')
+    );
+  }
+  const bom = '\uFEFF';
+  baixarArquivo(
+    bom + linhas.join('\r\n'),
+    `datas-sazonais-${state.ano}.csv`,
+    'text/csv;charset=utf-8;'
+  );
+}
+
+function formatDateICS(iso) {
+  return iso.replaceAll('-', '');
+}
+
+function nextDayICS(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + 1));
+  return `${dt.getUTCFullYear()}${String(dt.getUTCMonth() + 1).padStart(2, '0')}${String(dt.getUTCDate()).padStart(2, '0')}`;
+}
+
+function escapeICS(str) {
+  return String(str || '')
+    .replaceAll('\\', '\\\\')
+    .replaceAll(';', '\\;')
+    .replaceAll(',', '\\,')
+    .replaceAll('\n', '\\n');
+}
+
+function exportarICS() {
+  const agoraStamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+  const linhas = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Calendario Brasil//Datas Sazonais//PT-BR',
+    'CALSCALE:GREGORIAN',
+    'X-WR-CALNAME:Datas Sazonais Brasil ' + state.ano
+  ];
+
+  filtradasAtuais.forEach((item, idx) => {
+    linhas.push('BEGIN:VEVENT');
+    linhas.push(`UID:sazonal-${item.data}-${idx}@calendario-brasil`);
+    linhas.push(`DTSTAMP:${agoraStamp}`);
+    linhas.push(`DTSTART;VALUE=DATE:${formatDateICS(item.data)}`);
+    linhas.push(`DTEND;VALUE=DATE:${nextDayICS(item.data)}`);
+    linhas.push(`SUMMARY:${escapeICS(item.nome)}`);
+    linhas.push(`CATEGORIES:${escapeICS(TEMA_LABEL_MAP[item._tema] || 'Sazonal')}`);
+    linhas.push(`DESCRIPTION:${escapeICS(item.descricao || '')}`);
+    linhas.push('END:VEVENT');
+  });
+
+  linhas.push('END:VCALENDAR');
+  baixarArquivo(
+    linhas.join('\r\n'),
+    `datas-sazonais-${state.ano}.ics`,
+    'text/calendar;charset=utf-8;'
+  );
+}
+
+let searchTimer = null;
+
+function registrarEventos() {
+  dom.selectAno.addEventListener('change', () => {
+    state.ano = Number(dom.selectAno.value);
+    saveSharedState(state);
+    carregarDadosAno();
+  });
+
+  dom.searchInput.addEventListener('input', (e) => {
+    const val = e.target.value;
+    dom.btnClearSearch.hidden = !val;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      termoBusca = val;
+      aplicarFiltrosERenderizar();
+    }, 120);
+  });
+
+  dom.btnClearSearch.addEventListener('click', () => {
+    dom.searchInput.value = '';
+    dom.btnClearSearch.hidden = true;
+    termoBusca = '';
+    aplicarFiltrosERenderizar();
+    dom.searchInput.focus();
+  });
+
+  dom.btnLayoutCards.addEventListener('click', () => {
+    layoutMode = 'cards';
+    renderConteudo();
+  });
+
+  dom.btnLayoutCompact.addEventListener('click', () => {
+    layoutMode = 'compact';
+    renderConteudo();
+  });
+
+  dom.btnReset.addEventListener('click', () => {
+    mesSelecionado = 'todos';
+    temaSelecionado = 'todos';
+    termoBusca = '';
+    dom.searchInput.value = '';
+    dom.btnClearSearch.hidden = true;
+    renderMesesPills();
+    aplicarFiltrosERenderizar();
+  });
+
+  dom.btnExportCsv.addEventListener('click', exportarCSV);
+  dom.btnExportIcs.addEventListener('click', exportarICS);
+  dom.btnPrint.addEventListener('click', () => {
+    dom.dynamicPrintPage.textContent = '@page { size: A4 portrait; margin: 10mm; }';
+    window.print();
+  });
+}
+
+async function init() {
+  const meta = await loadMeta();
+  const anos = meta.anos || [new Date().getFullYear()];
+  dom.selectAno.innerHTML = '';
+  for (const ano of anos) {
+    const opt = document.createElement('option');
+    opt.value = String(ano);
+    opt.textContent = String(ano);
+    dom.selectAno.appendChild(opt);
+  }
+  if (!anos.includes(state.ano)) state.ano = anos[0];
+  dom.selectAno.value = String(state.ano);
+
+  renderMesesPills();
+  registrarEventos();
+  await carregarDadosAno();
+}
+
+init();

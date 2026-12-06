@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Calendário Brasil — Feriados e Datas Comemorativas</title>
-  <meta name="description" content="Calendário interativo de feriados nacionais, estaduais e municipais do Brasil e datas comemorativas com busca oficial do IBGE." />
+  <title>Calendário Brasil — Feriados Oficiais, Feriadões e API Estática</title>
+  <meta name="description" content="Calendário interativo de feriados nacionais, estaduais e municipais do Brasil (5.571 municípios IBGE), feriadões, catálogo sazonal e impressão A4 personalizada." />
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
+<body class="page-index">
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand brand-link">
@@ -19,15 +19,71 @@
       </a>
       <nav class="header-nav" aria-label="Navegação principal">
         <a href="index.html" class="nav-link active" aria-current="page">Calendário</a>
-        <a href="impressao.html" class="nav-link">Impressão A4</a>
-        <a href="api.html" class="nav-link">Documentação da API</a>
+        <a href="sazonais.html" class="nav-link">Datas Sazonais</a>
+        <a href="impressao.html" class="nav-link">Impressão Personalizada</a>
+        <a href="api.html" class="nav-link">API JSON</a>
       </nav>
     </div>
   </header>
 
+  <!-- Capa / Hero Executiva -->
+  <section class="hero-banner" aria-label="Visão geral do calendário">
+    <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
+    <div class="container hero-grid">
+      <div class="hero-copy fade-up">
+        <span class="hero-pill">
+          <span class="hero-pill-dot" aria-hidden="true"></span>
+          Portal Oficial &bull; 5.571 Municípios IBGE
+        </span>
+        <h2 class="hero-title">
+          Calendário Oficial do <span class="hero-title-accent">Brasil</span>
+        </h2>
+        <p class="hero-desc">
+          Consulte feriados nacionais, estaduais e municipais com base legal verificada, descubra feriadões do ano e personalize calendários prontos para imprimir em A4.
+        </p>
+        <div class="hero-actions">
+          <a href="sazonais.html" class="btn btn-hero-primary">
+            Explorar +740 Datas Sazonais
+          </a>
+          <a href="impressao.html" class="btn btn-hero-secondary">
+            Personalizar &amp; Imprimir A4
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-dashboard fade-up" style="--delay: 0.08s">
+        <div id="hero-next-holiday" class="hero-next-card">
+          <div class="hero-next-top">
+            <span class="hero-next-label">Próximo Feriado</span>
+            <span id="next-holiday-countdown" class="countdown-badge">Carregando...</span>
+          </div>
+          <h3 id="next-holiday-name" class="hero-next-title">—</h3>
+          <p id="next-holiday-meta" class="hero-next-meta">Selecione um estado ou município</p>
+        </div>
+
+        <div class="hero-kpis">
+          <div class="kpi-box">
+            <span class="kpi-value" id="kpi-total">—</span>
+            <span class="kpi-label">Feriados no Ano</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-value" id="kpi-uteis">—</span>
+            <span class="kpi-label">Em Dias Úteis</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-value" id="kpi-feriadoes">—</span>
+            <span class="kpi-label">Feriadões / Pontes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <main class="container">
     <!-- Barra de Controles -->
-    <section class="controls-card" aria-label="Filtros e seleção de localidade">
+    <section class="controls-card fade-up" style="--delay: 0.12s" aria-label="Filtros e seleção de localidade">
       <div class="controls-grid">
         <div class="control-group">
           <label for="select-ano">Ano</label>
@@ -89,12 +145,11 @@
         </label>
         <label class="filter-chip chip-comemorativa">
           <input type="checkbox" id="filter-comemorativas" checked />
-          <span class="dot dot-comemorativa"></span> Comemorativas &amp; Sazonais
+          <span class="dot dot-comemorativa"></span> Principais Comemorativas
         </label>
-        <label class="filter-chip chip-catalogo">
-          <input type="checkbox" id="filter-comemorativas-completas" />
-          <span class="dot dot-catalogo"></span> Base Completa (Sazonais)
-        </label>
+        <a href="sazonais.html" class="filter-chip-link" title="Abrir página completa com mais de 740 datas sazonais">
+          +740 Datas Sazonais &rarr;
+        </a>
       </div>
 
       <!-- Barra de Status e Ações -->
@@ -104,7 +159,7 @@
         </div>
         <div class="context-actions">
           <a href="impressao.html" class="btn btn-secondary btn-sm">
-            Imprimir / PDF (A4)
+            Personalizar / Imprimir A4
           </a>
           <a
             id="btn-sugerir-lei"
@@ -118,6 +173,18 @@
         </div>
       </div>
     </section>
+
+    <!-- Painel Retrátil: Feriadões & Pontes -->
+    <details id="feriadoes-section" class="feriadoes-card fade-up" style="--delay: 0.16s" open>
+      <summary class="feriadoes-summary">
+        <div>
+          <h2 id="feriadoes-title">Feriadões &amp; Pontes</h2>
+          <p id="feriadoes-subtitle">Oportunidades de feriado prolongado para a localidade selecionada.</p>
+        </div>
+        <span class="feriadoes-toggle-hint">Mostrar / ocultar</span>
+      </summary>
+      <div id="feriadoes-grid" class="feriadoes-grid"></div>
+    </details>
 
     <!-- Seção do Calendário -->
     <section id="calendario-section" class="calendar-section" aria-label="Calendário interativo">
@@ -145,7 +212,6 @@
       <div class="legend-item"><span class="dot dot-ponto_facultativo"></span> Ponto Facultativo</div>
       <div class="legend-item"><span class="dot dot-comemorativa"></span> Data Comemorativa</div>
       <div class="legend-item"><span class="dot dot-sazonal"></span> Data Sazonal / Comercial</div>
-      <div class="legend-item"><span class="dot dot-catalogo"></span> Base Completa</div>
       <div class="legend-hint">Clique em qualquer dia ou data resumida para ver detalhes e base legal.</div>
     </section>
   </main>
@@ -153,7 +219,11 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>Calendário Brasil &mdash; Projeto open-source de dados públicos hospedado no GitHub Pages.</p>
-      <p>Base de municípios: API de Localidades do IBGE. <a href="api.html">Acessar API JSON</a></p>
+      <p>
+        <a href="sazonais.html">Catálogo Sazonal</a> &bull;
+        <a href="impressao.html">Estúdio A4</a> &bull;
+        <a href="api.html">API JSON</a>
+      </p>
     </div>
   </footer>
 

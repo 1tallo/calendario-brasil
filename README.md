@@ -3,7 +3,7 @@
 Repositório open-source, **100% gratuito** e pronto para hospedagem no **GitHub Pages**, sem necessidade de backend ou banco de dados. Entrega duas soluções integradas:
 
 1. **API Estática em JSON (CORS liberado nativamente)**: Feriados nacionais, estaduais (27 UFs), municipais (estrutura escalável para os 5.570 municípios indexados pelo código oficial do IBGE), pontos facultativos e datas comemorativas/sazonais, gerados automaticamente para o ano atual e os próximos 3 anos.
-2. **Portal Web Interativo**: Calendário visual (Visão Anual 3×4 e Visão Mensal estilo planner), filtros por camada, busca de municípios pela base oficial do IBGE, modal com base legal, documentação dinâmica da API (`fetch` e `curl`) e sistema de impressão A4 otimizado (Retrato, Paisagem, Lista na Página 2 e Modo Econômico P&B).
+2. **Portal Web Interativo**: 4 páginas integradas — Calendário visual com capa executiva e detector de feriadões (`index.html`), Catálogo dedicado de Datas Sazonais com exportação CSV/ICS e guia A4 (`sazonais.html`), Estúdio de Impressão Personalizada com upload de imagem, cores e fontes (`impressao.html`), e Documentação interativa da API (`api.html`).
 
 ---
 
@@ -28,17 +28,19 @@ Repositório open-source, **100% gratuito** e pronto para hospedagem no **GitHub
 │   ├── fetch_ibge.js                 # Baixa lista oficial de municípios da API do IBGE
 │   └── build_api.js                  # Valida dados, calcula datas móveis e gera /dist
 ├── src/                              # Front-end em HTML, CSS e JavaScript puro
-│   ├── index.html                    # Página 1: Portal de Calendário Interativo
-│   ├── impressao.html                # Página 2: Central de Impressão A4 e PDF
-│   ├── api.html                      # Página 3: Documentação Interativa da API
+│   ├── index.html                    # Página 1: Capa Executiva, Feriadões e Calendário
+│   ├── sazonais.html                 # Página 2: Catálogo de Datas Sazonais (+740) + CSV/ICS
+│   ├── impressao.html                # Página 3: Estúdio de Impressão A4 Personalizada
+│   ├── api.html                      # Página 4: Documentação Interativa da API
 │   ├── css/
 │   │   ├── style.css
-│   │   └── print.css                 # Regras dedicadas de @media print (A4 Retrato/Paisagem/P&B)
+│   │   └── print.css                 # Regras dedicadas de @media print (A4 Retrato/Paisagem/P&B/Guia)
 │   └── js/
-│       ├── shared.js                 # Estado compartilhado, busca IBGE e cache da API
+│       ├── shared.js                 # Estado compartilhado, estatísticas, temas e busca IBGE
 │       ├── calendar.js               # Renderização anual/mensal, resumos curtos e modal
-│       ├── app.js                    # Controller da página de Calendário
-│       ├── print-page.js             # Controller da página de Impressão A4
+│       ├── app.js                    # Controller da página de Calendário e Hero
+│       ├── sazonais-page.js          # Controller do Catálogo Sazonal e exportações
+│       ├── print-page.js             # Controller do Estúdio de Impressão Personalizada
 │       ├── api-docs.js               # Gerador dinâmico de URLs, snippets e preview JSON
 │       └── api-page.js               # Controller da página de Documentação da API
 ├── package.json

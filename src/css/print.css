@@ -17,11 +17,20 @@
     display: none !important;
   }
 
-  .container {
+  .print-only {
+    display: block !important;
+  }
+
+  .container,
+  .studio-shell {
     max-width: none !important;
     width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
+  }
+
+  .studio-layout {
+    display: block !important;
   }
 
   .a4-stage {
@@ -31,6 +40,7 @@
     border-radius: 0 !important;
     display: block !important;
     overflow: visible !important;
+    min-height: 0 !important;
   }
 
   .a4-sheet {
@@ -41,6 +51,11 @@
     border: none !important;
     box-shadow: none !important;
     background: #ffffff !important;
+    min-height: 0 !important;
+  }
+
+  .sheet-banner-wrap {
+    margin-bottom: 6px !important;
   }
 
   .sheet-header {
@@ -56,6 +71,12 @@
     font-size: 8.5pt !important;
   }
 
+  .sheet-custom-footer {
+    margin-top: 5px !important;
+    padding-top: 4px !important;
+    font-size: 7.5pt !important;
+  }
+
   /* =========================================================
      MODO ANUAL: A4 Retrato (12 meses + resumo embaixo em 1 folha)
      ========================================================= */
@@ -66,11 +87,25 @@
   }
 
   body.print-mode-annual .month-card-print {
-    border: 0.75pt solid #94a3b8 !important;
-    border-radius: 2px !important;
+    border-width: 0.75pt !important;
     padding: 4px 5px !important;
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  body.print-mode-annual .a4-sheet.card-style-filled-header .month-card-print {
+    padding: 0 0 4px !important;
+  }
+
+  body.print-mode-annual .a4-sheet.card-style-filled-header .month-card-print .month-card-header {
+    padding: 2.5px 5px !important;
+  }
+
+  body.print-mode-annual .a4-sheet.card-style-filled-header .month-card-print .mini-weekdays,
+  body.print-mode-annual .a4-sheet.card-style-filled-header .month-card-print .mini-days,
+  body.print-mode-annual .a4-sheet.card-style-filled-header .month-card-print .month-events-footer {
+    padding-left: 4px !important;
+    padding-right: 4px !important;
   }
 
   body.print-mode-annual .month-card-print .month-card-header {
@@ -78,7 +113,7 @@
   }
 
   body.print-mode-annual .month-card-title-print {
-    font-size: 9pt !important;
+    font-size: 8.8pt !important;
   }
 
   body.print-mode-annual .month-card-print .mini-weekdays span {
@@ -97,7 +132,7 @@
   body.print-mode-annual .month-card-print .month-events-footer {
     margin-top: 3px !important;
     padding-top: 3px !important;
-    border-top: 0.5pt solid #cbd5e1 !important;
+    border-top-width: 0.5pt !important;
     font-size: 5.8pt !important;
     line-height: 1.18 !important;
   }
@@ -105,6 +140,27 @@
   body.print-mode-annual .month-card-print .month-events-heading {
     font-size: 5.8pt !important;
     margin-bottom: 1px !important;
+  }
+
+  /* Compactação automática quando há Banner de Topo no modo anual */
+  body.print-mode-annual .a4-sheet.has-banner .annual-grid-print {
+    gap: 4px !important;
+  }
+
+  body.print-mode-annual .a4-sheet.has-banner .month-card-print {
+    padding: 3px 4px !important;
+  }
+
+  body.print-mode-annual .a4-sheet.has-banner .mini-day-print,
+  body.print-mode-annual .a4-sheet.has-banner .mini-empty {
+    min-height: 12px !important;
+    font-size: 6.5pt !important;
+    line-height: 12px !important;
+  }
+
+  body.print-mode-annual .a4-sheet.has-banner .month-events-footer {
+    font-size: 5.4pt !important;
+    line-height: 1.12 !important;
   }
 
   /* Página 2 opcional com lista detalhada de feriados */
@@ -121,7 +177,7 @@
   .print-summary-page h3 {
     margin: 0 0 6px !important;
     font-size: 11pt !important;
-    border-bottom: 1pt solid #0f172a !important;
+    border-bottom-width: 1pt !important;
     padding-bottom: 3px !important;
   }
 
@@ -131,7 +187,7 @@
 
   .print-summary-table th,
   .print-summary-table td {
-    border: 0.6pt solid #94a3b8 !important;
+    border-width: 0.6pt !important;
     padding: 3px 5px !important;
   }
 
@@ -149,7 +205,7 @@
   }
 
   body.print-mode-monthly .monthly-grid-wrapper {
-    border: 1pt solid #334155 !important;
+    border-width: 1pt !important;
     border-radius: 0 !important;
     box-shadow: none !important;
   }
@@ -157,13 +213,12 @@
   body.print-mode-monthly .planner-weekdays div {
     padding: 4px !important;
     font-size: 8pt !important;
-    border-bottom: 0.8pt solid #334155 !important;
+    border-bottom-width: 0.8pt !important;
   }
 
   body.print-mode-monthly .planner-cell {
-    min-height: 23mm !important;
+    min-height: 21mm !important;
     padding: 4px 5px !important;
-    border-color: #94a3b8 !important;
     background: #ffffff !important;
   }
 
@@ -183,6 +238,15 @@
     font-size: 7pt !important;
   }
 
+  body.print-mode-monthly .sheet-notes-block {
+    margin-top: 6px !important;
+    padding: 6px 8px !important;
+  }
+
+  body.print-mode-monthly .notes-line {
+    height: 14px !important;
+  }
+
   /* =========================================================
      MODO ECONÔMICO (Preto e Branco — sem fundos coloridos)
      ========================================================= */
@@ -190,6 +254,7 @@
     color: #000000 !important;
     background: transparent !important;
     box-shadow: none !important;
+    border-color: #333333 !important;
   }
 
   body.print-eco-bw .mini-day-print.has-feriado,
@@ -218,5 +283,94 @@
   body.print-eco-bw .print-summary-table th {
     background: #ffffff !important;
     border-bottom: 1.2pt solid #000000 !important;
+  }
+
+  /* =========================================================
+     GUIA DE DATAS SAZONAIS (sazonais.html)
+     ========================================================= */
+  body.page-sazonais .sazonais-print-header {
+    border-bottom: 1.5pt solid #0f172a;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+  }
+
+  body.page-sazonais .sazonais-print-header h2 {
+    margin: 0;
+    font-size: 13pt;
+  }
+
+  body.page-sazonais .sazonais-print-header p {
+    margin: 2px 0 0;
+    font-size: 8.5pt;
+    color: #475569;
+  }
+
+  body.page-sazonais .sazonais-content {
+    margin-top: 0 !important;
+    gap: 10px !important;
+  }
+
+  body.page-sazonais .sazonais-month-section {
+    border: 0.75pt solid #cbd5e1 !important;
+    border-radius: 3px !important;
+    padding: 7px 9px !important;
+    box-shadow: none !important;
+  }
+
+  body.page-sazonais .sazonais-month-header {
+    padding-bottom: 4px !important;
+    margin-bottom: 6px !important;
+  }
+
+  body.page-sazonais .sazonais-month-header h3 {
+    font-size: 10pt !important;
+  }
+
+  body.page-sazonais .sazonais-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 3px 12px !important;
+  }
+
+  body.page-sazonais .sazonal-card {
+    padding: 2px 4px !important;
+    border: none !important;
+    border-bottom: 0.4pt solid #e2e8f0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    gap: 6px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  body.page-sazonais .sazonal-card.is-destaque {
+    border-left: 2pt solid #0f172a !important;
+    padding-left: 5px !important;
+  }
+
+  body.page-sazonais .sazonal-date-badge {
+    min-width: 30px !important;
+    flex-direction: row !important;
+    gap: 3px !important;
+    padding: 1px 4px !important;
+    font-size: 7pt !important;
+  }
+
+  body.page-sazonais .sazonal-day {
+    font-size: 7.5pt !important;
+  }
+
+  body.page-sazonais .sazonal-dow {
+    font-size: 6pt !important;
+  }
+
+  body.page-sazonais .sazonal-card-title {
+    margin: 0 !important;
+    font-size: 7.5pt !important;
+    line-height: 1.2 !important;
+  }
+
+  body.page-sazonais .sazonal-card-meta {
+    display: none !important;
   }
 }

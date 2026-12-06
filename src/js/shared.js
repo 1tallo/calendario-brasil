@@ -61,6 +61,30 @@ export function normalizarTexto(str) {
     .trim();
 }
 
+export const DEFAULT_CUSTOM_PRINT = {
+  theme: 'classic',
+  primaryColor: '#0f172a',
+  holidayColor: '#b91c1c',
+  monthBgColor: '#ffffff',
+  borderColor: '#cbd5e1',
+  fontFamily: 'sans',
+  cardStyle: 'classic',
+  weekStartsOn: 0,
+  showMonthFooter: true,
+  highlightSundays: true,
+  showNotesBlock: false,
+  customTitle: '',
+  customSubtitle: '',
+  customFooter: '',
+  imageMode: 'logo',
+  logoPosition: 'left',
+  logoHeight: 46,
+  bannerHeight: 42,
+  bannerFit: 'cover',
+  watermarkOpacity: 12,
+  watermarkSize: 55
+};
+
 export function getDefaultState() {
   const agora = new Date();
   return {
@@ -79,7 +103,8 @@ export function getDefaultState() {
     },
     printMode: 'annual',
     includeList: true,
-    ecoBW: false
+    ecoBW: false,
+    customPrint: { ...DEFAULT_CUSTOM_PRINT }
   };
 }
 
@@ -99,6 +124,10 @@ export function loadSharedState() {
     filtros: {
       ...def.filtros,
       ...(stored.filtros || {})
+    },
+    customPrint: {
+      ...DEFAULT_CUSTOM_PRINT,
+      ...(stored.customPrint || {})
     }
   };
 
@@ -125,6 +154,11 @@ export function loadSharedState() {
 
 export function saveSharedState(state) {
   try {
+    const customPrintSemImagem = state.customPrint
+      ? { ...DEFAULT_CUSTOM_PRINT, ...state.customPrint }
+      : { ...DEFAULT_CUSTOM_PRINT };
+    delete customPrintSemImagem.imageDataUrl;
+
     const payload = {
       ano: state.ano,
       mes: state.mes,
@@ -134,7 +168,8 @@ export function saveSharedState(state) {
       filtros: state.filtros,
       printMode: state.printMode,
       includeList: state.includeList,
-      ecoBW: state.ecoBW
+      ecoBW: state.ecoBW,
+      customPrint: customPrintSemImagem
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
   } catch {
@@ -254,12 +289,15 @@ export function filtrarEventos(brutos, filtros) {
   });
 }
 
-export async function loadCombinedEvents(state) {
+export async function loadCombinedEvents(state, options = {}) {
+  const carregarBaseCompleta =
+    !options.forceSkipBaseCompleta && Boolean(state.filtros.comemorativasCompletas);
+
   const [nacionais, estaduais, municipaisUF, comemorativasExt] = await Promise.all([
     getNacionais(state.ano),
     state.uf ? getEstaduais(state.ano) : Promise.resolve([]),
     state.uf && state.municipio ? getMunicipaisUF(state.ano, state.uf) : Promise.resolve({}),
-    state.filtros.comemorativasCompletas ? getComemorativasCompletas(state.ano) : Promise.resolve([])
+    carregarBaseCompleta ? getComemorativasCompletas(state.ano) : Promise.resolve([])
   ]);
 
   const estaduaisUF = state.uf
@@ -276,11 +314,132 @@ export async function loadCombinedEvents(state) {
     return cmp !== 0 ? cmp : a.nome.localeCompare(b.nome, 'pt-BR');
   });
 
+  const filtrosEfetivos = options.forceSkipBaseCompleta
+    ? { ...state.filtros, comemorativasCompletas: false }
+    : state.filtros;
+
   return {
     combinados,
-    filtrados: filtrarEventos(combinados, state.filtros),
+    filtrados: filtrarEventos(combinados, filtrosEfetivos),
     qtdMunicipaisCidade: municipaisCidade.length
   };
+}
+
+const DIAS_SEMANA_PT = [
+  'Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira',
+  'Quinta-feira', 'Sexta-feira', 'Sábado'
+];
+
+export function calcularEstatisticasAno(eventos, ano) {
+  const feriadosPorDia = new Map();
+  for (const ev of eventos) {
+    if (ev.tipo !== 'feriado') continue;
+    if (!feriadosPorDia.has(ev.data)) {
+      feriadosPorDia.set(ev.data, []);
+    }
+    feriadosPorDia.get(ev.data).push(ev);
+  }
+
+  const diasOrdenados = [...feriadosPorDia.keys()].sort();
+  let emDiasUteis = 0;
+  let emFinsDeSemana = 0;
+  const feriadoes = [];
+
+  for (const dataISO of diasOrdenados) {
+    const [y, m, d] = dataISO.split('-').map(Number);
+    const dtUTC = new Date(Date.UTC(y, m - 1, d));
+    const dow = dtUTC.getUTCDay();
+    const listaDia = feriadosPorDia.get(dataISO);
+    const principal = listaDia[0];
+
+    if (dow === 0 || dow === 6) {
+      emFinsDeSemana += 1;
+    } else {
+      emDiasUteis += 1;
+    }
+
+    let tipoPonte = null;
+    if (dow === 1) tipoPonte = 'Feriadão (Segunda)';
+    else if (dow === 2) tipoPonte = 'Possível Ponte (Terça)';
+    else if (dow === 4) tipoPonte = 'Possível Ponte (Quinta)';
+    else if (dow === 5) tipoPonte = 'Feriadão (Sexta)';
+
+    if (tipoPonte) {
+      feriadoes.push({
+        data: dataISO,
+        diaSemana: DIAS_SEMANA_PT[dow],
+        tipoPonte,
+        nome: principal.nome,
+        abrangencia: principal.abrangencia,
+        eventos: listaDia
+      });
+    }
+  }
+
+  const agora = new Date();
+  const hojeUTC = Date.UTC(agora.getFullYear(), agora.getMonth(), agora.getDate());
+  const hojeISO = `${agora.getFullYear()}-${String(agora.getMonth() + 1).padStart(2, '0')}-${String(agora.getDate()).padStart(2, '0')}`;
+
+  let proximoFeriado = null;
+  const candidatoISO =
+    ano === agora.getFullYear()
+      ? diasOrdenados.find((d) => d >= hojeISO) || diasOrdenados[0]
+      : diasOrdenados[0];
+
+  if (candidatoISO) {
+    const [y, m, d] = candidatoISO.split('-').map(Number);
+    const alvoUTC = Date.UTC(y, m - 1, d);
+    const diasRestantes = Math.round((alvoUTC - hojeUTC) / 86400000);
+    const lista = feriadosPorDia.get(candidatoISO);
+    const dow = new Date(alvoUTC).getUTCDay();
+    proximoFeriado = {
+      data: candidatoISO,
+      diaSemana: DIAS_SEMANA_PT[dow],
+      diasRestantes,
+      nome: lista[0].nome,
+      abrangencia: lista[0].abrangencia,
+      eventos: lista
+    };
+  }
+
+  return {
+    totalFeriados: diasOrdenados.length,
+    emDiasUteis,
+    emFinsDeSemana,
+    feriadoes,
+    proximoFeriado
+  };
+}
+
+export const TEMAS_SAZONAIS = [
+  { id: 'todos', label: 'Todas' },
+  { id: 'destaques', label: 'Destaques & Varejo' },
+  { id: 'profissoes', label: 'Profissões' },
+  { id: 'saude_meio_ambiente', label: 'Saúde & Meio Ambiente' },
+  { id: 'cultura_arte', label: 'Cultura & Arte' },
+  { id: 'historia_cidadania', label: 'História & Sociedade' },
+  { id: 'curiosidades', label: 'Curiosidades & Outras' }
+];
+
+const REGEX_PROFISSOES = /\b(profissional|professor|medico|enfermeiro|advogado|engenheiro|arquiteto|contador|contabilista|jornalista|radialista|bombeiro|policial|carteiro|agricultor|trabalhador|comerciario|bancario|motorista|taxista|caminhoneiro|dentista|farmaceutico|psicologo|nutricionista|veterinario|bibliotecario|musico|artista|vendedor|secretaria|pedagogo|servidor|programador|desenvolvedor|fotografo|esteticista|corretor|economista|administrador|geografo|historiador|sociologo|quimico|fisico|biologo|atuario|orientador|propagandista|garcom|cozinheiro|padeiro|alfaiate|barbeiro|carpinteiro|eletricista|mecanico|pedreiro|pescador|operario|feirante|sindico|porteiro|zelador|juiz|promotor|defensor|diplomata|prefeito|vereador|senador|deputado)\b/;
+const REGEX_SAUDE_MEIO = /\b(saude|conscientizacao|combate|luta contra|prevencao|doenca|cancer|aids|diabetes|hipertensao|autismo|alzheimer|doador|sangue|orgaos|vacinacao|hospital|medicina|enfermagem|meio ambiente|ambiental|arvore|agua|floresta|amazonia|terra|oceano|reciclagem|ecologia|fauna|flora|animais|animal|natureza|clima|solo|biodiversidade|energia|solar|limpeza|higiene|alimentacao|nutricao|obesidade|tabaco|drogas|alcool|suicidio|mental|sono|visao|audicao|coracao|rim|figado|pulmao|osteoporose|tuberculose|hanseniase|malaria|dengue|parkinson|lupus|hepatite|asma|epilepsia|surdo|cego|deficiencia|deficiente|portador)\b/;
+const REGEX_CULTURA_ARTE = /\b(cultura|cultural|arte|artes|musica|musical|samba|rock|jazz|tango|forro|choro|livro|leitura|literatura|poesia|poeta|teatro|cinema|circo|danca|folclore|saci|halloween|patrimonio|museu|fotografia|lingua|idioma|religiao|santo|santa|nossa senhora|sao |padroeiro|natal|pascoa|reis|junino|carnaval|esporte|futebol|atletismo|natacao|xadrez|gastronomia|culinaria|cafe|chocolate|cerveja|vinho|pizza|pao|queijo|turismo|artesanato)\b/;
+const REGEX_HISTORIA_CIDADANIA = /\b(independencia|republica|abolicao|escravatura|escravidao|bandeira|constituicao|democracia|direitos|humanos|cidadania|paz|liberdade|justica|igualdade|consciencia negra|mulher|crianca|idoso|juventude|estudante|indigenas|imigrante|migrante|refugiado|trabalho|trabalhista|onu|mundial|internacional|nacional|brasil|brasileiro|pan-americano|latino|africa|europa|memoria|heroi|martir|revolucao|descobrimento|proclamacao|votacao|voto|imprensa|correio|radio|televisao|internet|ciencia|astronomia|espaco|matematica|fisica)\b/;
+
+export function classificarTemaSazonal(nome, categorias = []) {
+  const cats = Array.isArray(categorias) ? categorias : [];
+  if (cats.includes('destaque') || cats.includes('comercial') || cats.includes('varejo') || cats.includes('estacao')) {
+    return 'destaques';
+  }
+  const n = normalizarTexto(nome);
+  if (/\b(dia das maes|dia dos pais|dia dos namorados|dia das criancas|black friday|consumidor|cliente|comerciante|varejo|pascoa|natal|sao joao|outono|inverno|primavera|verao)\b/.test(n)) {
+    return 'destaques';
+  }
+  if (REGEX_PROFISSOES.test(n)) return 'profissoes';
+  if (REGEX_SAUDE_MEIO.test(n)) return 'saude_meio_ambiente';
+  if (REGEX_CULTURA_ARTE.test(n)) return 'cultura_arte';
+  if (REGEX_HISTORIA_CIDADANIA.test(n)) return 'historia_cidadania';
+  return 'curiosidades';
 }
 
 export function getLocalidadeLabel(state) {

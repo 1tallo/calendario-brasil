@@ -1,14 +1,17 @@
 import {
   NOMES_MESES,
+  LABELS_ABRANGENCIA,
   agruparEventosPorData,
   renderAnnualCalendar,
   renderMonthlyCalendar,
-  openDayModal
+  openDayModal,
+  resumirNomeData
 } from './calendar.js';
 import {
   loadSharedState,
   saveSharedState,
   loadCombinedEvents,
+  calcularEstatisticasAno,
   getLocalidadeLabel,
   buildSuggestIssueUrl,
   setupLocationControls
@@ -16,6 +19,7 @@ import {
 
 const state = loadSharedState();
 let anosDisponiveis = [];
+let eventosCombinados = [];
 let eventosFiltrados = [];
 let qtdMunicipaisCidade = 0;
 
@@ -35,7 +39,17 @@ const dom = {
   filterMunicipais: document.getElementById('filter-municipais'),
   filterFacultativos: document.getElementById('filter-facultativos'),
   filterComemorativas: document.getElementById('filter-comemorativas'),
-  filterComemorativasCompletas: document.getElementById('filter-comemorativas-completas'),
+
+  nextHolidayCountdown: document.getElementById('next-holiday-countdown'),
+  nextHolidayName: document.getElementById('next-holiday-name'),
+  nextHolidayMeta: document.getElementById('next-holiday-meta'),
+  kpiTotal: document.getElementById('kpi-total'),
+  kpiUteis: document.getElementById('kpi-uteis'),
+  kpiFeriadoes: document.getElementById('kpi-feriadoes'),
+
+  feriadoesTitle: document.getElementById('feriadoes-title'),
+  feriadoesSubtitle: document.getElementById('feriadoes-subtitle'),
+  feriadoesGrid: document.getElementById('feriadoes-grid'),
 
   contextSummary: document.getElementById('context-summary'),
   btnSugerirLei: document.getElementById('btn-sugerir-lei'),
@@ -61,14 +75,91 @@ function sincronizarFiltrosUI() {
   dom.filterMunicipais.checked = state.filtros.municipais;
   dom.filterFacultativos.checked = state.filtros.facultativos;
   dom.filterComemorativas.checked = state.filtros.comemorativas;
-  dom.filterComemorativasCompletas.checked = Boolean(state.filtros.comemorativasCompletas);
+}
+
+function formatarDataExtenso(dataISO) {
+  const [y, m, d] = dataISO.split('-').map(Number);
+  return `${d} de ${NOMES_MESES[m - 1]} de ${y}`;
+}
+
+function formatarDataCurta(dataISO) {
+  const [, m, d] = dataISO.split('-');
+  return `${d}/${m}`;
+}
+
+function renderizarHeroEFeriadoes() {
+  const localidade = getLocalidadeLabel(state);
+  const stats = calcularEstatisticasAno(eventosCombinados, state.ano);
+
+  dom.kpiTotal.textContent = String(stats.totalFeriados);
+  dom.kpiUteis.textContent = String(stats.emDiasUteis);
+  dom.kpiFeriadoes.textContent = String(stats.feriadoes.length);
+
+  if (stats.proximoFeriado) {
+    const p = stats.proximoFeriado;
+    dom.nextHolidayName.textContent = p.nome;
+    const escopo = LABELS_ABRANGENCIA[p.abrangencia] || p.abrangencia;
+    dom.nextHolidayMeta.textContent = `${formatarDataExtenso(p.data)} (${p.diaSemana}) • ${escopo}`;
+
+    if (p.diasRestantes === 0) {
+      dom.nextHolidayCountdown.textContent = 'É hoje!';
+    } else if (p.diasRestantes === 1) {
+      dom.nextHolidayCountdown.textContent = 'Amanhã';
+    } else if (p.diasRestantes > 1) {
+      dom.nextHolidayCountdown.textContent = `Faltam ${p.diasRestantes} dias`;
+    } else {
+      dom.nextHolidayCountdown.textContent = `${state.ano}`;
+    }
+  } else {
+    dom.nextHolidayName.textContent = 'Nenhum feriado encontrado';
+    dom.nextHolidayMeta.textContent = localidade;
+    dom.nextHolidayCountdown.textContent = String(state.ano);
+  }
+
+  // Renderizar Feriadões & Pontes
+  dom.feriadoesTitle.textContent = `Feriadões & Pontes de ${state.ano}`;
+  dom.feriadoesSubtitle.textContent = `${stats.feriadoes.length} oportunidades em ${localidade} (segundas, terças, quintas e sextas-feiras).`;
+  dom.feriadoesGrid.innerHTML = '';
+
+  if (stats.feriadoes.length === 0) {
+    const vazio = document.createElement('p');
+    vazio.className = 'feriadoes-empty';
+    vazio.textContent = 'Nenhum feriado prolongado ou ponte identificada para os dados desta localidade.';
+    dom.feriadoesGrid.appendChild(vazio);
+    return;
+  }
+
+  for (const item of stats.feriadoes) {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'feriadao-pill';
+    card.title = `${item.nome} — clique para ver detalhes`;
+    card.innerHTML = `
+      <span class="feriadao-date">${formatarDataCurta(item.data)}</span>
+      <span class="feriadao-info">
+        <strong>${resumirNomeData(item.nome)}</strong>
+        <small>${item.tipoPonte} • ${LABELS_ABRANGENCIA[item.abrangencia] || item.abrangencia}</small>
+      </span>
+    `;
+    card.addEventListener('click', () => {
+      openDayModal({
+        modalEl: dom.dayModal,
+        dataISO: item.data,
+        eventos: item.eventos,
+        suggestUrl: buildSuggestIssueUrl(state, item.data)
+      });
+    });
+    dom.feriadoesGrid.appendChild(card);
+  }
 }
 
 async function carregarERenderizar() {
   try {
-    const res = await loadCombinedEvents(state);
+    const res = await loadCombinedEvents(state, { forceSkipBaseCompleta: true });
+    eventosCombinados = res.combinados;
     eventosFiltrados = res.filtrados;
     qtdMunicipaisCidade = res.qtdMunicipaisCidade;
+    renderizarHeroEFeriadoes();
     renderizarCalendario();
   } catch (erro) {
     console.error('[app] Erro ao carregar dados da API:', erro);
@@ -226,7 +317,6 @@ function registrarEventos() {
   bindFiltro(dom.filterMunicipais, 'municipais');
   bindFiltro(dom.filterFacultativos, 'facultativos');
   bindFiltro(dom.filterComemorativas, 'comemorativas');
-  bindFiltro(dom.filterComemorativasCompletas, 'comemorativasCompletas');
 
   const fecharModal = () => {
     dom.dayModal.hidden = true;

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Datas Sazonais e Comemorativas — Calendário Brasil</title>
+  <meta name="description" content="Catálogo completo de mais de 740 datas comemorativas e sazonais do Brasil organizadas por mês e tema, com busca, exportação CSV/ICS e impressão em guia A4." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/print.css" media="print" />
+  <style id="dynamic-print-page"></style>
+</head>
+<body class="page-sazonais">
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a href="index.html" class="brand brand-link">
+        <span class="brand-badge" aria-hidden="true">BR</span>
+        <div>
+          <h1>Calendário Brasil</h1>
+          <p class="brand-subtitle">Feriados, Datas Comemorativas &amp; API Estática JSON</p>
+        </div>
+      </a>
+      <nav class="header-nav" aria-label="Navegação principal">
+        <a href="index.html" class="nav-link">Calendário</a>
+        <a href="sazonais.html" class="nav-link active" aria-current="page">Datas Sazonais</a>
+        <a href="impressao.html" class="nav-link">Impressão Personalizada</a>
+        <a href="api.html" class="nav-link">API JSON</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Cabeçalho exclusivo de impressão -->
+    <header class="print-only sazonais-print-header">
+      <h2 id="sazonais-print-title">Guia de Datas Sazonais e Comemorativas — 2026</h2>
+      <p id="sazonais-print-subtitle">Todas as categorias • Todos os meses</p>
+    </header>
+
+    <!-- Cabeçalho Editorial + Controles -->
+    <section class="controls-card no-print fade-up" aria-label="Filtros do catálogo sazonal">
+      <div class="page-intro">
+        <div>
+          <h2>Catálogo de Datas Sazonais &amp; Comemorativas</h2>
+          <p>Explore todas as datas comerciais, profissões, campanhas de saúde, cultura e curiosidades em uma página limpa e imprimível.</p>
+        </div>
+        <div class="context-actions">
+          <button type="button" id="btn-export-csv" class="btn btn-secondary btn-sm">
+            Baixar CSV
+          </button>
+          <button type="button" id="btn-export-ics" class="btn btn-secondary btn-sm">
+            Baixar .ICS
+          </button>
+          <button type="button" id="btn-print-sazonais" class="btn btn-primary btn-sm">
+            Imprimir Guia Sazonal (A4)
+          </button>
+        </div>
+      </div>
+
+      <div class="sazonais-toolbar">
+        <div class="control-group">
+          <label for="select-ano">Ano</label>
+          <select id="select-ano" aria-label="Selecionar ano"></select>
+        </div>
+
+        <div class="control-group">
+          <label for="sazonal-search">Buscar data ou palavra-chave</label>
+          <div class="autocomplete-wrapper">
+            <input
+              type="text"
+              id="sazonal-search"
+              placeholder="Ex.: médico, livro, comércio, meio ambiente, samba..."
+              autocomplete="off"
+            />
+            <button type="button" id="btn-clear-search" class="btn-clear-input" title="Limpar busca" aria-label="Limpar busca" hidden>&times;</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>Exibição</label>
+          <div class="segmented-control" role="group" aria-label="Modo de exibição">
+            <button type="button" id="btn-layout-cards" class="seg-btn active" aria-pressed="true">Cards por Mês</button>
+            <button type="button" id="btn-layout-compact" class="seg-btn" aria-pressed="false">Lista Compacta</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pílulas de Mês -->
+      <div class="pill-group">
+        <span class="filters-label">Mês:</span>
+        <div id="meses-pills" class="pill-row" role="group" aria-label="Filtrar por mês"></div>
+      </div>
+
+      <!-- Pílulas de Tema -->
+      <div class="pill-group">
+        <span class="filters-label">Tema:</span>
+        <div id="temas-pills" class="pill-row" role="group" aria-label="Filtrar por tema"></div>
+      </div>
+
+      <div class="context-bar">
+        <div id="sazonais-summary" class="context-summary">
+          Carregando datas sazonais...
+        </div>
+        <button type="button" id="btn-reset-sazonais" class="btn btn-ghost btn-sm" hidden>
+          Limpar filtros
+        </button>
+      </div>
+    </section>
+
+    <!-- Conteúdo do Catálogo (também usado na impressão A4 em 2 colunas) -->
+    <section id="sazonais-content" class="sazonais-content" aria-label="Lista de datas sazonais e comemorativas"></section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <p>Calendário Brasil &mdash; Fonte: base nacional + catálogo <code>datascomemorativas.me</code> sincronizado.</p>
+      <p>
+        <a href="index.html">Calendário Principal</a> &bull;
+        <a href="impressao.html">Impressão Personalizada</a> &bull;
+        <a href="api.html">API JSON</a>
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/sazonais-page.js"></script>
+</body>
+</html>
