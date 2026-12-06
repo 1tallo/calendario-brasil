@@ -1,0 +1,33 @@
+{
+  "2408102": {
+    "municipio": "Natal",
+    "datas": [
+      {
+        "dia": 6,
+        "mes": 1,
+        "nome": "Dia de Santos Reis",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "padroeiro"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.716/1967",
+        "descricao": "Feriado municipal em homenagem aos Reis Magos, co-padroeiros de Natal."
+      },
+      {
+        "dia": 21,
+        "mes": 11,
+        "nome": "Dia de Nossa Senhora da Apresentação",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "padroeiro"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.716/1967",
+        "descricao": "Padroeira da cidade do Natal."
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "1501402": {
+    "municipio": "Belém",
+    "datas": [
+      {
+        "dia": 12,
+        "mes": 1,
+        "nome": "Aniversário de Belém",
+        "tipo": "feriado",
+        "categorias": [
+          "civico",
+          "aniversario"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 6.320/1967",
+        "descricao": "Fundação da cidade de Belém em 1616."
+      },
+      {
+        "dia": 8,
+        "mes": 12,
+        "nome": "Dia de Nossa Senhora da Conceição",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 6.320/1967",
+        "descricao": "Feriado religioso municipal em Belém."
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "5103403": {
+    "municipio": "Cuiabá",
+    "datas": [
+      {
+        "dia": 8,
+        "mes": 4,
+        "nome": "Aniversário de Cuiabá",
+        "tipo": "feriado",
+        "categorias": [
+          "civico",
+          "aniversario"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 5.576/2012",
+        "descricao": "Fundação da cidade de Cuiabá em 1719."
+      },
+      {
+        "dia": 8,
+        "mes": 12,
+        "nome": "Dia de Nossa Senhora da Conceição",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "padroeiro"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 5.576/2012",
+        "descricao": "Feriado religioso municipal em Cuiabá."
+      }
+    ]
+  }
+}

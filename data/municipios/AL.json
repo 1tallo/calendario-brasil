@@ -1,0 +1,45 @@
+{
+  "2704302": {
+    "municipio": "Maceió",
+    "datas": [
+      {
+        "dia": 27,
+        "mes": 8,
+        "nome": "Dia de Nossa Senhora dos Prazeres",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "padroeiro"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 4.462/1995",
+        "descricao": "Padroeira da cidade de Maceió."
+      },
+      {
+        "dia": 5,
+        "mes": 12,
+        "nome": "Aniversário de Maceió",
+        "tipo": "comemorativa",
+        "categorias": [
+          "civico",
+          "aniversario"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 4.462/1995",
+        "descricao": "Emancipação política da capital alagoana em 1815."
+      },
+      {
+        "dia": 8,
+        "mes": 12,
+        "nome": "Dia de Nossa Senhora da Conceição",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 4.462/1995",
+        "descricao": "Feriado municipal religioso em Maceió."
+      }
+    ]
+  }
+}

@@ -1,0 +1,264 @@
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .container {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .calendar-section {
+    margin-top: 0 !important;
+  }
+
+  /* Cabeçalho de impressão */
+  .print-header {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1.5px solid #0f172a;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+  }
+
+  .print-header h2 {
+    margin: 0;
+    font-size: 14pt;
+    line-height: 1.15;
+  }
+
+  .print-header p {
+    margin: 2px 0 0;
+    font-size: 8.5pt;
+    color: #334155;
+  }
+
+  .print-legend {
+    display: flex;
+    gap: 10px;
+    font-size: 7.5pt;
+  }
+
+  .print-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* =========================================================
+     MODO ANUAL: A4 Retrato (12 meses em 1 folha, grade 3x4)
+     ========================================================= */
+  body.print-mode-annual .annual-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+
+  body.print-mode-annual .monthly-grid-wrapper {
+    display: none !important;
+  }
+
+  body.print-mode-annual .month-card {
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 4px !important;
+    padding: 5px 6px !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  body.print-mode-annual .month-card-header {
+    margin-bottom: 3px !important;
+  }
+
+  body.print-mode-annual .month-card-title {
+    font-size: 9pt !important;
+    padding: 0 !important;
+  }
+
+  body.print-mode-annual .month-count-badge {
+    font-size: 6.5pt !important;
+    padding: 1px 4px !important;
+  }
+
+  body.print-mode-annual .mini-weekdays span {
+    font-size: 6.5pt !important;
+    padding: 1px 0 !important;
+  }
+
+  body.print-mode-annual .mini-day,
+  body.print-mode-annual .mini-empty {
+    min-height: 19px !important;
+    font-size: 7.2pt !important;
+    padding: 1px !important;
+    border-radius: 3px !important;
+  }
+
+  body.print-mode-annual .mini-dots .dot {
+    width: 3.5px !important;
+    height: 3.5px !important;
+  }
+
+  /* Página 2 opcional com lista detalhada de feriados */
+  .print-summary-page {
+    display: none !important;
+  }
+
+  body.print-mode-annual.print-include-list .print-summary-page {
+    display: block !important;
+    page-break-before: always;
+    break-before: page;
+    padding-top: 4px;
+  }
+
+  .print-summary-page h3 {
+    margin: 0 0 8px;
+    font-size: 12pt;
+    border-bottom: 1px solid #0f172a;
+    padding-bottom: 4px;
+  }
+
+  .print-summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8pt;
+  }
+
+  .print-summary-table th,
+  .print-summary-table td {
+    border: 1px solid #cbd5e1;
+    padding: 4px 6px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .print-summary-table th {
+    background: #f1f5f9;
+    font-weight: 700;
+  }
+
+  .print-summary-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* =========================================================
+     MODO MENSAL: A4 Paisagem (células expandidas para anotações)
+     ========================================================= */
+  body.print-mode-monthly .annual-grid,
+  body.print-mode-monthly .print-summary-page {
+    display: none !important;
+  }
+
+  body.print-mode-monthly .monthly-grid-wrapper {
+    display: block !important;
+    border: 1.5px solid #334155 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  body.print-mode-monthly .planner-weekdays div {
+    padding: 5px 4px !important;
+    font-size: 8.5pt !important;
+    border-bottom: 1px solid #334155 !important;
+  }
+
+  body.print-mode-monthly .planner-cell {
+    min-height: 26mm !important;
+    padding: 4px 5px !important;
+    border-color: #94a3b8 !important;
+    background: #ffffff !important;
+  }
+
+  body.print-mode-monthly .planner-day-num {
+    font-size: 9pt !important;
+  }
+
+  body.print-mode-monthly .event-pill {
+    font-size: 7pt !important;
+    padding: 1.5px 4px !important;
+    white-space: normal !important;
+    line-height: 1.2 !important;
+  }
+
+  /* =========================================================
+     MODO ECONÔMICO (Preto e Branco — sem fundos coloridos)
+     ========================================================= */
+  body.print-eco-bw * {
+    color: #000000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  body.print-eco-bw .mini-day.has-feriado,
+  body.print-eco-bw .mini-day.has-estadual,
+  body.print-eco-bw .mini-day.has-municipal {
+    border: 1.2px solid #000000 !important;
+    font-weight: 800 !important;
+  }
+
+  body.print-eco-bw .mini-day.has-ponto_facultativo {
+    border: 1px dashed #000000 !important;
+    font-weight: 700 !important;
+  }
+
+  body.print-eco-bw .mini-day.has-comemorativa,
+  body.print-eco-bw .mini-day.has-sazonal {
+    border: 1px dotted #444444 !important;
+  }
+
+  body.print-eco-bw .event-pill {
+    border: 0.8px solid #000000 !important;
+    border-left-width: 2.5px !important;
+    border-left-color: #000000 !important;
+  }
+
+  body.print-eco-bw .pill-ponto_facultativo {
+    border-style: dashed !important;
+  }
+
+  body.print-eco-bw .pill-comemorativa,
+  body.print-eco-bw .pill-sazonal {
+    border-style: dotted !important;
+  }
+
+  body.print-eco-bw .dot {
+    background: #000000 !important;
+  }
+
+  body.print-eco-bw .dot-ponto_facultativo {
+    background: #ffffff !important;
+    border: 1.2px solid #000000 !important;
+  }
+
+  body.print-eco-bw .dot-comemorativa,
+  body.print-eco-bw .dot-sazonal {
+    background: #666666 !important;
+  }
+
+  body.print-eco-bw .print-summary-table th {
+    background: #ffffff !important;
+    border-bottom: 1.5px solid #000000 !important;
+  }
+}

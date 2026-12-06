@@ -1,0 +1,45 @@
+{
+  "1400100": {
+    "municipio": "Boa Vista",
+    "datas": [
+      {
+        "dia": 20,
+        "mes": 1,
+        "nome": "Dia de São Sebastião",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "padroeiro"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 416/1997",
+        "descricao": "Padroeiro da cidade de Boa Vista."
+      },
+      {
+        "dia": 9,
+        "mes": 7,
+        "nome": "Aniversário de Boa Vista",
+        "tipo": "feriado",
+        "categorias": [
+          "civico",
+          "aniversario"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 416/1997",
+        "descricao": "Criação do município de Boa Vista em 1890."
+      },
+      {
+        "dia": 16,
+        "mes": 7,
+        "nome": "Dia de Nossa Senhora do Carmo",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 416/1997",
+        "descricao": "Feriado religioso municipal em Boa Vista."
+      }
+    ]
+  }
+}

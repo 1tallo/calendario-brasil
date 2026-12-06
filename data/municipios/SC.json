@@ -1,0 +1,20 @@
+{
+  "4205407": {
+    "municipio": "Florianópolis",
+    "datas": [
+      {
+        "dia": 23,
+        "mes": 3,
+        "nome": "Aniversário de Florianópolis",
+        "tipo": "feriado",
+        "categorias": [
+          "civico",
+          "aniversario"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 2.391/1986",
+        "descricao": "Emancipação política da capital catarinense em 1726."
+      }
+    ]
+  }
+}

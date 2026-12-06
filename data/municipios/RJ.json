@@ -1,0 +1,20 @@
+{
+  "3304557": {
+    "municipio": "Rio de Janeiro",
+    "datas": [
+      {
+        "dia": 20,
+        "mes": 1,
+        "nome": "Dia de São Sebastião",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "padroeiro"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.163/1966",
+        "descricao": "Padroeiro da cidade do Rio de Janeiro."
+      }
+    ]
+  }
+}

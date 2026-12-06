@@ -1,0 +1,21 @@
+{
+  "3205309": {
+    "municipio": "Vitória",
+    "datas": [
+      {
+        "dia": 8,
+        "mes": 9,
+        "nome": "Aniversário de Vitória e Nossa Senhora da Vitória",
+        "tipo": "feriado",
+        "categorias": [
+          "civico",
+          "religioso",
+          "padroeiro"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.732/1967",
+        "descricao": "Fundação da cidade de Vitória (1551) e dia de sua padroeira."
+      }
+    ]
+  }
+}

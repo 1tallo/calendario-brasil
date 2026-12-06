@@ -1,0 +1,32 @@
+{
+  "1600303": {
+    "municipio": "Macapá",
+    "datas": [
+      {
+        "dia": 4,
+        "mes": 2,
+        "nome": "Aniversário de Macapá",
+        "tipo": "feriado",
+        "categorias": [
+          "civico",
+          "aniversario"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.258/2003",
+        "descricao": "Fundação da cidade de Macapá em 1758."
+      },
+      {
+        "dia": 8,
+        "mes": 12,
+        "nome": "Dia de Nossa Senhora da Conceição",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.258/2003",
+        "descricao": "Feriado religioso municipal em Macapá."
+      }
+    ]
+  }
+}

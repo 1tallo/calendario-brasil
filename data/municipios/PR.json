@@ -1,0 +1,20 @@
+{
+  "4106902": {
+    "municipio": "Curitiba",
+    "datas": [
+      {
+        "dia": 8,
+        "mes": 9,
+        "nome": "Dia de Nossa Senhora da Luz dos Pinhais",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "padroeiro"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 8.151/1993",
+        "descricao": "Padroeira da cidade de Curitiba."
+      }
+    ]
+  }
+}

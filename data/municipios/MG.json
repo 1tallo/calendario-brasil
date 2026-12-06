@@ -1,0 +1,44 @@
+{
+  "3106200": {
+    "municipio": "Belo Horizonte",
+    "datas": [
+      {
+        "regra_tipo": "pascoa_offset",
+        "offset_dias": 60,
+        "nome": "Corpus Christi (Feriado Municipal de BH)",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso"
+        ],
+        "recorrencia": "movel",
+        "lei": "Lei Municipal nº 1.327/1967",
+        "descricao": "Corpus Christi é feriado municipal oficial em Belo Horizonte."
+      },
+      {
+        "dia": 15,
+        "mes": 8,
+        "nome": "Assunção de Nossa Senhora",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "padroeiro"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.327/1967",
+        "descricao": "Feriado religioso dedicado à Assunção de Nossa Senhora da Boa Viagem."
+      },
+      {
+        "dia": 8,
+        "mes": 12,
+        "nome": "Dia de Nossa Senhora da Conceição",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.327/1967",
+        "descricao": "Feriado religioso municipal em Belo Horizonte."
+      }
+    ]
+  }
+}

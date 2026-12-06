@@ -1,0 +1,101 @@
+[
+  {
+    "regra_tipo": "pascoa_offset",
+    "offset_dias": -48,
+    "nome": "Segunda-feira de Carnaval",
+    "tipo": "ponto_facultativo",
+    "abrangencia": "nacional",
+    "categorias": ["cultural", "carnaval"],
+    "recorrencia": "movel",
+    "lei": "Portaria MGI (Ponto Facultativo Federal)",
+    "descricao": "Ponto facultativo nacional que antecede a terça-feira de Carnaval."
+  },
+  {
+    "regra_tipo": "pascoa_offset",
+    "offset_dias": -47,
+    "nome": "Carnaval",
+    "tipo": "ponto_facultativo",
+    "abrangencia": "nacional",
+    "categorias": ["cultural", "carnaval"],
+    "recorrencia": "movel",
+    "lei": "Portaria MGI (Ponto Facultativo Federal)",
+    "descricao": "Terça-feira de Carnaval; ponto facultativo nacional (feriado em alguns estados e municípios por lei local)."
+  },
+  {
+    "regra_tipo": "pascoa_offset",
+    "offset_dias": -46,
+    "nome": "Quarta-feira de Cinzas",
+    "tipo": "ponto_facultativo",
+    "abrangencia": "nacional",
+    "categorias": ["religioso", "carnaval"],
+    "recorrencia": "movel",
+    "lei": "Portaria MGI (Ponto Facultativo até as 14h)",
+    "descricao": "Início da Quaresma; tradicionalmente ponto facultativo no serviço público até as 14h."
+  },
+  {
+    "regra_tipo": "pascoa_offset",
+    "offset_dias": -2,
+    "nome": "Sexta-feira Santa (Paixão de Cristo)",
+    "tipo": "feriado",
+    "abrangencia": "nacional",
+    "categorias": ["religioso"],
+    "recorrencia": "movel",
+    "lei": "Lei Federal nº 9.093/1995",
+    "descricao": "Feriado religioso que relembra a crucificação de Jesus Cristo."
+  },
+  {
+    "regra_tipo": "pascoa_offset",
+    "offset_dias": 0,
+    "nome": "Domingo de Páscoa",
+    "tipo": "sazonal",
+    "abrangencia": "nacional",
+    "categorias": ["religioso", "comercial"],
+    "recorrencia": "movel",
+    "lei": null,
+    "descricao": "Celebração cristã da ressurreição de Jesus Cristo e importante data sazonal no comércio."
+  },
+  {
+    "regra_tipo": "pascoa_offset",
+    "offset_dias": 60,
+    "nome": "Corpus Christi",
+    "tipo": "ponto_facultativo",
+    "abrangencia": "nacional",
+    "categorias": ["religioso"],
+    "recorrencia": "movel",
+    "lei": "Portaria MGI (Ponto Facultativo Federal)",
+    "descricao": "Solenidade católica celebrada 60 dias após a Páscoa; ponto facultativo nacional e feriado em diversos municípios."
+  },
+  {
+    "regra_tipo": "posicional",
+    "regra": "2_domingo_maio",
+    "nome": "Dia das Mães",
+    "tipo": "sazonal",
+    "abrangencia": "nacional",
+    "categorias": ["familiar", "comercial"],
+    "recorrencia": "movel",
+    "lei": "Decreto Federal nº 21.366/1932",
+    "descricao": "Homenagem às mães celebrada no segundo domingo de maio; segunda maior data do varejo brasileiro."
+  },
+  {
+    "regra_tipo": "posicional",
+    "regra": "2_domingo_agosto",
+    "nome": "Dia dos Pais",
+    "tipo": "sazonal",
+    "abrangencia": "nacional",
+    "categorias": ["familiar", "comercial"],
+    "recorrencia": "movel",
+    "lei": null,
+    "descricao": "Homenagem aos pais celebrada no segundo domingo de agosto."
+  },
+  {
+    "regra_tipo": "posicional",
+    "regra": "4_sexta_novembro",
+    "nome": "Black Friday",
+    "tipo": "sazonal",
+    "abrangencia": "nacional",
+    "categorias": ["comercial", "varejo"],
+    "recorrencia": "movel",
+    "lei": null,
+    "descricao": "Maior evento promocional do varejo, realizado na quarta sexta-feira de novembro."
+  }
+]

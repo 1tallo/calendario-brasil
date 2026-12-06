@@ -1,0 +1,32 @@
+{
+  "2211001": {
+    "municipio": "Teresina",
+    "datas": [
+      {
+        "dia": 16,
+        "mes": 8,
+        "nome": "Aniversário de Teresina",
+        "tipo": "feriado",
+        "categorias": [
+          "civico",
+          "aniversario"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.158/1967",
+        "descricao": "Fundação da capital piauiense em 1852."
+      },
+      {
+        "dia": 8,
+        "mes": 12,
+        "nome": "Dia de Nossa Senhora da Conceição",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.158/1967",
+        "descricao": "Feriado religioso municipal em Teresina."
+      }
+    ]
+  }
+}

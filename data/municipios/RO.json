@@ -1,0 +1,33 @@
+{
+  "1100205": {
+    "municipio": "Porto Velho",
+    "datas": [
+      {
+        "dia": 24,
+        "mes": 5,
+        "nome": "Dia de Nossa Senhora Auxiliadora",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "padroeiro"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.196/1995",
+        "descricao": "Padroeira da cidade de Porto Velho."
+      },
+      {
+        "dia": 2,
+        "mes": 10,
+        "nome": "Aniversário de Porto Velho",
+        "tipo": "feriado",
+        "categorias": [
+          "civico",
+          "aniversario"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.196/1995",
+        "descricao": "Criação do município de Porto Velho em 1914."
+      }
+    ]
+  }
+}

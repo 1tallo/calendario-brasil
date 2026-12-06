@@ -1,0 +1,33 @@
+{
+  "5208707": {
+    "municipio": "Goiânia",
+    "datas": [
+      {
+        "dia": 24,
+        "mes": 5,
+        "nome": "Dia de Nossa Senhora Auxiliadora",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "padroeiro"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 7.581/1996",
+        "descricao": "Padroeira da cidade de Goiânia."
+      },
+      {
+        "dia": 24,
+        "mes": 10,
+        "nome": "Aniversário de Goiânia",
+        "tipo": "feriado",
+        "categorias": [
+          "civico",
+          "aniversario"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 7.581/1996",
+        "descricao": "Lançamento da pedra fundamental da capital goiana em 1933."
+      }
+    ]
+  }
+}

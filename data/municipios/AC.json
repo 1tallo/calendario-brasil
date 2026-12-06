@@ -1,0 +1,20 @@
+{
+  "1200401": {
+    "municipio": "Rio Branco",
+    "datas": [
+      {
+        "dia": 28,
+        "mes": 12,
+        "nome": "Aniversário de Rio Branco",
+        "tipo": "feriado",
+        "categorias": [
+          "civico",
+          "aniversario"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.386/1999",
+        "descricao": "Celebração da fundação da capital acreana em 1882."
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "2927408": {
+    "municipio": "Salvador",
+    "datas": [
+      {
+        "dia": 24,
+        "mes": 6,
+        "nome": "São João",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "cultural",
+          "junino"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.997/1967",
+        "descricao": "Feriado municipal junino em Salvador."
+      },
+      {
+        "dia": 8,
+        "mes": 12,
+        "nome": "Nossa Senhora da Conceição da Praia",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "padroeiro"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.997/1967",
+        "descricao": "Padroeira da Bahia e de Salvador."
+      }
+    ]
+  }
+}

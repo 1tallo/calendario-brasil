@@ -1,0 +1,195 @@
+{
+  "2611606": {
+    "municipio": "Recife",
+    "datas": [
+      {
+        "dia": 24,
+        "mes": 6,
+        "nome": "Dia de São João",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "cultural",
+          "junino"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 9.777/1967",
+        "descricao": "Feriado municipal tradicional das Festas Juninas no Recife."
+      },
+      {
+        "dia": 16,
+        "mes": 7,
+        "nome": "Dia de Nossa Senhora do Carmo",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "padroeiro"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 9.777/1967",
+        "descricao": "Padroeira da cidade do Recife."
+      },
+      {
+        "dia": 8,
+        "mes": 12,
+        "nome": "Dia de Nossa Senhora da Conceição",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 9.777/1967",
+        "descricao": "Festa do Morro da Conceição, feriado religioso municipal no Recife."
+      }
+    ]
+  },
+  "2607901": {
+    "municipio": "Jaboatão dos Guararapes",
+    "datas": [
+      {
+        "dia": 15,
+        "mes": 1,
+        "nome": "Dia de Santo Amaro",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "padroeiro"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 22/1967",
+        "descricao": "Padroeiro de Jaboatão Centro, feriado municipal."
+      },
+      {
+        "regra_tipo": "pascoa_offset",
+        "offset_dias": 8,
+        "nome": "Festa da Pitomba (Nossa Senhora dos Prazeres)",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "cultural",
+          "padroeiro"
+        ],
+        "recorrencia": "movel",
+        "lei": "Lei Municipal nº 22/1967",
+        "descricao": "Celebrado na segunda-feira após a Oitava de Páscoa, nos Montes Guararapes."
+      },
+      {
+        "dia": 4,
+        "mes": 5,
+        "nome": "Aniversário de Jaboatão dos Guararapes",
+        "tipo": "feriado",
+        "categorias": [
+          "civico",
+          "aniversario"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Orgânica do Município",
+        "descricao": "Emancipação política do município de Jaboatão dos Guararapes em 1873."
+      },
+      {
+        "dia": 24,
+        "mes": 6,
+        "nome": "Dia de São João",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "cultural",
+          "junino"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 22/1967",
+        "descricao": "Feriado municipal junino em Jaboatão dos Guararapes."
+      }
+    ]
+  },
+  "2609600": {
+    "municipio": "Olinda",
+    "datas": [
+      {
+        "dia": 12,
+        "mes": 3,
+        "nome": "Aniversário de Olinda",
+        "tipo": "comemorativa",
+        "categorias": [
+          "civico",
+          "aniversario"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Orgânica do Município de Olinda",
+        "descricao": "Celebração da fundação de Olinda em 1535."
+      },
+      {
+        "dia": 24,
+        "mes": 6,
+        "nome": "Dia de São João",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "cultural",
+          "junino"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 3.635/1967",
+        "descricao": "Feriado municipal junino em Olinda."
+      },
+      {
+        "dia": 6,
+        "mes": 8,
+        "nome": "Dia de São Salvador do Mundo",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "padroeiro"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 3.635/1967",
+        "descricao": "Padroeiro da cidade de Olinda."
+      }
+    ]
+  },
+  "2604106": {
+    "municipio": "Caruaru",
+    "datas": [
+      {
+        "dia": 18,
+        "mes": 5,
+        "nome": "Aniversário de Caruaru",
+        "tipo": "feriado",
+        "categorias": [
+          "civico",
+          "aniversario"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.724/1967",
+        "descricao": "Emancipação política de Caruaru em 1857."
+      },
+      {
+        "dia": 24,
+        "mes": 6,
+        "nome": "Dia de São João",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "cultural",
+          "junino"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.724/1967",
+        "descricao": "Feriado municipal na Capital do Forró."
+      },
+      {
+        "dia": 15,
+        "mes": 9,
+        "nome": "Dia de Nossa Senhora das Dores",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "padroeiro"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.724/1967",
+        "descricao": "Padroeira da cidade de Caruaru."
+      }
+    ]
+  }
+}

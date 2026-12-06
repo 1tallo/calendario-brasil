@@ -1,0 +1,45 @@
+{
+  "2111300": {
+    "municipio": "São Luís",
+    "datas": [
+      {
+        "dia": 29,
+        "mes": 6,
+        "nome": "Dia de São Pedro",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "cultural"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.741/1967",
+        "descricao": "Feriado municipal em São Luís marcado pelas celebrações do Bumba Meu Boi."
+      },
+      {
+        "dia": 8,
+        "mes": 9,
+        "nome": "Aniversário de São Luís (Natividade de Nossa Senhora)",
+        "tipo": "feriado",
+        "categorias": [
+          "civico",
+          "aniversario"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.741/1967",
+        "descricao": "Fundação da cidade de São Luís em 1612."
+      },
+      {
+        "dia": 8,
+        "mes": 12,
+        "nome": "Dia de Nossa Senhora da Conceição",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.741/1967",
+        "descricao": "Feriado religioso municipal em São Luís."
+      }
+    ]
+  }
+}

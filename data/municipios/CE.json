@@ -1,0 +1,33 @@
+{
+  "2304400": {
+    "municipio": "Fortaleza",
+    "datas": [
+      {
+        "dia": 13,
+        "mes": 4,
+        "nome": "Aniversário de Fortaleza",
+        "tipo": "feriado",
+        "categorias": [
+          "civico",
+          "aniversario"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 8.796/2003",
+        "descricao": "Elevação de Fortaleza à categoria de vila em 1726."
+      },
+      {
+        "dia": 15,
+        "mes": 8,
+        "nome": "Dia de Nossa Senhora da Assunção",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "padroeiro"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 8.796/2003",
+        "descricao": "Padroeira da cidade de Fortaleza."
+      }
+    ]
+  }
+}

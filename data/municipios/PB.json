@@ -1,0 +1,33 @@
+{
+  "2507507": {
+    "municipio": "João Pessoa",
+    "datas": [
+      {
+        "dia": 24,
+        "mes": 6,
+        "nome": "São João",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "cultural",
+          "junino"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.070/1967",
+        "descricao": "Feriado municipal junino em João Pessoa."
+      },
+      {
+        "dia": 8,
+        "mes": 12,
+        "nome": "Dia de Nossa Senhora da Conceição",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.070/1967",
+        "descricao": "Feriado religioso municipal em João Pessoa."
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "5002704": {
+    "municipio": "Campo Grande",
+    "datas": [
+      {
+        "dia": 13,
+        "mes": 6,
+        "nome": "Dia de Santo Antônio",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "padroeiro"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.111/1967",
+        "descricao": "Padroeiro da cidade de Campo Grande."
+      },
+      {
+        "dia": 26,
+        "mes": 8,
+        "nome": "Aniversário de Campo Grande",
+        "tipo": "feriado",
+        "categorias": [
+          "civico",
+          "aniversario"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.111/1967",
+        "descricao": "Emancipação política da capital sul-mato-grossense em 1899."
+      }
+    ]
+  }
+}

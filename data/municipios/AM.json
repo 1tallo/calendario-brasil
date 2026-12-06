@@ -1,0 +1,20 @@
+{
+  "1302603": {
+    "municipio": "Manaus",
+    "datas": [
+      {
+        "dia": 24,
+        "mes": 10,
+        "nome": "Aniversário de Manaus",
+        "tipo": "feriado",
+        "categorias": [
+          "civico",
+          "aniversario"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.158/1973",
+        "descricao": "Elevação da Vila da Barra do Rio Negro à categoria de cidade em 1848."
+      }
+    ]
+  }
+}

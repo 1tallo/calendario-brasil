@@ -1,0 +1,88 @@
+name: "Sugerir nova data, feriado ou lei"
+description: "Informe um feriado nacional, estadual, municipal, ponto facultativo ou data comemorativa para inclusão ou correção na API."
+title: "[Nova Data] "
+labels: ["nova-data", "triagem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por contribuir com o **Calendário e API de Datas do Brasil**!
+        Preencha os campos abaixo com o máximo de detalhes possível (especialmente a base legal para feriados).
+
+  - type: input
+    id: nome
+    attributes:
+      label: Nome da data / feriado
+      description: Nome oficial ou popular da data comemorativa ou feriado.
+      placeholder: "Ex: Dia de Nossa Senhora do Carmo"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo
+      description: Classificação conforme o contrato da API.
+      options:
+        - feriado
+        - ponto_facultativo
+        - comemorativa
+        - sazonal
+    validations:
+      required: true
+
+  - type: dropdown
+    id: abrangencia
+    attributes:
+      label: Abrangência
+      options:
+        - municipal
+        - estadual
+        - nacional
+    validations:
+      required: true
+
+  - type: input
+    id: estado
+    attributes:
+      label: Estado (UF)
+      description: Sigla de 2 letras maiúsculas (deixe em branco se for nacional).
+      placeholder: "Ex: PE"
+    validations:
+      required: false
+
+  - type: input
+    id: municipio
+    attributes:
+      label: Município e Código IBGE
+      description: Nome oficial do município e código IBGE de 7 dígitos (apenas para abrangência municipal).
+      placeholder: "Ex: Recife (2611606)"
+    validations:
+      required: false
+
+  - type: input
+    id: data_regra
+    attributes:
+      label: Data ou regra de cálculo
+      description: Informe dia/mês (DD/MM) se for data fixa, ou explique a regra se for data móvel (ex. 2º domingo de maio).
+      placeholder: "Ex: 16/07 (fixa)"
+    validations:
+      required: true
+
+  - type: input
+    id: lei
+    attributes:
+      label: Base legal (Lei / Decreto)
+      description: Número da lei, decreto ou link oficial que institui o feriado/data.
+      placeholder: "Ex: Lei Municipal nº 9.777/1967"
+    validations:
+      required: false
+
+  - type: textarea
+    id: descricao
+    attributes:
+      label: Descrição e categorias
+      description: Breve contexto histórico/cultural e categorias sugeridas (ex. religioso, padroeiro, civico, comercial, cultural).
+      placeholder: "Ex: Padroeira da cidade do Recife. Categorias: religioso, padroeiro."
+    validations:
+      required: true

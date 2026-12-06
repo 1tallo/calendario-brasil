@@ -1,0 +1,33 @@
+{
+  "1721000": {
+    "municipio": "Palmas",
+    "datas": [
+      {
+        "dia": 19,
+        "mes": 3,
+        "nome": "Dia de São José",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "padroeiro"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 555/1995",
+        "descricao": "Padroeiro da cidade de Palmas."
+      },
+      {
+        "dia": 20,
+        "mes": 5,
+        "nome": "Aniversário de Palmas",
+        "tipo": "feriado",
+        "categorias": [
+          "civico",
+          "aniversario"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 555/1995",
+        "descricao": "Fundação da capital do Tocantins em 1989."
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "2800308": {
+    "municipio": "Aracaju",
+    "datas": [
+      {
+        "dia": 17,
+        "mes": 3,
+        "nome": "Aniversário de Aracaju",
+        "tipo": "feriado",
+        "categorias": [
+          "civico",
+          "aniversario"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.295/1987",
+        "descricao": "Fundação da capital sergipana em 1855."
+      },
+      {
+        "dia": 24,
+        "mes": 6,
+        "nome": "São João",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "cultural",
+          "junino"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.295/1987",
+        "descricao": "Feriado municipal junino em Aracaju."
+      },
+      {
+        "dia": 8,
+        "mes": 12,
+        "nome": "Dia de Nossa Senhora da Conceição",
+        "tipo": "feriado",
+        "categorias": [
+          "religioso",
+          "padroeiro"
+        ],
+        "recorrencia": "fixa",
+        "lei": "Lei Municipal nº 1.295/1987",
+        "descricao": "Padroeira da cidade de Aracaju."
+      }
+    ]
+  }
+}
