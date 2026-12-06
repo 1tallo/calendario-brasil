@@ -29,31 +29,58 @@
   </header>
 
   <main class="container">
-    <!-- Cabeçalho exclusivo de impressão -->
-    <header class="print-only sazonais-print-header">
-      <h2 id="sazonais-print-title">Guia de Datas Sazonais e Comemorativas — 2026</h2>
-      <p id="sazonais-print-subtitle">Todas as categorias • Todos os meses</p>
-    </header>
+    <section class="sazonais-intro no-print" aria-labelledby="sazonais-title">
+      <div>
+        <h2 id="sazonais-title">Datas sazonais <em>e comemorativas</em></h2>
+        <p>Encontre datas para campanhas, eventos e ações ao longo do ano.</p>
+      </div>
+      <div class="context-actions">
+        <button type="button" id="btn-export-csv" class="btn btn-secondary btn-sm" disabled>
+          Baixar CSV
+        </button>
+        <button type="button" id="btn-export-ics" class="btn btn-secondary btn-sm" disabled>
+          Baixar ICS
+        </button>
+      </div>
+    </section>
 
-    <!-- Cabeçalho Editorial + Controles -->
-    <section class="controls-card no-print fade-up" aria-label="Filtros do catálogo sazonal">
-      <div class="page-intro">
-        <div>
-          <h2>Catálogo de Datas Sazonais &amp; Comemorativas</h2>
-          <p>Explore todas as datas comerciais, profissões, campanhas de saúde, cultura e curiosidades em uma página limpa e imprimível.</p>
-        </div>
+    <section class="controls-card no-print" aria-label="Filtros do catálogo sazonal">
+      <div class="sazonais-tools-heading">
+        <h3>Filtrar datas</h3>
         <div class="context-actions">
-          <button type="button" id="btn-export-csv" class="btn btn-secondary btn-sm">
-            Baixar CSV
-          </button>
-          <button type="button" id="btn-export-ics" class="btn btn-secondary btn-sm">
-            Baixar .ICS
-          </button>
-          <button type="button" id="btn-print-sazonais" class="btn btn-primary btn-sm">
-            Imprimir Guia Sazonal (A4)
-          </button>
+          <button type="button" id="btn-customize-sazonais" class="btn btn-secondary btn-sm" aria-expanded="false" aria-controls="sazonais-print-options">Personalizar guia</button>
+          <button type="button" id="btn-print-sazonais" class="btn btn-primary btn-sm" disabled>Imprimir guia A4</button>
         </div>
       </div>
+
+      <form id="sazonais-print-options" class="sazonais-print-options" hidden>
+        <div class="control-group">
+          <label for="custom-print-title">Título do guia</label>
+          <input id="custom-print-title" name="titulo" type="text" maxlength="100" placeholder="Guia de datas sazonais" />
+        </div>
+        <div class="control-group">
+          <label for="custom-print-orientation">Orientação</label>
+          <select id="custom-print-orientation" name="orientacao">
+            <option value="portrait">Retrato</option>
+            <option value="landscape">Paisagem</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="custom-print-columns">Colunas</label>
+          <select id="custom-print-columns" name="colunas">
+            <option value="2">Duas colunas</option>
+            <option value="1">Uma coluna</option>
+          </select>
+        </div>
+        <div class="sazonais-print-checks">
+          <label><input name="temas" type="checkbox" /> Mostrar temas</label>
+          <label><input name="economico" type="checkbox" /> Preto e branco</label>
+        </div>
+        <div class="sazonais-print-options-footer">
+          <p>O guia inclui as datas dos filtros atuais.</p>
+          <button type="reset" class="btn btn-ghost btn-sm">Restaurar padrão</button>
+        </div>
+      </form>
 
       <div class="sazonais-toolbar">
         <div class="control-group">
@@ -67,7 +94,7 @@
             <input
               type="text"
               id="sazonal-search"
-              placeholder="Ex.: médico, livro, comércio, meio ambiente, samba..."
+              placeholder="Ex.: médico, livro ou meio ambiente"
               autocomplete="off"
             />
             <button type="button" id="btn-clear-search" class="btn-clear-input" title="Limpar busca" aria-label="Limpar busca" hidden>&times;</button>
@@ -96,7 +123,7 @@
       </div>
 
       <div class="context-bar">
-        <div id="sazonais-summary" class="context-summary">
+        <div id="sazonais-summary" class="context-summary" role="status">
           Carregando datas sazonais...
         </div>
         <button type="button" id="btn-reset-sazonais" class="btn btn-ghost btn-sm" hidden>
@@ -105,8 +132,15 @@
       </div>
     </section>
 
-    <!-- Conteúdo do Catálogo (também usado na impressão A4 em 2 colunas) -->
-    <section id="sazonais-content" class="sazonais-content" aria-label="Lista de datas sazonais e comemorativas"></section>
+    <section id="sazonais-content" class="sazonais-content no-print" aria-label="Lista de datas sazonais e comemorativas"></section>
+
+    <section class="print-only sazonais-print-guide" id="sazonais-print-guide" aria-labelledby="sazonais-print-title">
+      <header class="sazonais-print-header">
+        <h2 id="sazonais-print-title">Guia de datas sazonais e comemorativas</h2>
+        <p id="sazonais-print-subtitle"></p>
+      </header>
+      <div id="sazonais-print-content"></div>
+    </section>
   </main>
 
   <footer class="site-footer no-print">

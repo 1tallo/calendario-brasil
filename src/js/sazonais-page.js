@@ -24,6 +24,7 @@ let termoBusca = '';
 let layoutMode = 'cards'; // 'cards' | 'compact'
 let todasSazonaisAno = [];
 let filtradasAtuais = [];
+let carregando = true;
 
 const dom = {
   selectAno: document.getElementById('select-ano'),
@@ -39,6 +40,10 @@ const dom = {
   btnExportCsv: document.getElementById('btn-export-csv'),
   btnExportIcs: document.getElementById('btn-export-ics'),
   btnPrint: document.getElementById('btn-print-sazonais'),
+  btnCustomize: document.getElementById('btn-customize-sazonais'),
+  printOptions: document.getElementById('sazonais-print-options'),
+  printGuide: document.getElementById('sazonais-print-guide'),
+  printContent: document.getElementById('sazonais-print-content'),
   printTitle: document.getElementById('sazonais-print-title'),
   printSubtitle: document.getElementById('sazonais-print-subtitle'),
   dynamicPrintPage: document.getElementById('dynamic-print-page')
@@ -52,6 +57,7 @@ function renderMesesPills() {
     btn.type = 'button';
     btn.className = 'pill-btn';
     if (mesSelecionado === valor) btn.classList.add('active');
+    btn.setAttribute('aria-pressed', String(mesSelecionado === valor));
     btn.textContent = label;
     btn.addEventListener('click', () => {
       mesSelecionado = valor;
@@ -83,6 +89,7 @@ function renderTemasPills(basePorMesEBusca) {
     btn.type = 'button';
     btn.className = 'pill-btn';
     if (temaSelecionado === tema.id) btn.classList.add('active');
+    btn.setAttribute('aria-pressed', String(temaSelecionado === tema.id));
     const qtd = contagens.get(tema.id) || 0;
     btn.innerHTML = `${tema.label} <span class="pill-count">${qtd}</span>`;
     btn.addEventListener('click', () => {
@@ -94,12 +101,19 @@ function renderTemasPills(basePorMesEBusca) {
 }
 
 async function carregarDadosAno() {
-  dom.summary.textContent = `Carregando datas sazonais de ${state.ano}...`;
+  const ano = state.ano;
+  carregando = true;
+  todasSazonaisAno = [];
+  filtradasAtuais = [];
+  dom.content.replaceChildren();
+  atualizarAcoes();
+  dom.summary.textContent = `Carregando datas sazonais de ${ano}...`;
   try {
     const [nacionais, completas] = await Promise.all([
-      getNacionais(state.ano),
-      getComemorativasCompletas(state.ano)
+      getNacionais(ano),
+      getComemorativasCompletas(ano)
     ]);
+    if (ano !== state.ano) return;
 
     const mapa = new Map();
 
@@ -137,14 +151,17 @@ async function carregarDadosAno() {
       return cmp !== 0 ? cmp : a.nome.localeCompare(b.nome, 'pt-BR');
     });
 
+    carregando = false;
     aplicarFiltrosERenderizar();
   } catch (erro) {
+    if (ano !== state.ano) return;
     console.error('[sazonais-page] Erro ao carregar datas:', erro);
     dom.summary.textContent = `Erro ao carregar catálogo: ${erro.message}`;
   }
 }
 
 function aplicarFiltrosERenderizar() {
+  if (carregando) return;
   const queryNorm = normalizarTexto(termoBusca);
 
   const baseMesBusca = todasSazonaisAno.filter((item) => {
@@ -167,14 +184,81 @@ function aplicarFiltrosERenderizar() {
   dom.summary.innerHTML =
     `<strong>${state.ano}</strong> &bull; Exibindo <strong>${filtradasAtuais.length}</strong> de ${todasSazonaisAno.length} datas (${mesTxt} &bull; ${temaTxt})`;
 
-  // Atualiza cabeçalho de impressão
-  dom.printTitle.textContent = `Guia de Datas Sazonais e Comemorativas — ${state.ano}`;
-  const partesFiltro = [mesTxt, `Tema: ${temaTxt}`];
-  if (termoBusca.trim()) partesFiltro.push(`Busca: "${termoBusca.trim()}"`);
-  partesFiltro.push(`${filtradasAtuais.length} datas`);
-  dom.printSubtitle.textContent = partesFiltro.join(' • ');
-
+  atualizarAcoes();
   renderConteudo();
+}
+
+function atualizarAcoes() {
+  const semResultados = filtradasAtuais.length === 0;
+  for (const botao of [dom.btnPrint, dom.btnExportCsv, dom.btnExportIcs]) {
+    botao.disabled = semResultados;
+  }
+}
+
+function agruparPorMes() {
+  const porMes = new Map();
+  for (const item of filtradasAtuais) {
+    if (!porMes.has(item._mes)) porMes.set(item._mes, []);
+    porMes.get(item._mes).push(item);
+  }
+  return porMes;
+}
+
+function prepararImpressao() {
+  clearTimeout(searchTimer);
+  if (termoBusca !== dom.searchInput.value) {
+    termoBusca = dom.searchInput.value;
+    aplicarFiltrosERenderizar();
+  }
+
+  const opcoes = new FormData(dom.printOptions);
+  const orientacao = opcoes.get('orientacao') === 'landscape' ? 'landscape' : 'portrait';
+  const colunas = opcoes.get('colunas') === '1' ? 1 : 2;
+  dom.dynamicPrintPage.textContent = `@page { size: A4 ${orientacao}; margin: 12mm; }`;
+  dom.printGuide.classList.toggle('is-economico', opcoes.has('economico'));
+  dom.printTitle.textContent = opcoes.get('titulo').trim() || 'Guia de datas sazonais e comemorativas';
+  const detalhes = [state.ano, mesSelecionado === 'todos' ? 'Todos os meses' : NOMES_MESES[mesSelecionado]];
+  if (temaSelecionado !== 'todos') detalhes.push(TEMA_LABEL_MAP[temaSelecionado]);
+  if (termoBusca.trim()) detalhes.push(`Busca: "${termoBusca.trim()}"`);
+  detalhes.push(`${filtradasAtuais.length} ${filtradasAtuais.length === 1 ? 'data' : 'datas'}`);
+  dom.printSubtitle.textContent = detalhes.join(' • ');
+  dom.printContent.replaceChildren();
+
+  if (!filtradasAtuais.length) {
+    dom.printContent.textContent = carregando ? dom.summary.textContent : 'Nenhuma data encontrada.';
+    return;
+  }
+
+  for (const [mes, itens] of agruparPorMes()) {
+    const tabela = document.createElement('table');
+    const cabecalho = tabela.createTHead().insertRow();
+    const titulo = document.createElement('th');
+    titulo.colSpan = colunas;
+    titulo.textContent = NOMES_MESES[mes];
+    cabecalho.appendChild(titulo);
+    const corpo = tabela.createTBody();
+
+    for (let i = 0; i < itens.length; i += colunas) {
+      const linha = corpo.insertRow();
+      for (let coluna = 0; coluna < colunas; coluna++) {
+        const celula = linha.insertCell();
+        const item = itens[i + coluna];
+        if (!item) continue;
+
+        const dia = document.createElement('strong');
+        dia.className = 'sazonais-print-day';
+        dia.textContent = item.data.slice(8);
+        celula.append(dia, item.nome);
+        celula.classList.toggle('is-destaque', item._destaque);
+        if (opcoes.has('temas')) {
+          const tema = document.createElement('small');
+          tema.textContent = TEMA_LABEL_MAP[item._tema] || item._tema;
+          celula.appendChild(tema);
+        }
+      }
+    }
+    dom.printContent.appendChild(tabela);
+  }
 }
 
 function renderConteudo() {
@@ -195,16 +279,9 @@ function renderConteudo() {
     return;
   }
 
-  // Agrupar por mês (0..11)
-  const porMes = new Map();
-  for (const item of filtradasAtuais) {
-    if (!porMes.has(item._mes)) porMes.set(item._mes, []);
-    porMes.get(item._mes).push(item);
-  }
-
   const fragment = document.createDocumentFragment();
 
-  for (const [mesIdx, itens] of porMes.entries()) {
+  for (const [mesIdx, itens] of agruparPorMes()) {
     const section = document.createElement('section');
     section.className = 'sazonais-month-section';
 
@@ -375,6 +452,7 @@ function registrarEventos() {
   });
 
   dom.btnClearSearch.addEventListener('click', () => {
+    clearTimeout(searchTimer);
     dom.searchInput.value = '';
     dom.btnClearSearch.hidden = true;
     termoBusca = '';
@@ -393,6 +471,7 @@ function registrarEventos() {
   });
 
   dom.btnReset.addEventListener('click', () => {
+    clearTimeout(searchTimer);
     mesSelecionado = 'todos';
     temaSelecionado = 'todos';
     termoBusca = '';
@@ -404,10 +483,14 @@ function registrarEventos() {
 
   dom.btnExportCsv.addEventListener('click', exportarCSV);
   dom.btnExportIcs.addEventListener('click', exportarICS);
-  dom.btnPrint.addEventListener('click', () => {
-    dom.dynamicPrintPage.textContent = '@page { size: A4 portrait; margin: 10mm; }';
-    window.print();
+  dom.btnCustomize.addEventListener('click', () => {
+    dom.printOptions.hidden = !dom.printOptions.hidden;
+    dom.btnCustomize.setAttribute('aria-expanded', String(!dom.printOptions.hidden));
+    if (!dom.printOptions.hidden) dom.printOptions.elements.titulo.focus();
   });
+  dom.printOptions.addEventListener('submit', (event) => event.preventDefault());
+  dom.btnPrint.addEventListener('click', () => window.print());
+  window.addEventListener('beforeprint', prepararImpressao);
 }
 
 async function init() {
