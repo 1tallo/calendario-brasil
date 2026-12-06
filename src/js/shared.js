@@ -37,6 +37,7 @@ const cache = {
   nacionais: new Map(),
   estaduais: new Map(),
   municipais: new Map(),
+  comemorativas: new Map(),
   ibge: null
 };
 
@@ -73,7 +74,8 @@ export function getDefaultState() {
       estaduais: true,
       municipais: true,
       facultativos: true,
-      comemorativas: true
+      comemorativas: true,
+      comemorativasCompletas: false
     },
     printMode: 'annual',
     includeList: true,
@@ -194,6 +196,18 @@ export async function getMunicipaisUF(ano, uf) {
   return cache.municipais.get(chave);
 }
 
+export async function getComemorativasCompletas(ano) {
+  if (!cache.comemorativas.has(ano)) {
+    try {
+      const data = await fetchJson(`api/v1/${ano}/comemorativas.json`);
+      cache.comemorativas.set(ano, Array.isArray(data) ? data : []);
+    } catch {
+      cache.comemorativas.set(ano, []);
+    }
+  }
+  return cache.comemorativas.get(ano);
+}
+
 export async function loadMunicipiosIBGE() {
   if (cache.ibge) return cache.ibge;
 
@@ -222,6 +236,9 @@ export async function loadMunicipiosIBGE() {
 
 export function filtrarEventos(brutos, filtros) {
   return brutos.filter((ev) => {
+    if (Array.isArray(ev.categorias) && ev.categorias.includes('base_completa')) {
+      return Boolean(filtros.comemorativasCompletas);
+    }
     if (ev.tipo === 'ponto_facultativo') {
       return filtros.facultativos;
     }
@@ -238,10 +255,11 @@ export function filtrarEventos(brutos, filtros) {
 }
 
 export async function loadCombinedEvents(state) {
-  const [nacionais, estaduais, municipaisUF] = await Promise.all([
+  const [nacionais, estaduais, municipaisUF, comemorativasExt] = await Promise.all([
     getNacionais(state.ano),
     state.uf ? getEstaduais(state.ano) : Promise.resolve([]),
-    state.uf && state.municipio ? getMunicipaisUF(state.ano, state.uf) : Promise.resolve({})
+    state.uf && state.municipio ? getMunicipaisUF(state.ano, state.uf) : Promise.resolve({}),
+    state.filtros.comemorativasCompletas ? getComemorativasCompletas(state.ano) : Promise.resolve([])
   ]);
 
   const estaduaisUF = state.uf
@@ -253,7 +271,7 @@ export async function loadCombinedEvents(state) {
       ? municipaisUF[state.municipio.id]
       : [];
 
-  const combinados = [...nacionais, ...estaduaisUF, ...municipaisCidade].sort((a, b) => {
+  const combinados = [...nacionais, ...estaduaisUF, ...municipaisCidade, ...comemorativasExt].sort((a, b) => {
     const cmp = a.data.localeCompare(b.data);
     return cmp !== 0 ? cmp : a.nome.localeCompare(b.nome, 'pt-BR');
   });

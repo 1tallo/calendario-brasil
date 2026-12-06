@@ -4,9 +4,10 @@
   "description": "API estática em JSON e Portal Interativo de Calendário, Feriados e Datas Comemorativas do Brasil (GitHub Pages).",
   "type": "module",
   "scripts": {
+    "sync:comemorativas": "node scripts/sync_datas_comemorativas.js",
     "fetch:ibge": "node scripts/fetch_ibge.js",
     "build:api": "node scripts/build_api.js",
-    "build": "node scripts/build_api.js && node scripts/fetch_ibge.js"
+    "build": "node scripts/sync_datas_comemorativas.js && node scripts/build_api.js && node scripts/fetch_ibge.js"
   },
   "engines": {
     "node": ">=18.0.0"

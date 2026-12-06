@@ -35,6 +35,7 @@ const dom = {
   filterMunicipais: document.getElementById('filter-municipais'),
   filterFacultativos: document.getElementById('filter-facultativos'),
   filterComemorativas: document.getElementById('filter-comemorativas'),
+  filterComemorativasCompletas: document.getElementById('filter-comemorativas-completas'),
 
   contextSummary: document.getElementById('context-summary'),
   btnSugerirLei: document.getElementById('btn-sugerir-lei'),
@@ -60,6 +61,7 @@ function sincronizarFiltrosUI() {
   dom.filterMunicipais.checked = state.filtros.municipais;
   dom.filterFacultativos.checked = state.filtros.facultativos;
   dom.filterComemorativas.checked = state.filtros.comemorativas;
+  dom.filterComemorativasCompletas.checked = Boolean(state.filtros.comemorativasCompletas);
 }
 
 async function carregarERenderizar() {
@@ -224,6 +226,7 @@ function registrarEventos() {
   bindFiltro(dom.filterMunicipais, 'municipais');
   bindFiltro(dom.filterFacultativos, 'facultativos');
   bindFiltro(dom.filterComemorativas, 'comemorativas');
+  bindFiltro(dom.filterComemorativasCompletas, 'comemorativasCompletas');
 
   const fecharModal = () => {
     dom.dayModal.hidden = true;

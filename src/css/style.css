@@ -25,6 +25,8 @@
   --cor-comemorativa-bg: #f5f3ff;
   --cor-sazonal: #0891b2;
   --cor-sazonal-bg: #ecfeff;
+  --cor-catalogo: #be185d;
+  --cor-catalogo-bg: #fdf2f8;
 
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -395,6 +397,7 @@ input[type="text"]:focus {
 .dot-ponto_facultativo { background: var(--cor-facultativo); }
 .dot-comemorativa { background: var(--cor-comemorativa); }
 .dot-sazonal { background: var(--cor-sazonal); }
+.dot-catalogo { background: var(--cor-catalogo); }
 
 /* Context bar */
 .context-bar {
@@ -466,6 +469,15 @@ input[type="text"]:focus {
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px solid var(--border);
+}
+
+.print-catalogo-hint {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--cor-catalogo-bg);
+  color: #9d174d;
+  font-size: 0.82rem;
 }
 
 .checkbox-inline {
@@ -654,6 +666,7 @@ input[type="text"]:focus {
 .mini-day.has-ponto_facultativo { background: var(--cor-facultativo-bg); color: #92400e; font-weight: 600; }
 .mini-day.has-comemorativa { background: var(--cor-comemorativa-bg); color: #5b21b6; }
 .mini-day.has-sazonal { background: var(--cor-sazonal-bg); color: #155e75; }
+.mini-day.has-catalogo { background: var(--cor-catalogo-bg); color: #9d174d; }
 
 .mini-dots {
   display: flex;
@@ -677,6 +690,11 @@ input[type="text"]:focus {
   border-top: 1px solid var(--border);
   font-size: 0.76rem;
   line-height: 1.35;
+}
+
+.month-card:not(.month-card-print) .month-events-footer {
+  max-height: 190px;
+  overflow-y: auto;
 }
 
 .month-events-heading {
@@ -870,6 +888,7 @@ input[type="text"]:focus {
 .pill-ponto_facultativo { background: var(--cor-facultativo-bg); color: #92400e; border-left-color: var(--cor-facultativo); }
 .pill-comemorativa { background: var(--cor-comemorativa-bg); color: #5b21b6; border-left-color: var(--cor-comemorativa); }
 .pill-sazonal { background: var(--cor-sazonal-bg); color: #155e75; border-left-color: var(--cor-sazonal); }
+.pill-catalogo { background: var(--cor-catalogo-bg); color: #9d174d; border-left-color: var(--cor-catalogo); }
 
 /* Legenda */
 .legend-bar {
@@ -1015,6 +1034,11 @@ input[type="text"]:focus {
 .mini-day-print.has-sazonal {
   color: #0e7490;
   font-weight: 700;
+}
+
+.mini-day-print.has-catalogo {
+  color: #be185d;
+  font-weight: 600;
 }
 
 .month-card-print .month-events-footer {
@@ -1390,6 +1414,7 @@ input[type="text"]:focus {
 .event-detail-card.border-ponto_facultativo { border-left-color: var(--cor-facultativo); }
 .event-detail-card.border-comemorativa { border-left-color: var(--cor-comemorativa); }
 .event-detail-card.border-sazonal { border-left-color: var(--cor-sazonal); }
+.event-detail-card.border-catalogo { border-left-color: var(--cor-catalogo); }
 
 .event-detail-title {
   margin: 0 0 6px;

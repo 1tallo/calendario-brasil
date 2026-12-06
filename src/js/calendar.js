@@ -131,6 +131,9 @@ export function getShortScopeLabel(ev) {
  * Retorna a chave de estilo visual predominante para um evento.
  */
 export function getEventStyleKey(evento) {
+  if (Array.isArray(evento.categorias) && evento.categorias.includes('base_completa')) {
+    return 'catalogo';
+  }
   if (evento.tipo === 'feriado') {
     if (evento.abrangencia === 'municipal') return 'municipal';
     if (evento.abrangencia === 'estadual') return 'estadual';
@@ -145,7 +148,8 @@ const PRIORIDADE_ESTILO = {
   municipal: 3,
   ponto_facultativo: 4,
   sazonal: 5,
-  comemorativa: 6
+  comemorativa: 6,
+  catalogo: 7
 };
 
 function getPrimaryStyleKey(eventos) {
@@ -328,7 +332,26 @@ export function renderAnnualCalendar({
       const ul = document.createElement('ul');
       ul.className = 'month-events-list';
 
-      for (const { dia, dataISO, ev, listaDia } of eventosMes) {
+      let itensParaExibir = eventosMes;
+      let excedentesPrint = 0;
+      if (isPrint && eventosMes.length > 8) {
+        const priorizados = [...eventosMes]
+          .sort((a, b) => {
+            const pa = PRIORIDADE_ESTILO[getEventStyleKey(a.ev)] ?? 99;
+            const pb = PRIORIDADE_ESTILO[getEventStyleKey(b.ev)] ?? 99;
+            if (pa !== pb) return pa - pb;
+            const da = a.ev.categorias?.includes('destaque') ? 0 : 1;
+            const db = b.ev.categorias?.includes('destaque') ? 0 : 1;
+            if (da !== db) return da - db;
+            return a.dia - b.dia;
+          })
+          .slice(0, 8)
+          .sort((a, b) => a.dia - b.dia);
+        excedentesPrint = eventosMes.length - priorizados.length;
+        itensParaExibir = priorizados;
+      }
+
+      for (const { dia, dataISO, ev, listaDia } of itensParaExibir) {
         const li = document.createElement('li');
         li.className = `month-event-line event-type-${getEventStyleKey(ev)}`;
         const nomeCurto = resumirNomeData(ev.nome);
@@ -346,6 +369,13 @@ export function renderAnnualCalendar({
           li.appendChild(btnLinha);
         }
         ul.appendChild(li);
+      }
+
+      if (excedentesPrint > 0) {
+        const liExtra = document.createElement('li');
+        liExtra.className = 'month-event-line event-scope-muted';
+        liExtra.textContent = `+${excedentesPrint} datas (ver pág. 2)`;
+        ul.appendChild(liExtra);
       }
 
       footer.appendChild(ul);

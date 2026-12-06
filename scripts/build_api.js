@@ -261,6 +261,15 @@ function ordenarPorDataENome(lista) {
   });
 }
 
+function normalizarNomeComparacao(str) {
+  return String(str || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function copiarDiretorio(origem, destino) {
   if (!fs.existsSync(origem)) {
     return;
@@ -286,6 +295,11 @@ function main() {
   const fixasNacionais = lerJson(path.join(DATA_DIR, 'regras_fixas_nacionais.json'));
   const regrasMoveis = lerJson(path.join(DATA_DIR, 'regras_moveis.json'));
   const estaduaisFonte = lerJson(path.join(DATA_DIR, 'estaduais.json'));
+
+  const comemorativasPath = path.join(DATA_DIR, 'comemorativas_completas.json');
+  const comemorativasFonte = fs.existsSync(comemorativasPath)
+    ? lerJson(comemorativasPath)
+    : { anos: {} };
 
   if (!Array.isArray(fixasNacionais)) {
     falhar('data/regras_fixas_nacionais.json deve ser um array JSON.');
@@ -359,6 +373,53 @@ function main() {
     ordenarPorDataENome(nacionaisAno);
     fs.writeFileSync(path.join(anoDir, 'nacionais.json'), JSON.stringify(nacionaisAno, null, 2) + '\n', 'utf8');
     totalRegistrosGerados += nacionaisAno.length;
+
+    // 1b. Base completa de datas comemorativas (fonte externa sincronizada)
+    const chavesNacionais = new Set(
+      nacionaisAno.map((item) => `${item.data}::${normalizarNomeComparacao(item.nome)}`)
+    );
+    const itensCatalogoBrutos = Array.isArray(comemorativasFonte?.anos?.[String(ano)])
+      ? comemorativasFonte.anos[String(ano)]
+      : [];
+    const comemorativasAno = [];
+    const chavesCatalogo = new Set();
+
+    itensCatalogoBrutos.forEach((item, idx) => {
+      const ctx = `comemorativas_completas.json.anos.${ano}[${idx}]`;
+      const dataISO = String(item?.data || '').trim();
+      const nome = String(item?.nome || '').trim();
+      if (!dataISO || !nome) {
+        falhar(`Item inválido (data ou nome ausente) em ${ctx}`);
+      }
+      const chave = `${dataISO}::${normalizarNomeComparacao(nome)}`;
+      if (chavesNacionais.has(chave) || chavesCatalogo.has(chave)) {
+        return;
+      }
+      chavesCatalogo.add(chave);
+
+      const categorias = ['base_completa'];
+      if (item.destaque) categorias.push('destaque');
+
+      const registro = {
+        data: dataISO,
+        nome,
+        tipo: 'comemorativa',
+        abrangencia: 'nacional',
+        estado: null,
+        municipio: null,
+        codigo_ibge: null,
+        categorias,
+        recorrencia: 'fixa',
+        lei: null,
+        descricao: 'Data comemorativa catalogada na base completa (fonte: datascomemorativas.me).'
+      };
+      validarContratoSaida(registro, ctx);
+      comemorativasAno.push(registro);
+    });
+
+    ordenarPorDataENome(comemorativasAno);
+    fs.writeFileSync(path.join(anoDir, 'comemorativas.json'), JSON.stringify(comemorativasAno), 'utf8');
+    totalRegistrosGerados += comemorativasAno.length;
 
     // 2. Estaduais (todos os 27 estados)
     const estaduaisAno = [];

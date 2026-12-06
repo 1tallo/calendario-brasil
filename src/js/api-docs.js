@@ -74,6 +74,11 @@ export function createApiDocsController({
     }
 
     endpoints.push({
+      label: `Base Completa de Datas Comemorativas (${state.ano})`,
+      url: `${base}/${state.ano}/comemorativas.json`
+    });
+
+    endpoints.push({
       label: 'Índice oficial de Municípios do Brasil (IBGE)',
       url: `${base}/municipios_ibge.json`
     });

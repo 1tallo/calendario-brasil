@@ -35,8 +35,10 @@ const dom = {
   filterMunicipais: document.getElementById('filter-municipais'),
   filterFacultativos: document.getElementById('filter-facultativos'),
   filterComemorativas: document.getElementById('filter-comemorativas'),
+  filterComemorativasCompletas: document.getElementById('filter-comemorativas-completas'),
 
   wrapOptList: document.getElementById('wrap-opt-list'),
+  printCatalogoHint: document.getElementById('print-catalogo-hint'),
   optPrintList: document.getElementById('opt-print-list'),
   optPrintBw: document.getElementById('opt-print-bw'),
   btnPrintNow: document.getElementById('btn-print-now'),
@@ -60,6 +62,7 @@ function sincronizarControles() {
   dom.filterMunicipais.checked = state.filtros.municipais;
   dom.filterFacultativos.checked = state.filtros.facultativos;
   dom.filterComemorativas.checked = state.filtros.comemorativas;
+  dom.filterComemorativasCompletas.checked = Boolean(state.filtros.comemorativasCompletas);
 
   dom.optPrintList.checked = state.includeList !== false;
   dom.optPrintBw.checked = Boolean(state.ecoBW);
@@ -106,6 +109,7 @@ function renderizarFolhaA4() {
 
   dom.printMonthBar.hidden = !isMonthly;
   dom.wrapOptList.hidden = isMonthly;
+  dom.printCatalogoHint.hidden = isMonthly || !state.filtros.comemorativasCompletas;
 
   // Orientação e P&B da folha
   dom.sheetMain.classList.toggle('is-portrait', !isMonthly);
@@ -194,6 +198,7 @@ function registrarEventos() {
   bindFiltro(dom.filterMunicipais, 'municipais');
   bindFiltro(dom.filterFacultativos, 'facultativos');
   bindFiltro(dom.filterComemorativas, 'comemorativas');
+  bindFiltro(dom.filterComemorativasCompletas, 'comemorativasCompletas');
 
   dom.optPrintList.addEventListener('change', () => {
     state.includeList = dom.optPrintList.checked;

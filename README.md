@@ -19,10 +19,12 @@ Repositório open-source, **100% gratuito** e pronto para hospedagem no **GitHub
 ├── data/                             # Fonte de verdade (editável por humanos/PRs)
 │   ├── regras_fixas_nacionais.json   # Feriados nacionais + datas comemorativas/sazonais fixas
 │   ├── regras_moveis.json            # Regras móveis (Páscoa, Carnaval, Dia das Mães, Black Friday)
+│   ├── comemorativas_completas.json  # Cache sincronizado da base completa (datascomemorativas.me)
 │   ├── estaduais.json                # Feriados e datas magnas dos 27 estados (UF)
 │   └── municipios/                   # 1 arquivo por UF indexado por codigo_ibge
 │       └── PE.json                   # Exemplo com Recife, Jaboatão dos Guararapes, Olinda e Caruaru
 ├── scripts/
+│   ├── sync_datas_comemorativas.js   # Sincroniza base completa sazonal de datascomemorativas.me
 │   ├── fetch_ibge.js                 # Baixa lista oficial de municípios da API do IBGE
 │   └── build_api.js                  # Valida dados, calcula datas móveis e gera /dist
 ├── src/                              # Front-end em HTML, CSS e JavaScript puro
@@ -54,6 +56,7 @@ Após o build (`dist/api/v1/`), os arquivos ficam disponíveis via HTTP GET com 
 | `/api/v1/meta.json` | Anos disponíveis, lista de UFs e timestamp da última geração. |
 | `/api/v1/municipios_ibge.json` | Índice compacto `{ id, nome, uf }` com todos os municípios oficiais do IBGE. |
 | `/api/v1/{ano}/nacionais.json` | Lista de feriados nacionais, pontos facultativos e datas comemorativas/sazonais do ano. |
+| `/api/v1/{ano}/comemorativas.json` | Base completa de datas comemorativas/sazonais sincronizada de `datascomemorativas.me`. |
 | `/api/v1/{ano}/estaduais.json` | Lista de feriados e datas magnas dos 27 estados no ano. |
 | `/api/v1/{ano}/municipios/{UF}.json` | Objeto indexado por `codigo_ibge` (7 dígitos) contendo o array de datas de cada município cadastrado naquela UF. |
 
