@@ -257,6 +257,24 @@
     </div>
   </div>
 
+  <dialog class="month-export-dialog" id="month-export-dialog" aria-labelledby="month-export-title">
+    <div class="month-export-header">
+      <h2 id="month-export-title">Compartilhar mês</h2>
+      <form method="dialog">
+        <button type="submit" class="btn btn-ghost btn-sm" autofocus>Fechar</button>
+      </form>
+    </div>
+    <div class="month-export-preview" hidden>
+      <img id="month-export-image" alt="" />
+    </div>
+    <p id="month-export-status" role="status"></p>
+    <div class="context-actions">
+      <a id="month-export-download" class="btn btn-primary btn-sm" hidden>Baixar PNG</a>
+      <button type="button" id="month-export-share" class="btn btn-secondary btn-sm" hidden>Compartilhar imagem</button>
+      <a id="month-export-whatsapp" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">Enviar datas por WhatsApp</a>
+    </div>
+  </dialog>
+
   <script type="module" src="js/app.js"></script>
 </body>
 </html>

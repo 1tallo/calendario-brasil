@@ -210,6 +210,7 @@ export function renderAnnualCalendar({
   eventosPorData,
   onSelectDay,
   onSelectMonth,
+  onExportMonth,
   variant = 'web',
   weekStartsOn = 0,
   showMonthFooter = true,
@@ -401,6 +402,19 @@ export function renderAnnualCalendar({
       }
 
       card.appendChild(footer);
+    }
+
+    if (!isPrint && onExportMonth) {
+      const exportar = document.createElement('button');
+      exportar.type = 'button';
+      exportar.className = 'btn btn-ghost btn-sm month-export-trigger';
+      exportar.textContent = 'Baixar ou compartilhar';
+      exportar.setAttribute('aria-label', `Baixar ou compartilhar ${NOMES_MESES[mes]} de ${ano}`);
+      exportar.setAttribute('aria-haspopup', 'dialog');
+      exportar.addEventListener('click', () => onExportMonth({
+        card, ano, mes, offsetInicio, diasSemanaCabecalho, eventosMes
+      }));
+      card.appendChild(exportar);
     }
 
     fragment.appendChild(card);

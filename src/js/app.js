@@ -16,8 +16,10 @@ import {
   buildSuggestIssueUrl,
   setupLocationControls
 } from './shared.js';
+import { configurarExportacaoMensal } from './month-export.js';
 
 const state = loadSharedState();
+const exportarMes = configurarExportacaoMensal(document.getElementById('month-export-dialog'));
 const CAMADAS = ['nacionais', 'estaduais', 'municipais', 'facultativos', 'comemorativas'];
 let anosDisponiveis = [];
 let eventosCombinados = [];
@@ -226,6 +228,7 @@ function renderizarCalendario() {
       ano: state.ano,
       eventosPorData,
       onSelectDay,
+      onExportMonth: (mes) => exportarMes(mes, localidade),
       onSelectMonth: (mesClicado) => {
         state.mes = mesClicado;
         state.viewMode = 'monthly';

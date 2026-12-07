@@ -764,6 +764,69 @@ input[type="text"]:focus {
   font-size: 0.74rem;
 }
 
+.month-export-trigger {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.month-card:has(.month-export-trigger) .month-events-footer {
+  margin-bottom: 10px;
+}
+
+.month-export-dialog {
+  position: fixed;
+  width: min(560px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  padding: 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-md);
+}
+
+.month-export-dialog::backdrop {
+  background: rgb(15 23 42 / 55%);
+}
+
+.month-export-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.month-export-header h2 {
+  margin: 0;
+  font: 400 1.55rem Georgia, serif;
+}
+
+.month-export-preview {
+  max-height: 52vh;
+  overflow: auto;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+}
+
+.month-export-preview img {
+  display: block;
+  width: min(100%, 400px);
+  height: auto;
+  margin: auto;
+}
+
+#month-export-status {
+  margin: 8px 0;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+
+#month-export-status:empty {
+  margin-top: 12px;
+}
+
 /* Visão Mensal (Planner) */
 .monthly-toolbar {
   display: flex;
