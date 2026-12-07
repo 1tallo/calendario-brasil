@@ -241,6 +241,7 @@
   body.print-mode-monthly .sheet-notes-block {
     margin-top: 6px !important;
     padding: 6px 8px !important;
+    break-inside: avoid;
   }
 
   body.print-mode-monthly .notes-line {

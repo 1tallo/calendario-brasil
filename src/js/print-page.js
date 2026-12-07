@@ -64,6 +64,7 @@ const FONT_STACKS = {
 const state = loadSharedState();
 let eventosFiltrados = [];
 let customImageDataUrl = '';
+let versaoCarregamento = 0;
 
 const dom = {
   selectAno: document.getElementById('select-ano'),
@@ -124,12 +125,19 @@ const dom = {
   optHighlightSundays: document.getElementById('opt-highlight-sundays'),
   wrapOptNotes: document.getElementById('wrap-opt-notes'),
   optShowNotesBlock: document.getElementById('opt-show-notes-block'),
+  notesOptions: document.getElementById('studio-notes-options'),
+  notesTitle: document.getElementById('input-notes-title'),
+  notesLines: document.getElementById('select-notes-lines'),
   wrapOptList: document.getElementById('wrap-opt-list'),
   optPrintList: document.getElementById('opt-print-list'),
 
   btnPrintNow: document.getElementById('btn-print-now'),
   btnResetCustom: document.getElementById('btn-reset-custom'),
   dynamicPrintPage: document.getElementById('dynamic-print-page'),
+  stage: document.getElementById('studio-stage'),
+  previewFormat: document.getElementById('studio-preview-format'),
+  previewZoom: document.getElementById('select-preview-zoom'),
+  summaryLink: document.getElementById('studio-summary-link'),
 
   sheetMain: document.getElementById('a4-sheet-main'),
   sheetPage2: document.getElementById('a4-sheet-page2'),
@@ -149,6 +157,8 @@ const dom = {
   printMonthlyGrid: document.getElementById('print-monthly-grid'),
   printMonthlyFooter: document.getElementById('print-monthly-footer'),
   sheetNotesBlock: document.getElementById('sheet-notes-block'),
+  sheetNotesTitle: document.getElementById('sheet-notes-title'),
+  sheetNotesLines: document.getElementById('sheet-notes-lines'),
   printSummaryPage: document.getElementById('print-summary-page')
 };
 
@@ -209,6 +219,8 @@ function sincronizarControles() {
   dom.optShowMonthFooter.checked = c.showMonthFooter !== false;
   dom.optHighlightSundays.checked = c.highlightSundays !== false;
   dom.optShowNotesBlock.checked = Boolean(c.showNotesBlock);
+  dom.notesTitle.value = c.notesTitle;
+  dom.notesLines.value = String([2, 4, 6].includes(c.notesLines) ? c.notesLines : 4);
 
   atualizarSwatchesUI();
   atualizarControlesImagemUI();
@@ -217,7 +229,9 @@ function sincronizarControles() {
 function atualizarSwatchesUI() {
   const c = getCustom();
   dom.themeSwatches.querySelectorAll('.theme-swatch').forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.theme === c.theme);
+    const ativo = btn.dataset.theme === c.theme;
+    btn.classList.toggle('active', ativo);
+    btn.setAttribute('aria-pressed', String(ativo));
   });
 }
 
@@ -234,14 +248,30 @@ function atualizarControlesImagemUI() {
 }
 
 async function carregarERenderizar() {
+  const versao = ++versaoCarregamento;
+  dom.btnPrintNow.disabled = true;
   try {
-    const res = await loadCombinedEvents(state, { forceSkipBaseCompleta: true });
+    const selecao = { ...state, filtros: { ...state.filtros } };
+    const res = await loadCombinedEvents(selecao, { forceSkipBaseCompleta: true });
+    if (versao !== versaoCarregamento) return;
     eventosFiltrados = res.filtrados;
     renderizarFolhaA4();
+    dom.btnPrintNow.disabled = false;
   } catch (erro) {
+    if (versao !== versaoCarregamento) return;
     console.error('[print-page] Erro ao carregar dados:', erro);
     dom.sheetSubtitle.textContent = `Erro ao carregar dados: ${erro.message}`;
   }
+}
+
+function atualizarZoom() {
+  const estilo = getComputedStyle(dom.stage);
+  const largura = dom.stage.clientWidth - parseFloat(estilo.paddingLeft) - parseFloat(estilo.paddingRight);
+  if (largura <= 0) return;
+
+  const zoom = Number(dom.previewZoom.value);
+  dom.stage.style.setProperty('--studio-portrait-zoom', zoom || Math.min(1, largura / 794));
+  dom.stage.style.setProperty('--studio-landscape-zoom', zoom || Math.min(1, largura / 1122));
 }
 
 function atualizarPageRule() {
@@ -326,6 +356,8 @@ function renderizarFolhaA4() {
   dom.printMonthBar.hidden = !isMonthly;
   dom.wrapOptList.hidden = isMonthly;
   dom.wrapOptNotes.hidden = !isMonthly;
+  dom.notesOptions.hidden = !c.showNotesBlock;
+  dom.summaryLink.hidden = !includeList;
 
   // Orientação e P&B da folha
   dom.sheetMain.classList.toggle('is-portrait', !isMonthly);
@@ -348,6 +380,7 @@ function renderizarFolhaA4() {
   const tituloPadrao = isMonthly
     ? `${NOMES_MESES[state.mes]} de ${state.ano}`
     : `Calendário Brasil ${state.ano}`;
+  dom.previewFormat.textContent = `A4 ${isMonthly ? 'paisagem' : 'retrato'} · ${tituloPadrao}`;
   dom.sheetTitle.textContent = c.customTitle?.trim() || tituloPadrao;
   dom.sheetSubtitle.textContent = c.customSubtitle?.trim() || localidade;
 
@@ -360,6 +393,16 @@ function renderizarFolhaA4() {
   dom.printMonthlyWrap.hidden = !isMonthly;
   dom.sheetPage2.hidden = !includeList;
   dom.sheetNotesBlock.hidden = !(isMonthly && c.showNotesBlock);
+  if (!dom.sheetNotesBlock.hidden) {
+    dom.sheetNotesTitle.textContent = c.notesTitle?.trim() || 'Notas e metas do mês';
+    const quantidade = [2, 4, 6].includes(c.notesLines) ? c.notesLines : 4;
+    const linhas = Array.from({ length: quantidade }, () => {
+      const linha = document.createElement('div');
+      linha.className = 'notes-line';
+      return linha;
+    });
+    dom.sheetNotesLines.replaceChildren(...linhas);
+  }
 
   const weekStartsOn = Number(c.weekStartsOn) === 1 ? 1 : 0;
   const highlightSundays = c.highlightSundays !== false;
@@ -408,8 +451,8 @@ function renderizarFolhaA4() {
 }
 
 function registrarEventos() {
-  const c = getCustom();
-
+  dom.previewZoom.addEventListener('change', atualizarZoom);
+  new ResizeObserver(atualizarZoom).observe(dom.stage);
   dom.btnModeAnnual.addEventListener('click', () => {
     state.printMode = 'annual';
     saveSharedState(state);
@@ -445,6 +488,12 @@ function registrarEventos() {
   bindText(dom.inputCustomTitle, 'customTitle');
   bindText(dom.inputCustomSubtitle, 'customSubtitle');
   bindText(dom.inputCustomFooter, 'customFooter');
+  bindText(dom.notesTitle, 'notesTitle');
+  dom.notesLines.addEventListener('change', () => {
+    getCustom().notesLines = Number(dom.notesLines.value);
+    saveSharedState(state);
+    renderizarFolhaA4();
+  });
 
   // Upload de imagem 100% local
   dom.inputCustomImage.addEventListener('change', (e) => {
@@ -641,8 +690,6 @@ function registrarEventos() {
     atualizarPageRule();
     window.print();
   });
-
-  void c;
 }
 
 async function init() {

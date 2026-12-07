@@ -29,27 +29,24 @@
   </header>
 
   <main class="studio-shell">
+    <header class="studio-intro no-print">
+      <div>
+        <h2>Estúdio de impressão</h2>
+        <p>Personalize seu calendário anual ou mensal para imprimir em A4 ou salvar em PDF.</p>
+      </div>
+      <div class="studio-actions">
+        <a href="#studio-preview" class="btn btn-secondary">Ver prévia</a>
+        <button type="button" id="btn-print-now" class="btn btn-primary" disabled>Imprimir ou salvar PDF</button>
+      </div>
+    </header>
     <div class="studio-layout">
       <!-- Painel Lateral de Personalização -->
       <aside class="studio-sidebar no-print" aria-label="Painel de personalização do calendário">
-        <div class="studio-sidebar-top">
-          <div>
-            <h2>Estúdio A4 &amp; PDF</h2>
-            <p>Personalize visual, textos e imagens com preview ao vivo.</p>
-          </div>
-          <div class="studio-actions">
-            <button type="button" id="btn-print-now" class="btn btn-primary">
-              Imprimir / Salvar PDF
-            </button>
-            <button type="button" id="btn-reset-custom" class="btn btn-secondary btn-sm">
-              Restaurar Padrão
-            </button>
-          </div>
-        </div>
+        <h3 class="studio-sidebar-title">Personalização</h3>
 
         <!-- Grupo 1: Localidade, Formato & Semana -->
         <details class="studio-group" open>
-          <summary>1. Localidade, Formato &amp; Semana</summary>
+          <summary><span>Calendário<small>Localidade, ano e formato da folha</small></span></summary>
           <div class="studio-group-body">
             <div class="studio-row-2">
               <div class="control-group">
@@ -106,8 +103,8 @@
         </details>
 
         <!-- Grupo 2: Textos Personalizados -->
-        <details class="studio-group" open>
-          <summary>2. Textos Personalizados</summary>
+        <details class="studio-group">
+          <summary><span>Textos<small>Título, subtítulo e rodapé</small></span></summary>
           <div class="studio-group-body">
             <div class="control-group">
               <label for="input-custom-title">Título do calendário</label>
@@ -125,8 +122,8 @@
         </details>
 
         <!-- Grupo 3: Imagem Personalizada -->
-        <details class="studio-group" open>
-          <summary>3. Imagem (Logo, Banner ou Marca d'Água)</summary>
+        <details class="studio-group">
+          <summary><span>Imagem<small>Logo, banner ou marca-d’água</small></span></summary>
           <div class="studio-group-body">
             <div class="upload-box">
               <label for="input-custom-image" class="upload-label">
@@ -202,8 +199,8 @@
         </details>
 
         <!-- Grupo 4: Temas, Cores & Tipografia -->
-        <details class="studio-group" open>
-          <summary>4. Temas, Cores &amp; Tipografia</summary>
+        <details class="studio-group">
+          <summary><span>Aparência<small>Paletas, fontes e estilo dos meses</small></span></summary>
           <div class="studio-group-body">
             <div class="control-group">
               <label>Paletas Prontas</label>
@@ -284,7 +281,7 @@
 
         <!-- Grupo 5: Camadas & Extras da Folha -->
         <details class="studio-group">
-          <summary>5. Camadas &amp; Extras da Folha</summary>
+          <summary><span>Conteúdo da folha<small>Feriados, resumos e anotações</small></span></summary>
           <div class="studio-group-body">
             <div class="studio-checks">
               <label class="checkbox-inline">
@@ -320,63 +317,99 @@
                 <input type="checkbox" id="opt-highlight-sundays" checked />
                 <span>Destacar domingos na cor de feriado</span>
               </label>
-              <label class="checkbox-inline" id="wrap-opt-notes" hidden>
-                <input type="checkbox" id="opt-show-notes-block" />
-                <span>Incluir bloco pautado para anotações (Mensal)</span>
-              </label>
+              <div id="wrap-opt-notes" hidden>
+                <label class="checkbox-inline">
+                  <input type="checkbox" id="opt-show-notes-block" />
+                  <span>Incluir espaço para anotações</span>
+                </label>
+                <div class="studio-notes-options" id="studio-notes-options" hidden>
+                  <div class="control-group">
+                    <label for="input-notes-title">Título das anotações</label>
+                    <input type="text" id="input-notes-title" maxlength="60" placeholder="Notas e metas do mês" />
+                  </div>
+                  <div class="control-group">
+                    <label for="select-notes-lines">Linhas</label>
+                    <select id="select-notes-lines">
+                      <option value="2">2 linhas</option>
+                      <option value="4" selected>4 linhas</option>
+                      <option value="6">6 linhas</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
               <label class="checkbox-inline" id="wrap-opt-list">
                 <input type="checkbox" id="opt-print-list" checked />
-                <span>Incluir lista detalhada na página 2 (Anual)</span>
+                <span>Incluir lista detalhada após o calendário anual</span>
               </label>
             </div>
           </div>
         </details>
+        <div class="studio-sidebar-footer">
+          <button type="button" id="btn-reset-custom" class="btn btn-secondary btn-sm">Restaurar padrão</button>
+        </div>
       </aside>
 
       <!-- Palco de Pré-visualização A4 ao Vivo -->
-      <section class="a4-stage" aria-label="Pré-visualização da folha A4">
-        <div id="a4-sheet-main" class="a4-sheet is-portrait card-style-classic font-sans">
-          <!-- Camada Marca d'Água -->
-          <div id="sheet-watermark" class="sheet-watermark" hidden>
-            <img id="sheet-watermark-img" alt="" />
+      <section id="studio-preview" class="studio-preview" aria-labelledby="studio-preview-title">
+        <div class="studio-preview-bar no-print">
+          <div>
+            <h3 id="studio-preview-title">Prévia do calendário</h3>
+            <p id="studio-preview-format" role="status"></p>
           </div>
-
-          <div class="sheet-content">
-            <!-- Camada Banner no Topo -->
-            <div id="sheet-banner" class="sheet-banner-wrap" hidden>
-              <img id="sheet-banner-img" alt="Banner personalizado do calendário" />
+          <div class="studio-preview-actions">
+            <a href="#a4-sheet-page2" id="studio-summary-link" class="btn btn-ghost btn-sm" hidden>Ver lista detalhada</a>
+            <div class="control-group">
+              <label for="select-preview-zoom">Zoom da prévia</label>
+              <select id="select-preview-zoom">
+                <option value="fit">Ajustar à tela</option>
+                <option value="0.75">75%</option>
+                <option value="1">100%</option>
+                <option value="1.25">125%</option>
+              </select>
             </div>
-
-            <!-- Cabeçalho da Folha (com suporte a Logo) -->
-            <header id="sheet-header" class="sheet-header logo-pos-left">
-              <img id="sheet-logo-img" class="sheet-logo" alt="Logo personalizada" hidden />
-              <div class="sheet-header-text">
-                <h2 id="sheet-title">Calendário Brasil 2026</h2>
-                <p id="sheet-subtitle">Recife, PE</p>
-              </div>
-            </header>
-
-            <div id="print-annual-grid" class="annual-grid annual-grid-print"></div>
-
-            <div id="print-monthly-wrap" class="monthly-print-wrap" hidden>
-              <div id="print-monthly-grid" class="monthly-grid-wrapper"></div>
-              <div id="print-monthly-footer" class="monthly-print-footer"></div>
-              <div id="sheet-notes-block" class="sheet-notes-block" hidden>
-                <div class="notes-block-title">Notas e Metas do Mês</div>
-                <div class="notes-line"></div>
-                <div class="notes-line"></div>
-                <div class="notes-line"></div>
-                <div class="notes-line"></div>
-              </div>
-            </div>
-
-            <footer id="sheet-custom-footer" class="sheet-custom-footer" hidden></footer>
           </div>
         </div>
+        <div class="a4-stage" id="studio-stage">
+          <div id="a4-sheet-main" class="a4-sheet is-portrait card-style-classic font-sans">
+            <!-- Camada Marca d'Água -->
+            <div id="sheet-watermark" class="sheet-watermark" hidden>
+              <img id="sheet-watermark-img" alt="" />
+            </div>
 
-        <!-- Página 2 opcional: Lista detalhada -->
-        <div id="a4-sheet-page2" class="a4-sheet is-portrait a4-sheet-page2 font-sans">
-          <div id="print-summary-page" class="print-summary-page"></div>
+            <div class="sheet-content">
+              <!-- Camada Banner no Topo -->
+              <div id="sheet-banner" class="sheet-banner-wrap" hidden>
+                <img id="sheet-banner-img" alt="Banner personalizado do calendário" />
+              </div>
+
+              <!-- Cabeçalho da Folha (com suporte a Logo) -->
+              <header id="sheet-header" class="sheet-header logo-pos-left">
+                <img id="sheet-logo-img" class="sheet-logo" alt="Logo personalizada" hidden />
+                <div class="sheet-header-text">
+                  <h2 id="sheet-title">Calendário Brasil 2026</h2>
+                  <p id="sheet-subtitle">Recife, PE</p>
+                </div>
+              </header>
+
+              <div id="print-annual-grid" class="annual-grid annual-grid-print"></div>
+
+              <div id="print-monthly-wrap" class="monthly-print-wrap" hidden>
+                <div id="print-monthly-grid" class="monthly-grid-wrapper"></div>
+                <div id="print-monthly-footer" class="monthly-print-footer"></div>
+                <div id="sheet-notes-block" class="sheet-notes-block" hidden>
+                  <div class="notes-block-title" id="sheet-notes-title"></div>
+                  <div id="sheet-notes-lines" aria-hidden="true"></div>
+                </div>
+              </div>
+
+              <footer id="sheet-custom-footer" class="sheet-custom-footer" hidden></footer>
+            </div>
+          </div>
+
+          <!-- Página 2 opcional: Lista detalhada -->
+          <div id="a4-sheet-page2" class="a4-sheet is-portrait a4-sheet-page2 font-sans">
+            <div id="print-summary-page" class="print-summary-page"></div>
+          </div>
         </div>
       </section>
     </div>

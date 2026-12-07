@@ -73,6 +73,8 @@ export const DEFAULT_CUSTOM_PRINT = {
   showMonthFooter: true,
   highlightSundays: true,
   showNotesBlock: false,
+  notesTitle: '',
+  notesLines: 4,
   customTitle: '',
   customSubtitle: '',
   customFooter: '',
